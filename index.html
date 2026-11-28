@@ -1021,6 +1021,7 @@
     .foot-links { display: flex; flex-wrap: wrap; gap: 6px 16px; }
     .foot-links a { color: var(--ink-sub); text-decoration: none; font-size: 10.5px; letter-spacing: .06em; border-bottom: 1px solid var(--line); padding-bottom: 1px; }
     .foot-brand { display: flex; justify-content: space-between; width: 100%; }
+    .fit-notes { border: 1px solid var(--line); border-left: 3px solid var(--heat); padding: 10px 14px 10px 28px; margin-top: 14px; font-size: 12px; line-height: 1.8; color: var(--ink-sub); }
     .pr-note { font-size: 10.5px; color: var(--ink-sub); line-height: 1.7; border: 1px solid var(--line); padding: 8px 12px; margin-bottom: 14px; }
     .pr-note strong { color: var(--heat); font-weight: 700; letter-spacing: .08em; }
 
@@ -1164,7 +1165,7 @@
       <p class="intro-title">Personal Iron<br>&amp; Styling</p>
     </div>
     <div class="quiz-meta">
-      <span id="step-counter" class="mono">QUESTION 01 / 04</span>
+      <span id="step-counter" class="mono">QUESTION 01 / 07</span>
       <div class="step-segments" id="segments">
         <span class="seg active"></span>
         <span class="seg"></span>
@@ -1234,6 +1235,7 @@
       <div class="ed-body">
         <p id="res-desc"></p>
       </div>
+      <ul id="res-fit-notes" class="fit-notes hidden"></ul>
     </div>
 
     <!-- 2. メインセクション：最優先アイロン技術 ＆ 新作ヘアアイロン -->
@@ -1248,6 +1250,7 @@
           <span id="res-hair-type-label" class="temp-label">あなたの髪質に合わせた目安温度</span>
           <span id="res-temp-large" class="temp-number mono">160°C</span>
         </div>
+        <p class="safety-note">※ 新作のチタンプレートモデル（12月上旬発売予定）は、150℃でもくっきり跡がつく設計です。一般的なアイロンでは、上の目安温度を参考にしてください。</p>
 
         <ul id="res-motion-steps" class="motion-steps"></ul>
 
@@ -1458,8 +1461,8 @@
         "熱が冷める前に手ぐしで後ろへかき上げると、自然なS字の毛流れが固定される"
       ],
       baseWax: { name: "サラツヤ（オイル）", desc: "アイロン前に使う下地オイル。目安は2プッシュ。", url: "https://kantanseries.com/saratsuya/" },
-      mainWax: { name: "うるつや", desc: "ツヤ感のある仕上がり向けのワックス。", url: "https://kantanseries.com/urutsuya/" },
-      subWax: { name: "ニュアンス", desc: "固めすぎず、すっぴん風の自然な毛流れに仕上げたい日に最適。", url: "https://kantanseries.com/nuance/" },
+      mainWax: { name: "うるつや", desc: "ウェットなツヤと束感を出すワックス。アイロンのカールも残りやすい設計です。", url: "https://kantanseries.com/urutsuya/" },
+      subWax: { name: "ニュアンス", desc: "公式が「センターパート専用バーム」と位置づけるバーム。ジェルのような質感で、毛流れのニュアンスを出しやすい仕上がりに。", url: "https://kantanseries.com/nuance/" },
       karteCut: "前髪目〜鼻下のセンターパートベース。耳裏が膨らまないようツーブロック＆毛量調整。"
     },
     shadowMash: {
@@ -1478,7 +1481,7 @@
         "熱が冷める瞬間に指でランダムに散らすことで、ふんわりした空気感が生まれる"
       ],
       baseWax: { name: "さらけあ", desc: "アイロン前に使うベースケアアイテム。", url: "https://kantanseries.com/saracare/" },
-      mainWax: { name: "ゆるたば", desc: "マットな質感で、緩い束感を作りたい時に。", url: "https://kantanseries.com/yurutaba/" },
+      mainWax: { name: "ゆるたば", desc: "セット力4/5・ツヤ2/5のマットワックス。ゆるい束感のラウンドマッシュ向けです。", url: "https://kantanseries.com/yurutaba/" },
       subWax: { name: "ふわもち", desc: "髪が短めの人や、さらに強いキープ力で束感を維持したい日に。", url: "https://kantanseries.com/fuwamochi/" },
       karteCut: "目元ギリギリのラウンドマッシュベース。外ハネが動くよう表面にレイヤーを入れる。"
     },
@@ -1498,7 +1501,7 @@
         "最後にワックスを根元から立ち上げるように揉み込み、放射状に振り下ろす"
       ],
       baseWax: { name: "さらけあ", desc: "アイロン前に使うベースケアアイテム。", url: "https://kantanseries.com/saracare/" },
-      mainWax: { name: "ふわもち", desc: "波打ちの空気感と束感を仕上げるワックス。", url: "https://kantanseries.com/fuwamochi/" },
+      mainWax: { name: "ふわもち", desc: "クレイ質感のマットワックス。波打ちの空気感と束感を仕上げます。", url: "https://kantanseries.com/fuwamochi/" },
       subWax: { name: "ゆるたば", desc: "作り込みすぎない、ラフで緩めの波打ちマッシュに仕上げたい日に。", url: "https://kantanseries.com/yurutaba/" },
       karteCut: "波打ちが2〜3段入る長さを残したマッシュベース。ハチ周りは膨らまないようタイトに。"
     },
@@ -1518,7 +1521,7 @@
         "カールをほぐしすぎないよう、ツヤ系ワックスを揉み込んでリッジ（山）を出す"
       ],
       baseWax: { name: "サラツヤ（オイル）", desc: "スパイラル前に馴染ませる下地オイル。濡れ感のある仕上がりに。", url: "https://kantanseries.com/saratsuya/" },
-      mainWax: { name: "うるたば", desc: "スパイラルのカールと束感を仕上げるワックス。", url: "https://kantanseries.com/urutaba/" },
+      mainWax: { name: "うるたば", desc: "セット力4/5のマットワックス。アイロンの跡が残りやすく、カールと束感を仕上げます。", url: "https://kantanseries.com/urutaba/" },
       subWax: { name: "うるつや", desc: "さらに色気のあるウェットなツヤ感を強調したい日に。", url: "https://kantanseries.com/urutsuya/" },
       karteCut: "重めマッシュベース。スパイラルで巻いた時に目元へ落ちる長さを計算してカット。"
     },
@@ -1538,13 +1541,13 @@
         "ワックスを分け目の根元にしっかり押し込むように馴染ませ、スプレーで固定する"
       ],
       baseWax: { name: "サラツヤ（オイル）", desc: "ドライヤー前に使う下地オイル。目安は1プッシュ。", url: "https://kantanseries.com/saratsuya/" },
-      mainWax: { name: "コンクリ", desc: "立ち上げた前髪とシャープな束感を作るワックス。", url: "https://kantanseries.com/concre/" },
-      subWax: { name: "かちっと", desc: "ツヤを出しながら速乾でパリッと固めたいビジネス・短髪派に。", url: "https://kantanseries.com/kachitto/" },
+      mainWax: { name: "コンクリ", desc: "シリーズ最強のセット力のクレイワックス。立ち上げた前髪をしっかりキープします。", url: "https://kantanseries.com/concre/" },
+      subWax: { name: "かちっと", desc: "仕上げに吹くキープスプレー。作った質感をそのまま活かしてキープします。", url: "https://kantanseries.com/kachitto/" },
       karteCut: "前髪が立ち上がりやすいショートレイヤーベース。サイドはツーブロックでタイトに。"
     }
   };
 
-  // 設問データ（4問）
+  // 設問データ（7問・フェーズ2再設計）
   const questions = [
     {
       cat: "01 / FACE ARCHITECTURE",
@@ -1584,25 +1587,57 @@
       ]
     },
     {
-      cat: "03 / HAIR TEXTURE",
-      title: "あなたの「髪質」はどれに当てはまりますか？",
-      key: "hair",
+      cat: "03 / HAIR THICKNESS",
+      title: "あなたの髪の「太さ・硬さ」はどれに当てはまりますか？",
+      key: "thickness",
       grid: false,
       options: [
-        { label: "軟毛・猫っ毛（細め）", desc: "ボリュームが出にくく、時間が経つとペタッと潰れやすい", value: "soft" },
-        { label: "硬毛・直毛（太め）", desc: "髪がツンツンして曲がりにくく、アイロンの跡がつきにくい", value: "hard" },
-        { label: "くせ毛・広がりやすい", desc: "うねりやパサつきが出やすく、まとまりにくい", value: "wavy" }
+        { label: "細い・軟らかい", desc: "ボリュームが出にくく、時間が経つとペタッと潰れやすい", value: "soft" },
+        { label: "普通", desc: "太さも硬さも平均的だと思う", value: "normal" },
+        { label: "太い・硬い", desc: "髪がツンツンして曲がりにくく、アイロンの跡がつきにくい", value: "hard" }
       ]
     },
     {
-      cat: "04 / IRON CHALLENGE",
-      title: "ヘアアイロンを使う上での一番の悩み・目的は？",
-      key: "ironIssue",
+      cat: "04 / HAIR CURL",
+      title: "あなたの髪の「くせ」はありますか？",
+      key: "curl",
       grid: false,
       options: [
-        { label: "これから始めたい・不器用で不安", desc: "ヤケドせず、一番簡単な動かし方から覚えたい", value: "beginner" },
-        { label: "細かい動きや波打ちが上手く入らない", desc: "手首を返しやすく、変な角跡がつかない道具がほしい", value: "control" },
-        { label: "髪が引っかかる・夕方には跡が取れる", desc: "1スルーで滑らかに通り、1日中カールを維持したい", value: "hold" }
+        { label: "直毛", desc: "うねりはほとんどなく、まっすぐ落ちる", value: "straight" },
+        { label: "少しうねる", desc: "湿気の日などに少しうねりや広がりが出る", value: "slight" },
+        { label: "強いくせ・広がりやすい", desc: "うねりやパサつきが出やすく、まとまりにくい", value: "strong" }
+      ]
+    },
+    {
+      cat: "05 / HAIR LENGTH",
+      title: "前髪の長さはどのくらいですか？",
+      key: "length",
+      grid: false,
+      options: [
+        { label: "目に少しかかるくらい", desc: "前髪を下ろすと目元にかかる長さ", value: "long" },
+        { label: "眉くらい", desc: "前髪が眉のあたりまでの長さ", value: "medium" },
+        { label: "おでこが出る短さ", desc: "前髪を下ろしてもおでこが見える長さ", value: "short" }
+      ]
+    },
+    {
+      cat: "06 / DAMAGE HISTORY",
+      title: "カラーやブリーチの履歴はありますか？",
+      key: "damage",
+      grid: false,
+      options: [
+        { label: "ブリーチあり", desc: "ブリーチをしたことがある（現在の髪に残っている）", value: "bleach" },
+        { label: "カラーのみ", desc: "ブリーチはなし。カラーはしている", value: "color" },
+        { label: "なし", desc: "カラーもブリーチもしていない", value: "none" }
+      ]
+    },
+    {
+      cat: "07 / IRON EXPERIENCE",
+      title: "ヘアアイロンの経験はどのくらいですか？",
+      key: "experience",
+      grid: false,
+      options: [
+        { label: "初めて・まだ不慣れ", desc: "簡単で失敗しにくいスタイルから提案します", value: "beginner" },
+        { label: "慣れている", desc: "難易度の高いスタイルも含めて提案します", value: "experienced" }
       ]
     }
   ];
@@ -1610,9 +1645,12 @@
   let currentStep = 0;
   const answers = {
     face: { value: "round", label: "丸顔" },
-    fashion: { value: "clean", label: "キレイめ" },
-    hair: { value: "hard", label: "硬毛・直毛" },
-    ironIssue: { value: "beginner", label: "初心者" }
+    fashion: { value: "clean", label: "キレイめ・韓国・大人モード" },
+    thickness: { value: "normal", label: "普通" },
+    curl: { value: "straight", label: "直毛" },
+    length: { value: "long", label: "目に少しかかるくらい" },
+    damage: { value: "none", label: "なし" },
+    experience: { value: "experienced", label: "慣れている" }
   };
 
   function renderQuestion() {
@@ -1621,8 +1659,8 @@
     document.getElementById("q-cat").textContent = q.cat;
     document.getElementById("q-title").textContent = q.title;
 
-    const segs = document.querySelectorAll("#segments .seg");
-    segs.forEach((s, i) => s.classList.toggle("active", i <= currentStep));
+    const segWrap = document.getElementById("segments");
+    segWrap.innerHTML = questions.map((_, i) => `<span class="seg${i <= currentStep ? " active" : ""}"></span>`).join("");
 
     const container = document.getElementById("q-options");
     container.className = q.grid ? "opt-list grid-2" : "opt-list";
@@ -1651,99 +1689,204 @@
     });
   }
 
-  function determineAndShowResult() {
-    let styleKey = "shadowMash";
-    const f = answers.fashion.value;
-    if (f === "clean") styleKey = "centerPart";
-    else if (f === "casual") styleKey = "shadowMash";
-    else if (f === "wave") styleKey = "waveMash";
-    else if (f === "street") styleKey = "spiralMash";
-    else if (f === "biz") styleKey = "upBang";
+// ===== フェーズ2 診断ロジック（決定表に基づく再設計） =====
+// 雰囲気→スタイルの近さ（希望が軸。顔型の補正と関門で順位が変わる）
+const fashionAffinity = {
+clean: { centerPart: 100, waveMash: 60, upBang: 55, shadowMash: 50, spiralMash: 35},
+casual: { shadowMash: 100, waveMash: 70, centerPart: 55, spiralMash: 50, upBang: 40},
+wave: { waveMash: 100, shadowMash: 65, spiralMash: 60, centerPart: 55, upBang: 35},
+street: { spiralMash: 100, shadowMash: 60, waveMash: 55, upBang: 40, centerPart: 30},
+biz: { upBang: 100, centerPart: 65, shadowMash: 45, waveMash: 40, spiralMash: 25}
+};
+const prefStyleByFashion = { clean: "centerPart", casual: "shadowMash", wave: "waveMash", street: "spiralMash", biz: "upBang"};
+// 顔型×スタイルの相性補正（美容業界の共通理論に基づく調査より。マイナスが大きいほど似合わせに工夫が要る）
+const faceFitDelta = {
+round: { spiralMash: -15, shadowMash: -20, waveMash: -20},
+long: { centerPart: -20, spiralMash: -35, upBang: -60},
+base: { waveMash: -5, spiralMash: -5, upBang: -10, shadowMash: -45},
+oval: {}
+};
+const faceFitNotes = {
+"round:shadowMash": "外ハネはサイドに広がりやすいので、トップに高さを出して縦のラインを作ると締まって見えます",
+"round:waveMash": "波打ちはサイドにボリュームが出やすいので、ハチ周りはタイトに抑えるのがコツです",
+"round:spiralMash": "重めのカールは丸みと重なりやすいので、縦落ちを意識して軽めにほぐすとバランスが取れます",
+"long:centerPart": "分け目をぱっくり広く開けると縦長が強調されるので、分け目は狭めに取るのが似合わせのコツです",
+"long:spiralMash": "重め・縦落ちのカールは縦長を強調しやすいので、サイドに横の動きを足すと整います",
+"long:upBang": "前髪を真上に立てると縦長が強調されやすいので、立てすぎず少し前へ倒し気味にすると収まります",
+"base:shadowMash": "エラの位置で跳ねる外ハネはエラを強調して見えるので、跳ねさせる位置をエラより上にずらすと収まります",
+"base:upBang": "ハチ周りを抑えてトップで縦を作ると、骨格が綺麗にカバーできます"
+};
+// 下地アイテム（公式情報に基づく。ダメージ・くせで切り替える）
+const baseProducts = {
+saracare: { name: "さらけあ（ヘアミルク）", desc: "アイロン前の下地ミルク。熱に反応するヒートプロテクト成分が、うねりやパサつきを抑えます。", url: "https://kantanseries.com/saracare/"},
+saratsuya: { name: "さらつや（ヘアオイル）", desc: "アイロン前の下地オイル。軽くまとまって、スタイリングの土台を作ります。", url: "https://kantanseries.com/saratsuya/"}
+};
 
-    renderResultByKey(styleKey);
-  }
+let diagnosed = false;
 
-  function renderResultByKey(styleKey) {
-    document.getElementById("quiz-screen").classList.add("hidden");
-    document.getElementById("result-screen").classList.remove("hidden");
+// 温度: 太さ・硬さの基本温度を、ダメージ歴の上限でキャップする
+function computeTemp() {
+const baseMap = { soft: 130, normal: 165, hard: 170};
+const base = baseMap[answers.thickness.value] || 165;
+let cap = Infinity;
+let capReason = "";
+if (answers.damage.value === "color") { cap = 160; capReason = "カラー毛のため、上限160°Cに抑えています";}
+if (answers.damage.value === "bleach") {
+cap = answers.curl.value === "strong"? 150: 140;
+capReason = `ブリーチ毛のため、上限${cap}°Cに抑えています`;
+}
+const temp = Math.min(base, cap);
+return { temp: `${temp}°C`, capped: temp < base, capReason};
+}
 
-    const res = stylesDB[styleKey];
+function determineAndShowResult() {
+diagnosed = true;
+const fashion = answers.fashion.value;
+const prefKey = prefStyleByFashion[fashion];
+const mashStyles = ["shadowMash", "waveMash", "spiralMash"];
+const notes = [];
 
-    // 髪質別の推奨温度算出
-    const tempMap = {
-      soft: { temp: "150°C", label: "軟毛・猫っ毛向けの目安温度" },
-      hard: { temp: "175°C", label: "硬毛・直毛向けの目安温度" },
-      wavy: { temp: "160°C", label: "くせ毛向けの目安温度" }
-    };
-    const tempInfo = tempMap[answers.hair.value] || tempMap.hard;
+const scored = Object.keys(stylesDB).map(key => {
+let excluded = null;
+if (mashStyles.includes(key) && answers.length.value!== "long") excluded = "length";
+if (key === "spiralMash" && answers.experience.value === "beginner") excluded = excluded || "beginner";
+const delta = (faceFitDelta[answers.face.value] || {})[key] || 0;
+const score = excluded? -Infinity: (fashionAffinity[fashion][key] || 0) + delta;
+return { key, excluded, delta, score};
+});
+const chosen = scored.filter(s =>!s.excluded).sort((a, b) => b.score - a.score)[0].key;
+const chosenName = stylesDB[chosen].name;
+const pref = scored.find(s => s.key === prefKey);
 
-    // ヘッダー＆スペック反映
-    document.getElementById("res-code").textContent = res.code;
-    document.getElementById("res-en").textContent = res.en;
-    document.getElementById("res-name").textContent = res.name;
-    document.getElementById("spec-diff").textContent = res.diff;
-    document.getElementById("spec-temp").textContent = tempInfo.temp;
-    document.getElementById("spec-time").textContent = res.time;
-    document.getElementById("res-desc").textContent = res.desc;
+if (prefKey === chosen) {
+notes.push("ご希望の雰囲気に最も近いスタイルです。");
+} else if (pref.excluded === "length") {
+notes.push(`ご希望の雰囲気に近い「${stylesDB[prefKey].name}」は、前髪が目にかかる長さが必要なため、今回は候補から外しました。髪が伸びてきたら挑戦できます。代わりに、短めでも作れる「${chosenName}」を提案します。`);
+} else if (pref.excluded === "beginner") {
+notes.push(`ご希望の「${stylesDB[prefKey].name}」は難易度★★★で、初心者のうちは挫折しやすいスタイルです。まずは「${chosenName}」から始めて、慣れてきたら図鑑から手順を確認してみてください。`);
+} else {
+const reason = faceFitNotes[`${answers.face.value}:${prefKey}`] || "顔型との相性を考慮しました";
+notes.push(`ご希望の雰囲気では「${stylesDB[prefKey].name}」が近いのですが、${reason}ため、今回は「${chosenName}」を提案します。`);
+}
+const chosenFitNote = faceFitNotes[`${answers.face.value}:${chosen}`];
+if (chosenFitNote) notes.push(`似合わせのコツ：${chosenFitNote}`);
 
-    // ビジュアル（SVG図解＆YouTube埋め込み）
-    document.getElementById("svg-stage").innerHTML = styleSVGs[styleKey];
-    document.getElementById("yt-iframe").src = `https://www.youtube.com/embed/${res.videoId}?rel=0`;
-    switchVisualTab('diagram');
+renderResultByKey(chosen, false, notes);
+}
 
-    // アイロン操作セクション
-    document.getElementById("res-iron-title").textContent = res.ironTitle;
-    document.getElementById("res-hair-type-label").textContent = tempInfo.label;
-    document.getElementById("res-temp-large").textContent = tempInfo.temp;
+function renderResultByKey(styleKey, fromCatalog, fitNotes) {
+document.getElementById("quiz-screen").classList.add("hidden");
+document.getElementById("result-screen").classList.remove("hidden");
 
-    const stepsList = document.getElementById("res-motion-steps");
-    stepsList.innerHTML = res.steps.map((st, i) => `
-      <li><span class="step-idx mono">0${i + 1}</span><span>${st}</span></li>
-    `).join("");
+const res = stylesDB[styleKey];
+const personal =!fromCatalog;
+const tempInfo = computeTemp();
 
-    document.getElementById("res-yt-link").href = res.videoUrl;
+// ヘッダー＆スペック反映
+document.getElementById("res-code").textContent = res.code;
+document.getElementById("res-en").textContent = res.en;
+document.getElementById("res-name").textContent = res.name;
+document.getElementById("spec-diff").textContent = res.diff;
+document.getElementById("spec-temp").textContent = personal? tempInfo.temp: "—";
+document.getElementById("spec-time").textContent = res.time;
+document.getElementById("res-desc").textContent = res.desc;
 
-    // アイロンの悩みに合わせたパーソナル購買ピッチ
-    const pitchMap = {
-      beginner: "この診断でご紹介した動きに合わせた新作ヘアアイロンは、12月上旬の発売を予定しています。仕様や販売ページは、発売時にこのページでご案内します。",
-      control: "この診断でご紹介した動きに合わせた新作ヘアアイロンは、12月上旬の発売を予定しています。仕様や販売ページは、発売時にこのページでご案内します。",
-      hold: "この診断でご紹介した動きに合わせた新作ヘアアイロンは、12月上旬の発売を予定しています。仕様や販売ページは、発売時にこのページでご案内します。"
-    };
-    document.getElementById("res-iron-pitch").textContent = pitchMap[answers.ironIssue.value] || pitchMap.control;
+// ビジュアル（SVG図解＆YouTube埋め込み）
+document.getElementById("svg-stage").innerHTML = styleSVGs[styleKey];
+document.getElementById("yt-iframe").src = `https://www.youtube.com/embed/${res.videoId}?rel=0`;
+switchVisualTab('diagram');
 
-    // KANTAN series 2ステップ処方
-    document.getElementById("wax-base-name").textContent = res.baseWax.name;
-    document.getElementById("wax-base-desc").textContent = res.baseWax.desc;
-    document.getElementById("wax-base-url").href = res.baseWax.url;
+// アイロン操作セクション
+document.getElementById("res-iron-title").textContent = res.ironTitle;
+document.getElementById("res-hair-type-label").textContent = personal? "あなたの髪質・ダメージ歴に合わせた目安温度": "温度は診断を受けると、あなたの髪質に合わせて算出されます";
+document.getElementById("res-temp-large").textContent = personal? tempInfo.temp: "—";
 
-    document.getElementById("wax-main-name").textContent = res.mainWax.name;
-    document.getElementById("wax-main-desc").textContent = res.mainWax.desc;
-    document.getElementById("wax-main-url").href = res.mainWax.url;
+const stepsList = document.getElementById("res-motion-steps");
+stepsList.innerHTML = res.steps.map((st, i) => `
+<li><span class="step-idx mono">0${i + 1}</span><span>${st}</span></li>
+`).join("");
 
-    // 折りたたみサブ情報
-    const faceAdviceMap = {
-      round: "【丸顔×似合わせ】トップに高さを出しつつ、サイドのボリュームを抑えて縦のひし形を意識すると輪郭がシャープに引き締まります。",
-      long: "【面長×似合わせ】アイロンで耳周り〜サイドにふんわり丸み（横幅）を出すことで、縦長感が消えて一気に小顔に見えます。",
-      base: "【ベース型×似合わせ】膨らみやすいハチ周りはアイロン後にしっかり押さえ、顔周りに動きを集めることで骨格を綺麗にカバーできます。",
-      oval: "【卵型・逆三角×似合わせ】全体のシルエットをひし形に整えることで、元々のバランスの良さが最大限に引き立ちます。"
-    };
-    document.getElementById("acc-face-advice").textContent = faceAdviceMap[answers.face.value];
+document.getElementById("res-yt-link").href = res.videoUrl;
 
-    document.getElementById("acc-sub-wax").innerHTML = `
-      <strong style="color:var(--ink);">KANTAN series：${res.subWax.name}</strong>
-      <p style="margin:4px 0 8px;">${res.subWax.desc}</p>
-      <a href="${res.subWax.url}" target="_blank" rel="noopener" style="color:var(--ink); font-weight:700;">公式ページで見る ↗</a>
-    `;
+// 新作アイロンの案内（発売後に販売導線へ差し替え）
+document.getElementById("res-iron-pitch").textContent = "この診断でご紹介した動きに合わせた新作ヘアアイロンは、12月上旬の発売を予定しています。仕様や販売ページは、発売時にこのページでご案内します。";
 
-    document.getElementById("karte-list").innerHTML = `
-      <li><strong>希望スタイル</strong>${res.name}</li>
-      <li><strong>骨格・髪質</strong>${answers.face.label} ／ ${answers.hair.label}</li>
-      <li><strong>カット仕様</strong>${res.karteCut}</li>
-    `;
+// 診断の根拠・注意点
+const notesEl = document.getElementById("res-fit-notes");
+let notes = [];
+if (!personal) {
+notes = ["これは図鑑からの表示です（未診断）。温度と処方は、診断を受けるとあなたの髪質・長さ・ダメージ歴に合わせて算出されます。"];
+} else {
+notes = (fitNotes || []).slice();
+if (tempInfo.capped) notes.push(`温度について：${tempInfo.capReason}。`);
+const needsCare = answers.damage.value!== "none" || answers.curl.value === "strong";
+notes.push(needsCare
+? "下地は、ダメージ歴・くせに合わせて「さらけあ（ヘアミルク）」を選びました。"
+: "下地は、軽い仕上がりの「さらつや（ヘアオイル）」を選びました。");
+if (answers.thickness.value === "soft" && res.mainWax.name!== "コンクリ") {
+notes.push("軟毛でボリュームが出にくい場合は、メインの代わりに「コンクリ」（軟毛でも束感・ボリュームが出せるクレイワックス）も選択肢になります。");
+}
+}
+if (notes.length) {
+notesEl.innerHTML = notes.map(n => `<li>${n}</li>`).join("");
+notesEl.classList.remove("hidden");
+} else {
+notesEl.innerHTML = "";
+notesEl.classList.add("hidden");
+}
 
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
+// KANTAN series 2ステップ処方
+const needsCare = answers.damage.value!== "none" || answers.curl.value === "strong";
+const base = needsCare? baseProducts.saracare: baseProducts.saratsuya;
+const baseLink = document.getElementById("wax-base-url");
+if (personal) {
+document.getElementById("wax-base-name").textContent = base.name;
+document.getElementById("wax-base-desc").textContent = base.desc;
+baseLink.href = base.url;
+baseLink.textContent = "詳細を見る ↗︎";
+baseLink.onclick = null;
+} else {
+document.getElementById("wax-base-name").textContent = "診断で提案します";
+document.getElementById("wax-base-desc").textContent = "下地アイテムは、診断を受けるとダメージ歴やくせに合わせて提案されます。";
+baseLink.href = "#";
+baseLink.textContent = "診断を受ける →";
+baseLink.onclick = (e) => { e.preventDefault(); restartQuiz();};
+}
 
+document.getElementById("wax-main-name").textContent = res.mainWax.name;
+document.getElementById("wax-main-desc").textContent = res.mainWax.desc;
+document.getElementById("wax-main-url").href = res.mainWax.url;
+
+// 折りたたみサブ情報
+const faceAdviceMap = {
+round: "トップに高さを出し、サイドのボリュームを抑えて縦のひし形を意識すると、輪郭がシャープに引き締まって見えます。",
+long: "縦のラインを足さず、サイドに横の動きを出すのが基本です。トップを高くしすぎたり、前髪を真上に立てたりすると縦長が強調されるので避けましょう。",
+base: "ハチ周りは抑えてトップで縦を作り、サイドは締めると骨格が綺麗にカバーできます。エラの位置で跳ねる外ハネはエラを強調して見えるので、跳ねさせる位置をずらすのがコツです。",
+oval: "バランスの良い骨格なので、ひし形シルエットを保てば幅広いスタイルが似合います。顔を隠しすぎないのがポイントです。"
+};
+document.getElementById("acc-face-advice").textContent = personal
+? faceAdviceMap[answers.face.value]
+: "診断を受けると、あなたの骨格に合わせた似合わせのコツを表示します。";
+
+document.getElementById("acc-sub-wax").innerHTML = `
+<strong style="color:var(--ink);">KANTAN series：${res.subWax.name}</strong>
+<p style="margin:4px 0 8px;">${res.subWax.desc}</p>
+<a href="${res.subWax.url}" target="_blank" rel="noopener" style="color:var(--ink); font-weight:700;">公式ページで見る ↗</a>
+`;
+
+document.getElementById("karte-list").innerHTML = personal? `
+<li><strong>希望スタイル</strong>${res.name}</li>
+<li><strong>骨格・髪質</strong>${answers.face.label} ／ ${answers.thickness.label} ／ ${answers.curl.label}</li>
+<li><strong>長さ・ダメージ</strong>前髪：${answers.length.label} ／ ダメージ：${answers.damage.label}</li>
+<li><strong>カット仕様</strong>${res.karteCut}</li>
+`: `
+<li><strong>希望スタイル</strong>${res.name}</li>
+<li><strong>骨格・髪質</strong>未診断（図鑑からの表示）</li>
+<li><strong>カット仕様</strong>${res.karteCut}</li>
+`;
+
+window.scrollTo({ top: 0, behavior: "smooth"});
+}
   function switchVisualTab(mode) {
     const isDiagram = (mode === 'diagram');
     document.getElementById("tab-diagram").classList.toggle("active", isDiagram);
@@ -1775,7 +1918,7 @@
               <span class="mono" style="font-size:10px; color:var(--heat); font-weight:700;">${s.code} / ${s.diff}</span>
               <div style="font-size:15px; font-weight:900; margin:2px 0 4px;">${s.name}</div>
               <p style="font-size:11px; color:var(--ink-sub); line-height:1.4;">優先操作：${s.ironTitle}</p>
-              <button class="cat-select-btn" onclick="toggleCatalog(false); renderResultByKey('${key}');">この診断結果を見る →</button>
+              <button class="cat-select-btn" onclick="toggleCatalog(false); renderResultByKey('${key}', true);">この診断結果を見る →</button>
             </div>
           </div>
         `;
