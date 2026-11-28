@@ -1376,10 +1376,12 @@
       border: 1px solid var(--w-line);
       border-radius: 18px;
       height: 116px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 6px;
+      overflow: hidden;
+    }
+    .cat-thumb {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center 22%;
+      display: block;
     }
     .catalog-card .mono {
       font-size: 9px !important;
@@ -2271,7 +2273,7 @@ window.scrollTo({ top: 0, behavior: "smooth"});
         const s = stylesDB[key];
         return `
           <div class="catalog-card">
-            <div class="cat-svg-box">${styleSVGs[key]}</div>
+            <div class="cat-svg-box"><img class="cat-thumb" src="https://i.ytimg.com/vi/${s.videoId}/maxresdefault.jpg" onload="if(this.naturalWidth>0&&this.naturalWidth<=120&&!this.src.includes('hqdefault'))this.src='https://i.ytimg.com/vi/${s.videoId}/hqdefault.jpg';" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${s.videoId}/hqdefault.jpg';" alt="${s.name}の完成形イメージ" loading="lazy"></div>
             <div>
               <span class="mono" style="font-size:10px; color:var(--heat); font-weight:700;">${s.code} / ${s.diff}</span>
               <div style="font-size:15px; font-weight:900; margin:2px 0 4px;">${s.name}</div>
