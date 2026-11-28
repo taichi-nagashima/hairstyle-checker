@@ -607,6 +607,10 @@
       color: var(--ivory);
     }
 
+    .safety-note {
+      font-size: 11px; line-height: 1.7; color: var(--ink-sub);
+      border-top: 1px solid var(--line); padding-top: 10px; margin-top: 14px;
+    }
     .motion-steps {
       list-style: none;
       display: flex;
@@ -1234,11 +1238,13 @@
 
       <div class="recipe-panel">
         <div class="temp-display">
-          <span id="res-hair-type-label" class="temp-label">あなたの髪質に合わせた推奨温度</span>
+          <span id="res-hair-type-label" class="temp-label">あなたの髪質に合わせた目安温度</span>
           <span id="res-temp-large" class="temp-number mono">160°C</span>
         </div>
 
         <ul id="res-motion-steps" class="motion-steps"></ul>
+
+        <p class="safety-note">※ 温度と手順は目安です。髪が完全に乾いた状態で使ってください。ブリーチ・パーマなどで傷んだ髪は、低めの温度から試してください。根元を挟むときは頭皮に触れないよう注意してください（やけど防止）。</p>
 
         <a id="res-yt-link" href="#" target="_blank" rel="noopener" class="yt-direct-btn">
           <span>YouTubeアプリで<wbr>解説動画を<wbr>フル視聴する</span>
@@ -1246,25 +1252,14 @@
         </a>
       </div>
 
-      <!-- 新作アイロン購買訴求エリア -->
+      <!-- 新作アイロン案内エリア（発売後に販売導線へ差し替え） -->
       <div class="iron-product-box">
-        <span class="gear-eyebrow mono">NEW RELEASE / ENGINEERED BY MIKAMI</span>
-        <h3 class="gear-headline">「技術不足」ではなく<wbr>「道具」を変えるだけで、<wbr>この動きは<wbr>1発で決まる。</h3>
+        <span class="gear-eyebrow mono">COMING SOON / ENGINEERED BY MIKAMI</span>
+        <h3 class="gear-headline">新作ヘアアイロンは<wbr>12月上旬<wbr>発売予定です。</h3>
         <p id="res-iron-pitch" class="gear-solution-text"></p>
 
-        <div class="compare-table">
-          <div class="comp-col bad">
-            <span class="comp-head">一般的なアイロン</span>
-            <p id="comp-bad-text">プレートが<wbr>引っかかり、<wbr>手首を返す時に<wbr>角跡や<wbr>ヤケドの<wbr>リスクがある。</p>
-          </div>
-          <div class="comp-col good">
-            <span class="comp-head">MIKAMI 新作アイロン</span>
-            <p id="comp-good-text">メンズの<wbr>短い毛束でも<wbr>滑らかに抜け、<wbr>計算された<wbr>ラウンド形状で<wbr>カールが<wbr>均一に入る。</p>
-          </div>
-        </div>
-
-        <button class="cta-primary" onclick="alert('ここに新作ヘアアイロンの販売ページURLを設定します')">
-          <span>新作ヘアアイロンの<wbr>詳細・購入へ →</span>
+        <button class="cta-primary" disabled aria-disabled="true">
+          <span>12月上旬<wbr>発売予定</span>
         </button>
       </div>
     </div>
@@ -1272,7 +1267,7 @@
     <!-- 3. KANTAN series 2ステップ処方（下地＋仕上げ） -->
     <div class="pairing-module">
       <div class="pm-head">
-        <h3 class="pm-title">アイロンの形を<wbr>1日固定する処方</h3>
+        <h3 class="pm-title">スタイリングの<wbr>2ステップ</h3>
         <span class="pm-kicker mono">KANTAN SERIES</span>
       </div>
       <div class="pm-grid">
@@ -1312,16 +1307,8 @@
       </details>
 
       <details class="minimal-acc">
-        <summary>ベースカットの相談<wbr>（SKILL 渋谷店 担当＆<wbr>オーダー表）</summary>
+        <summary>ベースカットの相談<wbr>（オーダー表）</summary>
         <div class="acc-content">
-          <p class="salon-lead phrase">アイロンが劇的に<wbr>やりやすくなる<wbr>ベースカットを<wbr>頼むなら、<wbr>このスタイルを<wbr>得意とする<wbr>渋谷店の<wbr>スタイリストへ。</p>
-          <div class="stylist-mini">
-            <div>
-              <div id="st-name" class="st-name"></div>
-              <div id="st-comment" class="st-comment"></div>
-            </div>
-            <span id="st-spec" class="st-tag"></span>
-          </div>
           <div class="karte-label"><span>美容師に見せるだけ<wbr>オーダーメモ</span><span class="mono">ORDER SHEET</span></div>
           <ul id="karte-list" class="karte-mini"></ul>
         </div>
@@ -1451,10 +1438,9 @@
         "サイドの毛束をやや斜めに挟み、手首を返さず「前に引き出しながら」スルーする",
         "熱が冷める前に手ぐしで後ろへかき上げると、自然なS字の毛流れが固定される"
       ],
-      baseWax: { name: "サラツヤ（オイル）", desc: "アイロン前に2プッシュ。熱保護＋毛流れの跡がつきやすくなる必須下地。", url: "https://kantanseries.com/saratsuya/" },
-      mainWax: { name: "うるつや", desc: "色気のあるツヤ感と、1日崩れない毛流れキープ力を両立。", url: "https://kantanseries.com/urutsuya/" },
+      baseWax: { name: "サラツヤ（オイル）", desc: "アイロン前に使う下地オイル。目安は2プッシュ。", url: "https://kantanseries.com/saratsuya/" },
+      mainWax: { name: "うるつや", desc: "ツヤ感のある仕上がり向けのワックス。", url: "https://kantanseries.com/urutsuya/" },
       subWax: { name: "ニュアンス", desc: "固めすぎず、すっぴん風の自然な毛流れに仕上げたい日に最適。", url: "https://kantanseries.com/nuance/" },
-      stylist: { name: "鎌田 なぎさ", spec: "ナチュラル特化", comment: "作り込みすぎない清潔感抜群の毛流れカットはお任せください（DM予約可）" },
       karteCut: "前髪目〜鼻下のセンターパートベース。耳裏が膨らまないようツーブロック＆毛量調整。"
     },
     shadowMash: {
@@ -1463,7 +1449,7 @@
       name: "無造作シャドウマッシュ",
       diff: "★☆☆",
       time: "5 MIN",
-      desc: "波打ちなどの難しい技術を使わず、「外ハネ」をランダムに入れて散らすだけで空気感が出るトレンドマッシュ。アイロン初心者でも5分でパーマ級の動きが作れます。",
+      desc: "波打ちなどの難しい技術を使わず、「外ハネ」をランダムに入れて散らすだけで空気感が出るトレンドマッシュ。アイロン初心者でも取り入れやすい動きです。",
       ironTitle: "中間から曲げる「外ハネ散らし」",
       videoId: "CnCOdVvWx_c",
       videoUrl: "https://youtu.be/CnCOdVvWx_c?si=119CIhJJXVM6ZpEE",
@@ -1472,10 +1458,9 @@
         "根元からスーッと引き、毛先ではなく「中間あたり」でグッと外ハネに曲げる",
         "熱が冷める瞬間に指でランダムに散らすことで、ふんわりした空気感が生まれる"
       ],
-      baseWax: { name: "さらけあ", desc: "アイロン前のベースケアに。髪の絡まりを防いでワックスの馴染みを劇的に向上。", url: "https://kantanseries.com/saracare/" },
-      mainWax: { name: "ゆるたば", desc: "マットな質感なのに一切絡まず、今っぽい緩い束感が簡単に作れる人気作。", url: "https://kantanseries.com/yurutaba/" },
+      baseWax: { name: "さらけあ", desc: "アイロン前に使うベースケアアイテム。", url: "https://kantanseries.com/saracare/" },
+      mainWax: { name: "ゆるたば", desc: "マットな質感で、緩い束感を作りたい時に。", url: "https://kantanseries.com/yurutaba/" },
       subWax: { name: "ふわもち", desc: "髪が短めの人や、さらに強いキープ力で束感を維持したい日に。", url: "https://kantanseries.com/fuwamochi/" },
-      stylist: { name: "柴山 正人", spec: "王道メンズカット", comment: "アイドル系・王道の束感マッシュシルエットを最高にカッコよく切ります！" },
       karteCut: "目元ギリギリのラウンドマッシュベース。外ハネが動くよう表面にレイヤーを入れる。"
     },
     waveMash: {
@@ -1493,10 +1478,9 @@
         "そのまま少し下にずらし、手首を返して「外ハネ」→「内巻き」と交互に熱を通す",
         "最後にワックスを根元から立ち上げるように揉み込み、放射状に振り下ろす"
       ],
-      baseWax: { name: "さらけあ", desc: "波打ちの連続熱ダメージから髪を守り、均一なウェーブ形成をサポート。", url: "https://kantanseries.com/saracare/" },
-      mainWax: { name: "ふわもち", desc: "波打ちで作った空気感と立体的な束感を、重くならずに1日中しっかりホールド。", url: "https://kantanseries.com/fuwamochi/" },
+      baseWax: { name: "さらけあ", desc: "アイロン前に使うベースケアアイテム。", url: "https://kantanseries.com/saracare/" },
+      mainWax: { name: "ふわもち", desc: "波打ちの空気感と束感を仕上げるワックス。", url: "https://kantanseries.com/fuwamochi/" },
       subWax: { name: "ゆるたば", desc: "作り込みすぎない、ラフで緩めの波打ちマッシュに仕上げたい日に。", url: "https://kantanseries.com/yurutaba/" },
-      stylist: { name: "横田 結希", spec: "骨格似合わせ", comment: "カッコよくしか出来ません！波打ちが映える最高のシルエットを作ります。" },
       karteCut: "波打ちが2〜3段入る長さを残したマッシュベース。ハチ周りは膨らまないようタイトに。"
     },
     spiralMash: {
@@ -1514,10 +1498,9 @@
         "毛束をねじりながらアイロンを半回転させ、下方向へゆっくり引き抜く",
         "カールをほぐしすぎないよう、ツヤ系ワックスを揉み込んでリッジ（山）を出す"
       ],
-      baseWax: { name: "サラツヤ（オイル）", desc: "スパイラル前に馴染ませることで、パサつきを抑えて濡れ感のあるカールに。", url: "https://kantanseries.com/saratsuya/" },
-      mainWax: { name: "うるたば", desc: "スパイラルの立体的なカールと艶やかな束感をくっきり際立たせる。", url: "https://kantanseries.com/urutaba/" },
+      baseWax: { name: "サラツヤ（オイル）", desc: "スパイラル前に馴染ませる下地オイル。濡れ感のある仕上がりに。", url: "https://kantanseries.com/saratsuya/" },
+      mainWax: { name: "うるたば", desc: "スパイラルのカールと束感を仕上げるワックス。", url: "https://kantanseries.com/urutaba/" },
       subWax: { name: "うるつや", desc: "さらに色気のあるウェットなツヤ感を強調したい日に。", url: "https://kantanseries.com/urutsuya/" },
-      stylist: { name: "木下 仁来", spec: "パーマ・動き特化", comment: "アイロンセットしやすいカットから、本物のスパイラルパーマまでお任せ下さい！" },
       karteCut: "重めマッシュベース。スパイラルで巻いた時に目元へ落ちる長さを計算してカット。"
     },
     upBang: {
@@ -1535,10 +1518,9 @@
         "アイロンを縦に入れて前髪の根元〜2段目にサッと熱を通し、立ち上がりを強化する",
         "ワックスを分け目の根元にしっかり押し込むように馴染ませ、スプレーで固定する"
       ],
-      baseWax: { name: "サラツヤ（オイル）", desc: "ドライヤー前に1プッシュ。シクロペンタシロキサン配合で立ち上がりの跡がつきやすくなります。", url: "https://kantanseries.com/saratsuya/" },
-      mainWax: { name: "コンクリ", desc: "立ち上げた前髪とシャープな束感を、風の日でも1日中ガチッと強力キープ。", url: "https://kantanseries.com/concre/" },
+      baseWax: { name: "サラツヤ（オイル）", desc: "ドライヤー前に使う下地オイル。目安は1プッシュ。", url: "https://kantanseries.com/saratsuya/" },
+      mainWax: { name: "コンクリ", desc: "立ち上げた前髪とシャープな束感を作るワックス。", url: "https://kantanseries.com/concre/" },
       subWax: { name: "かちっと", desc: "ツヤを出しながら速乾でパリッと固めたいビジネス・短髪派に。", url: "https://kantanseries.com/kachitto/" },
-      stylist: { name: "岩本 桂弥", spec: "短髪・骨格補正", comment: "立ち上げやすい前髪カットと360度綺麗なショートシルエットを作ります！" },
       karteCut: "前髪が立ち上がりやすいショートレイヤーベース。サイドはツーブロックでタイトに。"
     }
   };
@@ -1670,9 +1652,9 @@
 
     // 髪質別の推奨温度算出
     const tempMap = {
-      soft: { temp: "150°C", label: "軟毛・猫っ毛のあなたへの最適温度" },
-      hard: { temp: "175°C", label: "硬毛・直毛のあなたへの最適温度" },
-      wavy: { temp: "160°C", label: "くせ毛を伸ばして曲げる最適温度" }
+      soft: { temp: "150°C", label: "軟毛・猫っ毛向けの目安温度" },
+      hard: { temp: "175°C", label: "硬毛・直毛向けの目安温度" },
+      wavy: { temp: "160°C", label: "くせ毛向けの目安温度" }
     };
     const tempInfo = tempMap[answers.hair.value] || tempMap.hard;
 
@@ -1704,9 +1686,9 @@
 
     // アイロンの悩みに合わせたパーソナル購買ピッチ
     const pitchMap = {
-      beginner: `「${res.ironTitle}」を初心者が失敗する最大の原因は、プレートが太すぎて根元や毛先の感覚が掴めないことです。みかみプロデュースの新作アイロンは、指先感覚で動かせるスリム設計のため、初日から動画通りの動きが再現できます。`,
-      control: `「${res.ironTitle}」で変な折れ跡がつくのは、プレートの角が引っかかっている証拠です。新作アイロンは手首を返しやすいラウンドエッジ構造を採用し、滑らせるだけで均一なカールと毛流れが入ります。`,
-      hold: `硬い髪や湿気ですぐに「${res.ironTitle}」が取れてしまうのは、熱ムラが原因です。新作アイロンは1スルーで芯まで均一に熱を伝え、キューティクルを整えながら夜まで形をロックします。`
+      beginner: "この診断でご紹介した動きに合わせた新作ヘアアイロンは、12月上旬の発売を予定しています。仕様や販売ページは、発売時にこのページでご案内します。",
+      control: "この診断でご紹介した動きに合わせた新作ヘアアイロンは、12月上旬の発売を予定しています。仕様や販売ページは、発売時にこのページでご案内します。",
+      hold: "この診断でご紹介した動きに合わせた新作ヘアアイロンは、12月上旬の発売を予定しています。仕様や販売ページは、発売時にこのページでご案内します。"
     };
     document.getElementById("res-iron-pitch").textContent = pitchMap[answers.ironIssue.value] || pitchMap.control;
 
@@ -1734,10 +1716,6 @@
       <a href="${res.subWax.url}" target="_blank" rel="noopener" style="color:var(--ink); font-weight:700;">公式ページで見る ↗</a>
     `;
 
-    // SKILL 渋谷店 サブ枠
-    document.getElementById("st-name").textContent = res.stylist.name;
-    document.getElementById("st-spec").textContent = res.stylist.spec;
-    document.getElementById("st-comment").textContent = `💬 ${res.stylist.comment}`;
     document.getElementById("karte-list").innerHTML = `
       <li><strong>希望スタイル</strong>${res.name}</li>
       <li><strong>骨格・髪質</strong>${answers.face.label} ／ ${answers.hair.label}</li>
