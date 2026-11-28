@@ -675,6 +675,19 @@
       background: #000;
     }
     .photo-pane iframe { width: 100%; height: 100%; border: none; display: block; }
+    .yt-facade {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      padding: 0; border: none; background: #000; cursor: pointer; display: block;
+    }
+    .yt-facade img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .yt-play {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      width: 68px; height: 68px; border-radius: 50%;
+      background: rgba(10, 20, 48, .72); color: #fff;
+      border: 1px solid rgba(255, 255, 255, .55);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; padding-left: 4px;
+    }
 
     .ed-body {
       padding: 40px 0 56px;
@@ -1511,7 +1524,11 @@
 
         <!-- タブ1: YouTube実演プレビュー -->
         <div id="pane-video" class="photo-pane">
-          <iframe id="yt-iframe" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <button id="yt-facade" class="yt-facade" onclick="playVideo()" aria-label="完成形の実演動画を再生する">
+            <img id="yt-thumb" src="" alt="完成形イメージ（動画サムネイル）">
+            <span class="yt-play">▶</span>
+          </button>
+          <iframe id="yt-iframe" class="hidden" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
       </div>
 
@@ -2083,7 +2100,14 @@ document.getElementById("res-desc").textContent = res.desc;
 
 // ビジュアル（SVG図解＆YouTube埋め込み）
 document.getElementById("svg-stage").innerHTML = styleSVGs[styleKey];
-document.getElementById("yt-iframe").src = `https://www.youtube.com/embed/${res.videoId}?rel=0&enablejsapi=1`;
+const ytThumb = document.getElementById("yt-thumb");
+ytThumb.src = `https://i.ytimg.com/vi/${res.videoId}/hqdefault.jpg`;
+ytThumb.alt = `${res.name}の完成形イメージ（動画サムネイル）`;
+document.getElementById("yt-facade").dataset.videoId = res.videoId;
+document.getElementById("yt-facade").classList.remove("hidden");
+const ytIfr = document.getElementById("yt-iframe");
+ytIfr.classList.add("hidden");
+ytIfr.src = "";
 switchVisualTab('video');
 
 // アイロン操作セクション
@@ -2177,6 +2201,16 @@ document.getElementById("karte-list").innerHTML = personal? `
 
 window.scrollTo({ top: 0, behavior: "smooth"});
 }
+  function playVideo() {
+    const facade = document.getElementById("yt-facade");
+    const vid = facade.dataset.videoId;
+    if (!vid) return;
+    const ifr = document.getElementById("yt-iframe");
+    ifr.src = `https://www.youtube.com/embed/${vid}?rel=0&enablejsapi=1&autoplay=1`;
+    ifr.classList.remove("hidden");
+    facade.classList.add("hidden");
+  }
+
   function switchVisualTab(mode) {
     const isDiagram = (mode === 'diagram');
     document.getElementById("tab-diagram").classList.toggle("active", isDiagram);
