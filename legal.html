@@ -3,47 +3,132 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#F3F0EA">
+  <meta name="theme-color" content="#0A1430">
   <meta name="format-detection" content="telephone=no">
-  <title>運営者情報・利用規約・プライバシーポリシー・免責事項｜KANTAN SERIES</title>
+  <title>運営者情報・利用規約・プライバシーポリシー・免責事項｜SAIGEN SERIES</title>
   <style>
+    /* SAIGEN SERIES — legal（白基調の読み物ページ／診断ページと同じ色・書体・ピル） */
     :root {
-      --bg: #F3F0EA;
-      --ink: #121212;
-      --ink-sub: #5A564E;
-      --line: #D8D2C6;
-      --heat: #B4552D;
+      --navy: #0A1430;
+      --navy-2: #0F1E48;
+      --navy-3: #1F3B8C;
+      --gold: #C6A15B;
+      --gold-soft: #DCC08A;
+      --gold-deep: #8E6D32;
+      --bg: #FFFFFF;
+      --card: #F4F5F8;
+      --ink: #0B1020;
+      --ink-sub: #4A5163;
+      --ink-3: #868C9C;
+      --line: rgba(11, 16, 32, 0.11);
+      --line-strong: rgba(11, 16, 32, 0.24);
+      --heat: var(--gold-deep);
+      --f-sans: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic UI", "Yu Gothic", YuGothic, Meiryo, sans-serif;
+      --f-label: "Helvetica Neue", "Avenir Next", "Segoe UI", Roboto, Arial, var(--f-sans);
     }
     * { box-sizing: border-box; }
+    html { background: var(--bg); overflow-x: hidden; }
     body {
       margin: 0; background: var(--bg); color: var(--ink);
-      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
-      line-height: 1.85; font-size: 14px;
+      font-family: var(--f-sans);
+      line-height: 1.9; font-size: 14px; letter-spacing: .04em;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-break: strict;
       word-break: keep-all; overflow-wrap: anywhere;
     }
-    .wrap { max-width: 560px; margin: 0 auto; padding: 40px 20px 64px; }
-    .brand { font-family: "Didot", "Hiragino Mincho ProN", serif; letter-spacing: .18em; font-size: 11px; color: var(--ink-sub); text-transform: uppercase; }
-    h1 { font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; font-size: 22px; font-weight: 600; margin: 10px 0 6px; line-height: 1.5; }
-    .updated { font-size: 12px; color: var(--ink-sub); margin-bottom: 28px; }
-    nav.toc { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 14px 0; margin-bottom: 34px; }
-    nav.toc a { display: block; color: var(--ink); text-decoration: none; padding: 5px 0; font-size: 13.5px; }
-    nav.toc a span { color: var(--heat); margin-right: 8px; font-family: serif; font-style: italic; }
-    section { margin-bottom: 40px; }
-    h2 { font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; font-size: 17px; font-weight: 600; border-bottom: 2px solid var(--ink); padding-bottom: 6px; margin: 0 0 14px; }
-    h3 { font-size: 14px; margin: 18px 0 4px; }
-    p, li { font-size: 13.5px; }
-    ul { padding-left: 1.2em; margin: 6px 0; }
-    table { border-collapse: collapse; width: 100%; margin: 8px 0; }
-    th, td { border: 1px solid var(--line); padding: 8px 10px; font-size: 13.5px; text-align: left; vertical-align: top; }
-    th { width: 32%; background: rgba(18,18,18,.04); font-weight: 600; }
-    a { color: var(--heat); }
-    .back { display: inline-block; margin-top: 12px; color: var(--ink); text-decoration: none; border: 1px solid var(--ink); padding: 10px 22px; font-size: 13px; letter-spacing: .08em; }
-    .foot { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 14px; font-size: 11px; color: var(--ink-sub); letter-spacing: .12em; }
+    .wrap { max-width: 560px; margin: 0 auto; padding: 0 20px; }
+
+    /* ヘッダー：紺の全幅帯（border-image の外側描画でスクロールを生まない） */
+    .brand, h1, .updated { color: #fff; }
+    .brand {
+      display: flex; align-items: center; gap: 11px;
+      padding-top: 56px;
+      font-family: var(--f-label); font-weight: 400;
+      letter-spacing: .38em; font-size: 11.5px; text-transform: uppercase;
+      border-image: linear-gradient(#0E1B42, var(--navy)) fill 0 // 0 100vmax;
+    }
+    .brand::before {
+      content: ""; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--gold); box-shadow: 0 0 12px rgba(198, 161, 91, .7);
+    }
+    h1 {
+      font-size: clamp(19px, 5.2vw, 30px); font-weight: 300; letter-spacing: .02em;
+      font-feature-settings: "palt";
+      margin: 0; padding: 28px 0 14px; line-height: 1.55;
+      border-image: linear-gradient(var(--navy) 0 0) fill 0 // 0 100vmax;
+    }
+    .updated {
+      margin: 0; padding: 0 0 56px;
+      font-size: 12px; color: rgba(255, 255, 255, .56);
+      border-image: linear-gradient(var(--navy), #050A1A) fill 0 // 0 100vmax;
+    }
+
+    nav.toc {
+      margin: 40px 0 56px; padding: 8px 24px;
+      background: var(--card); border: 0; border-radius: 24px;
+    }
+    nav.toc a {
+      display: flex; align-items: baseline; gap: 14px;
+      color: var(--ink); text-decoration: none;
+      padding: 14px 0; font-size: 14px;
+      border-bottom: 1px solid var(--line);
+      transition: color .2s ease;
+    }
+    nav.toc a:last-child { border-bottom: 0; }
+    nav.toc a:hover { color: var(--navy-3); }
+    nav.toc a span {
+      color: var(--gold-deep); margin-right: 0;
+      font-family: var(--f-label); font-style: normal; font-weight: 300;
+      font-size: 12px; letter-spacing: .1em;
+    }
+
+    section { margin-bottom: 64px; scroll-margin-top: 24px; }
+    h2 {
+      font-size: 20px; font-weight: 400; letter-spacing: .06em; line-height: 1.5;
+      border-bottom: 1px solid var(--line-strong);
+      padding-bottom: 14px; margin: 0 0 20px;
+    }
+    h3 { font-size: 14.5px; font-weight: 500; margin: 26px 0 6px; }
+    p, li { font-size: 13.5px; color: var(--ink-sub); line-height: 1.95; }
+    ul { padding-left: 1.3em; margin: 8px 0; }
+    li + li { margin-top: 6px; }
+    li::marker { color: var(--gold); }
+    table {
+      border-collapse: separate; border-spacing: 0; width: 100%; margin: 8px 0 16px;
+      border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
+    }
+    th, td { border: 0; border-bottom: 1px solid var(--line); padding: 14px 16px; font-size: 13.5px; text-align: left; vertical-align: top; }
+    tr:last-child th, tr:last-child td { border-bottom: 0; }
+    th { width: 32%; background: var(--card); font-weight: 500; color: var(--ink); }
+    td { color: var(--ink-sub); }
+    a { color: var(--navy-3); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: var(--gold-deep); }
+
+    .back {
+      display: inline-flex; align-items: center; gap: 10px;
+      margin-top: 8px; color: #fff; text-decoration: none;
+      background: linear-gradient(160deg, var(--navy-2), var(--navy) 55%, #03050C);
+      border: 0; border-radius: 999px;
+      padding: 16px 30px; font-size: 13px; letter-spacing: .1em;
+      box-shadow: 0 14px 34px -16px rgba(10, 20, 48, .7);
+      transition: background .25s ease, color .25s ease, transform .18s ease;
+    }
+    .back:hover { background: var(--gold); color: var(--navy); }
+    .back:active { transform: scale(.985); }
+
+    /* フッター：紺→黒の全幅帯 */
+    .foot {
+      margin-top: 80px; padding: 32px 0 calc(56px + env(safe-area-inset-bottom));
+      font-family: var(--f-label); font-size: 10px; font-weight: 400;
+      color: rgba(255, 255, 255, .56); letter-spacing: .26em; text-transform: uppercase;
+      border-image: linear-gradient(var(--navy), #000) fill 0 // 0 100vmax;
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="brand">KANTAN SERIES</div>
+    <div class="brand">SAIGEN SERIES</div>
     <h1>運営者情報・利用規約・<br>プライバシーポリシー・免責事項</h1>
     <p class="updated">最終更新日：2026年11月28日</p>
 
@@ -57,9 +142,9 @@
     <section id="operator">
       <h2>01　運営者情報</h2>
       <table>
-        <tr><th>サービス名</th><td>KANTAN SERIES｜PERSONAL IRON &amp; STYLING（ヘアセット診断）</td></tr>
-        <tr><th>運営者</th><td>KANTAN series 運営事務局</td></tr>
-        <tr><th>お問い合わせ</th><td>本サービスに関するお問い合わせは、<a href="https://kantanseries.com/" target="_blank" rel="noopener">KANTAN series 公式サイト</a>よりご連絡ください。</td></tr>
+        <tr><th>サービス名</th><td>SAIGEN SERIES｜PERSONAL IRON &amp; STYLING（ヘアセット診断）</td></tr>
+        <tr><th>運営者</th><td>STORiiY株式会社</td></tr>
+        <tr><th>お問い合わせ</th><td>本サービスに関するお問い合わせは、<a href="https://saigenseries.com/" target="_blank" rel="noopener">SAIGEN SERIES 公式サイト</a>のお問い合わせフォーム、または info@saigenseries.com までご連絡ください。</td></tr>
       </table>
       <p>※ 本サービスは情報提供を目的とした無料のWebコンテンツです。本サービス自体が商品の販売を行うことはありません。商品の購入は、各商品の公式ページ（販売事業者）との間で成立します。</p>
     </section>
@@ -67,7 +152,7 @@
     <section id="terms">
       <h2>02　利用規約</h2>
       <h3>第1条（適用）</h3>
-      <p>本規約は、KANTAN series 運営事務局（以下「運営者」）が提供するヘアセット診断サービス（以下「本サービス」）の利用条件を定めるものです。利用者は、本サービスを利用することにより、本規約に同意したものとみなします。</p>
+      <p>本規約は、STORiiY株式会社（以下「運営者」）が提供するヘアセット診断サービス（以下「本サービス」）の利用条件を定めるものです。利用者は、本サービスを利用することにより、本規約に同意したものとみなします。</p>
       <h3>第2条（本サービスの内容）</h3>
       <p>本サービスは、質問への回答に応じてヘアスタイリングに関する一般的な情報を提示するコンテンツです。提示されるスタイル、温度、手順、製品情報は一般的な目安であり、個々の髪質・髪の状態に対する適合を保証するものではありません。</p>
       <h3>第3条（プロモーションの表示）</h3>
@@ -112,7 +197,7 @@
 
     <a class="back" href="./index.html">← 診断に戻る</a>
 
-    <div class="foot">KANTAN SERIES — Personal Iron &amp; Styling</div>
+    <div class="foot">SAIGEN SERIES — Personal Iron &amp; Styling</div>
   </div>
 </body>
 </html>
