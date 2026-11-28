@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#F3F0EA">
+  <meta name="description" content="7つの質問で、顔型・髪質・なりたい雰囲気に合うヘアスタイルとアイロンの使い方を提案する無料診断。KANTAN series の製品紹介（プロモーション）を含みます。">
+  <meta property="og:title" content="KANTAN SERIES｜PERSONAL IRON &amp; STYLING">
+  <meta property="og:description" content="7つの質問で、あなたに合うヘアスタイルとアイロンの使い方を診断します。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://taichi-nagashima.github.io/hairstyle-checker/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231C1A17'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='36' fill='%23F3F0EA' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
   <meta name="format-detection" content="telephone=no">
   <title>KANTAN SERIES｜PERSONAL IRON &amp; STYLING</title>
   <style>
@@ -988,6 +994,11 @@
       white-space: nowrap;
     }
 
+    .q-back-btn {
+      margin-top: 20px; background: none; border: none; cursor: pointer;
+      color: var(--muted); font-size: 13px; letter-spacing: .04em; padding: 10px 6px;
+    }
+    .q-back-btn:hover { color: var(--ink); }
     .reset-btn {
       width: 100%;
       min-height: 58px;
@@ -1165,8 +1176,8 @@
       <p class="intro-title">Personal Iron<br>&amp; Styling</p>
     </div>
     <div class="quiz-meta">
-      <span id="step-counter" class="mono">QUESTION 01 / 07</span>
-      <div class="step-segments" id="segments">
+      <span id="step-counter" class="mono" aria-live="polite">QUESTION 01 / 07</span>
+      <div class="step-segments" id="segments" role="progressbar" aria-label="診断の進み具合" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1">
         <span class="seg active"></span>
         <span class="seg"></span>
         <span class="seg"></span>
@@ -1177,6 +1188,7 @@
       <span id="q-cat" class="q-category mono">FACE ARCHITECTURE</span>
       <h2 id="q-title" class="q-heading"></h2>
       <div id="q-options" class="opt-list"></div>
+      <button id="q-back" class="q-back-btn hidden" onclick="goBack()">← 前の質問に戻る</button>
     </div>
   </div>
 
@@ -1328,6 +1340,7 @@
       </details>
     </div>
 
+    <button class="reset-btn en" id="share-btn" onclick="shareResult()">SHARE RESULT ↗</button>
     <button class="reset-btn en" onclick="restartQuiz()">← DIAGNOSE AGAIN</button>
   </div>
 </div>
@@ -1662,6 +1675,8 @@
 
     const segWrap = document.getElementById("segments");
     segWrap.innerHTML = questions.map((_, i) => `<span class="seg${i <= currentStep ? " active" : ""}"></span>`).join("");
+    segWrap.setAttribute("aria-valuenow", String(currentStep + 1));
+    document.getElementById("q-back").classList.toggle("hidden", currentStep === 0);
 
     const container = document.getElementById("q-options");
     container.className = q.grid ? "opt-list grid-2" : "opt-list";
@@ -1772,6 +1787,7 @@ notes.push(`ご希望の雰囲気では「${stylesDB[prefKey].name}」が近い�
 const chosenFitNote = faceFitNotes[`${answers.face.value}:${chosen}`];
 if (chosenFitNote) notes.push(`似合わせのコツ：${chosenFitNote}`);
 
+try { history.replaceState(null, "", "#r=" + questions.map(q => answers[q.key].value).join(",")); } catch (e) {}
 renderResultByKey(chosen, false, notes);
 }
 
@@ -1781,6 +1797,7 @@ document.getElementById("result-screen").classList.remove("hidden");
 
 const res = stylesDB[styleKey];
 const personal =!fromCatalog;
+document.getElementById("share-btn").classList.toggle("hidden", !personal);
 const tempInfo = computeTemp();
 
 // ヘッダー＆スペック反映
@@ -1794,7 +1811,7 @@ document.getElementById("res-desc").textContent = res.desc;
 
 // ビジュアル（SVG図解＆YouTube埋め込み）
 document.getElementById("svg-stage").innerHTML = styleSVGs[styleKey];
-document.getElementById("yt-iframe").src = `https://www.youtube.com/embed/${res.videoId}?rel=0`;
+document.getElementById("yt-iframe").src = `https://www.youtube.com/embed/${res.videoId}?rel=0&enablejsapi=1`;
 switchVisualTab('diagram');
 
 // アイロン操作セクション
@@ -1894,10 +1911,41 @@ window.scrollTo({ top: 0, behavior: "smooth"});
     document.getElementById("tab-video").classList.toggle("active", !isDiagram);
     document.getElementById("pane-diagram").classList.toggle("hidden", !isDiagram);
     document.getElementById("pane-video").classList.toggle("hidden", isDiagram);
+    if (isDiagram) {
+      const f = document.getElementById("yt-iframe");
+      if (f && f.contentWindow) {
+        try { f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', "*"); } catch (e) {}
+      }
+    }
+  }
+
+  function goBack() {
+    if (currentStep > 0) {
+      currentStep--;
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
+
+  function shareResult() {
+    const url = location.href;
+    if (navigator.share) {
+      navigator.share({ title: document.title, url }).catch(() => {});
+      return;
+    }
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(url).then(() => {
+        const b = document.getElementById("share-btn");
+        const orig = b.textContent;
+        b.textContent = "リンクをコピーしました";
+        setTimeout(() => { b.textContent = orig; }, 2000);
+      }).catch(() => {});
+    }
   }
 
   function restartQuiz() {
     currentStep = 0;
+    try { history.replaceState(null, "", location.pathname); } catch (e) {}
     document.getElementById("result-screen").classList.add("hidden");
     document.getElementById("quiz-screen").classList.remove("hidden");
     renderQuestion();
@@ -1927,7 +1975,22 @@ window.scrollTo({ top: 0, behavior: "smooth"});
     }
   }
 
-  renderQuestion();
+  (function initFromHash() {
+    const m = location.hash.match(/^#r=([a-z,]+)$/);
+    if (m) {
+      const vals = m[1].split(",");
+      if (vals.length === questions.length) {
+        let ok = true;
+        questions.forEach((q, i) => {
+          const opt = q.options.find(o => o.value === vals[i]);
+          if (!opt) { ok = false; return; }
+          answers[q.key] = opt;
+        });
+        if (ok) { determineAndShowResult(); return; }
+      }
+    }
+    renderQuestion();
+  })();
 </script>
 
 </body>
