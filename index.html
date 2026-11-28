@@ -1016,6 +1016,13 @@
       color: var(--ink-3);
       white-space: nowrap;
     }
+    .site-foot-main { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .foot-pr { font-size: 10.5px; color: var(--ink-sub); letter-spacing: .02em; line-height: 1.7; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+    .foot-links a { color: var(--ink-sub); text-decoration: none; font-size: 10.5px; letter-spacing: .06em; border-bottom: 1px solid var(--line); padding-bottom: 1px; }
+    .foot-brand { display: flex; justify-content: space-between; width: 100%; }
+    .pr-note { font-size: 10.5px; color: var(--ink-sub); line-height: 1.7; border: 1px solid var(--line); padding: 8px 12px; margin-bottom: 14px; }
+    .pr-note strong { color: var(--heat); font-weight: 700; letter-spacing: .08em; }
 
     /* ---------- Catalog modal ---------- */
     .modal-backdrop {
@@ -1252,6 +1259,8 @@
         </a>
       </div>
 
+      <p class="pr-note"><strong>PR</strong>　以下では、KANTAN series の製品・サービスを紹介しています。</p>
+
       <!-- 新作アイロン案内エリア（発売後に販売導線へ差し替え） -->
       <div class="iron-product-box">
         <span class="gear-eyebrow mono">COMING SOON / ENGINEERED BY MIKAMI</span>
@@ -1264,7 +1273,8 @@
       </div>
     </div>
 
-    <!-- 3. KANTAN series 2ステップ処方（下地＋仕上げ） -->
+    <!-- 3. KANTAN series 2ステップ（下地＋仕上げ） -->
+    <p class="pr-note"><strong>PR</strong>　以下は KANTAN series 製品の紹介（プロモーション）です。</p>
     <div class="pairing-module">
       <div class="pm-head">
         <h3 class="pm-title">スタイリングの<wbr>2ステップ</h3>
@@ -1319,9 +1329,18 @@
   </div>
 </div>
 
-<footer class="site-foot mono" aria-hidden="true">
-  <span>KANTAN SERIES</span>
-  <span>Personal Iron &amp; Styling</span>
+<footer class="site-foot site-foot-main">
+  <p class="foot-pr">このページには、KANTAN series の製品・サービスの紹介（プロモーション）が含まれます。</p>
+  <nav class="foot-links">
+    <a href="./legal.html#operator">運営者情報</a>
+    <a href="./legal.html#terms">利用規約</a>
+    <a href="./legal.html#privacy">プライバシーポリシー</a>
+    <a href="./legal.html#disclaimer">免責事項</a>
+  </nav>
+  <div class="foot-brand mono">
+    <span>KANTAN SERIES</span>
+    <span>Personal Iron &amp; Styling</span>
+  </div>
 </footer>
 
 <!-- 全5スタイル図鑑モーダル -->
@@ -1429,7 +1448,7 @@
       name: "毛流れセンターパート",
       diff: "★☆☆",
       time: "4 MIN",
-      desc: "おでこを見せつつ顔周りにS字の毛流れを作る、清潔感と色気を両立した王道スタイル。手首を返さない「内巻きスルー」だけで驚くほど綺麗に後ろへ流れます。",
+      desc: "おでこを見せつつ顔周りにS字の毛流れを作る、清潔感と色気を両立した王道スタイル。手首を返さない「内巻きスルー」だけで、後ろへ流れるような仕上がりを目指せます。",
       ironTitle: "「毛流れリバース」＆「根元の立ち上げ」",
       videoId: "JJ8gOOEsL3I",
       videoUrl: "https://youtu.be/JJ8gOOEsL3I?si=PCzLbbJ42_RiwArO",
@@ -1469,7 +1488,7 @@
       name: "王道束感・波打ちマッシュ",
       diff: "★★☆",
       time: "6 MIN",
-      desc: "アイロンを「内・外・内」と交互に返して均一なウェーブを作る、メンズセットの王道スタイル。平面的な直毛でも一気に立体的なオーラが出ます。",
+      desc: "アイロンを「内・外・内」と交互に返して均一なウェーブを作る、メンズセットの王道スタイル。平面的な直毛でも立体感を出しやすいスタイルです。",
       ironTitle: "交互に返す「波打ちウェーブ」",
       videoId: "dext7w9-OHg",
       videoUrl: "https://youtu.be/dext7w9-OHg?si=kkTo5sTwYvje9Eq-",
@@ -1489,7 +1508,7 @@
       name: "立体色気・スパイラルマッシュ",
       diff: "★★★",
       time: "7 MIN",
-      desc: "アイロンを縦に入れて螺旋（スパイラル）状に抜くことで、サロンでパーマをかけたような縦落ちの立体カールを再現する上級者見えスタイル。",
+      desc: "アイロンを縦に入れて螺旋（スパイラル）状に抜くことで、サロンでパーマをかけたような縦落ちの立体カールを目指す上級者見えスタイル。",
       ironTitle: "縦に抜く「スパイラル巻き」",
       videoId: "Yu78yJKKzZ8",
       videoUrl: "https://youtu.be/Yu78yJKKzZ8?si=xnMDEmx4bzFYb-yL",
@@ -1509,7 +1528,7 @@
       name: "爽やかアップバングショート",
       diff: "★☆☆",
       time: "3 MIN",
-      desc: "前髪を立ち上げておでこを見せることで、誠実さ・男らしさ・清潔感を最大化するショートスタイル。オンオフ問わず好印象を与えます。",
+      desc: "前髪を立ち上げておでこを見せることで、誠実さ・男らしさ・清潔感を高めるショートスタイル。オンオフ問わず取り入れやすい印象です。",
       ironTitle: "崩れない「前髪90度立ち上げ」",
       videoId: "vIMsB3HS8fo",
       videoUrl: "https://youtu.be/vIMsB3HS8fo?si=w_9fioGP1aptJ-Hm",
