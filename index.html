@@ -658,6 +658,15 @@
     }
     #diagram-caption { font-size: 8.5px; color: var(--w-40); white-space: nowrap; }
 
+    .video-hero-caption {
+      margin-top: 18px;
+      font-size: 13.5px;
+      line-height: 1.7;
+      letter-spacing: 0.04em;
+      color: var(--white);
+    }
+    .video-hero-caption strong { color: var(--gold); font-weight: 500; }
+
     .photo-pane {
       position: relative;
       width: 100%;
@@ -1485,12 +1494,14 @@
       <!-- ビジュアル切替ステージ（アイロン軌道イラスト ⇄ 実演動画プレビュー） -->
       <div class="visual-stage">
         <div class="visual-tabs">
-          <button id="tab-diagram" class="v-tab active" onclick="switchVisualTab('diagram')"><span class="v-tab-no mono">01</span><span class="v-tab-label">スタイル造形＆<wbr>アイロン軌道図</span></button>
-          <button id="tab-video" class="v-tab" onclick="switchVisualTab('video')"><span class="v-tab-no mono">02</span><span class="v-tab-label">みかみ実演<wbr>ムービーで見る</span></button>
+          <button id="tab-video" class="v-tab active" onclick="switchVisualTab('video')"><span class="v-tab-no mono">01</span><span class="v-tab-label">完成形を<wbr>動画で見る</span></button>
+          <button id="tab-diagram" class="v-tab" onclick="switchVisualTab('diagram')"><span class="v-tab-no mono">02</span><span class="v-tab-label">作り方・<wbr>アイロン軌道図</span></button>
         </div>
 
-        <!-- タブ1: 特徴を捉えたカスタム軌道イラスト -->
-        <div id="pane-diagram" class="blueprint-pane">
+        <p id="video-hero-caption" class="video-hero-caption"><strong>完成形イメージ</strong>　みかみ本人の実演です。仕上がりの質感と動きを、まず動画で確認してください。</p>
+
+        <!-- タブ2: 特徴を捉えたカスタム軌道イラスト -->
+        <div id="pane-diagram" class="blueprint-pane hidden">
           <div id="svg-stage" class="diagram-svg-wrap"></div>
           <div class="diagram-legend">
             <span class="legend-badge"><span class="heat-dot"></span><span>赤矢印＝<wbr>アイロンを通す<wbr>軌道と方向</span></span>
@@ -1498,8 +1509,8 @@
           </div>
         </div>
 
-        <!-- タブ2: YouTube実演プレビュー -->
-        <div id="pane-video" class="photo-pane hidden">
+        <!-- タブ1: YouTube実演プレビュー -->
+        <div id="pane-video" class="photo-pane">
           <iframe id="yt-iframe" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
       </div>
@@ -2073,7 +2084,7 @@ document.getElementById("res-desc").textContent = res.desc;
 // ビジュアル（SVG図解＆YouTube埋め込み）
 document.getElementById("svg-stage").innerHTML = styleSVGs[styleKey];
 document.getElementById("yt-iframe").src = `https://www.youtube.com/embed/${res.videoId}?rel=0&enablejsapi=1`;
-switchVisualTab('diagram');
+switchVisualTab('video');
 
 // アイロン操作セクション
 document.getElementById("res-iron-title").textContent = res.ironTitle;
@@ -2172,6 +2183,7 @@ window.scrollTo({ top: 0, behavior: "smooth"});
     document.getElementById("tab-video").classList.toggle("active", !isDiagram);
     document.getElementById("pane-diagram").classList.toggle("hidden", !isDiagram);
     document.getElementById("pane-video").classList.toggle("hidden", isDiagram);
+    document.getElementById("video-hero-caption").classList.toggle("hidden", isDiagram);
     if (isDiagram) {
       const f = document.getElementById("yt-iframe");
       if (f && f.contentWindow) {
