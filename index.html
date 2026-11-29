@@ -1441,7 +1441,7 @@
 
       <div class="ed-header">
         <span id="res-en" class="style-en-sub en">FEATHER CENTER PART</span>
-        <div id="res-name" class="style-main-title"></div>
+        <h2 id="res-name" class="style-main-title"></h2>
       </div>
 
       <div class="spec-grid mono">
@@ -1462,8 +1462,8 @@
       <!-- ビジュアル切替ステージ（アイロン軌道イラスト ⇄ 実演動画プレビュー） -->
       <div class="visual-stage">
         <div class="visual-tabs" role="tablist">
-          <button id="tab-video" class="v-tab active" role="tab" aria-selected="true" onclick="switchVisualTab('video')"><span class="v-tab-no mono">01</span><span class="v-tab-label">完成形を<wbr>動画で見る</span></button>
-          <button id="tab-diagram" class="v-tab" role="tab" aria-selected="false" onclick="switchVisualTab('diagram')"><span class="v-tab-no mono">02</span><span class="v-tab-label">作り方・<wbr>アイロン軌道図</span></button>
+          <button id="tab-video" class="v-tab active" role="tab" aria-selected="true" aria-controls="yt-facade" onclick="switchVisualTab('video')"><span class="v-tab-no mono">01</span><span class="v-tab-label">完成形を<wbr>動画で見る</span></button>
+          <button id="tab-diagram" class="v-tab" role="tab" aria-selected="false" aria-controls="svg-stage" onclick="switchVisualTab('diagram')"><span class="v-tab-no mono">02</span><span class="v-tab-label">作り方・<wbr>アイロン軌道図</span></button>
         </div>
 
         <p id="video-hero-caption" class="video-hero-caption"><strong>完成形イメージ</strong>　みかみ本人の実演です。仕上がりの質感と動きを、まず動画で確認してください。</p>
@@ -1480,10 +1480,10 @@
         <!-- タブ1: YouTube実演プレビュー -->
         <div id="pane-video" class="photo-pane">
           <button id="yt-facade" class="yt-facade" onclick="playVideo()" aria-label="完成形の実演動画を再生する">
-            <img id="yt-thumb" src="" alt="完成形イメージ（動画サムネイル）">
+            <img id="yt-thumb" alt="完成形イメージ（動画サムネイル）">
             <span class="yt-play">▶</span>
           </button>
-          <iframe id="yt-iframe" class="hidden" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <iframe id="yt-iframe" class="hidden" title="解説動画（YouTube）" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
       </div>
 
@@ -1505,6 +1505,7 @@
           <span id="res-hair-type-label" class="temp-label">あなたの髪質に合わせた目安温度</span>
           <span id="res-temp-large" class="temp-number mono">160°C</span>
         </div>
+        <p class="pr-note" style="margin:0 0 14px;">PR　この結果ページには、SAIGEN SERIES および KANTAN series の製品紹介が含まれます。</p>
         <div class="safety-box">
           <p class="safety-box-title">安全に使うために</p>
           <ul>
@@ -1514,10 +1515,13 @@
             <li>ブリーチ・パーマ・縮毛矯正などで傷んだ髪は、低めの温度から試してください。</li>
             <li>スプレーはアイロンから離れた場所で使い、つけた部分にアイロンを当て直さないでください。</li>
             <li>使用後は電源を切り、高温のプレートを燃えやすいもののそばに置かないでください。</li>
+            <li>濡れた手で触ったり、水回りで使ったりしないでください（感電防止）。</li>
+            <li>お使いの機器の取扱説明書の注意事項も、あわせて確認してください。</li>
           </ul>
           <p id="safety-beginner" class="hidden">初めての方は、まず電源を切った状態でアイロンの動きを練習してから始めるのがおすすめです。</p>
         </div>
 
+        <p class="flow-note" style="margin:14px 0 4px; font-size:12.5px; color:var(--w-72);">進め方：下地（01）をつける → 髪を完全に乾かす → アイロン → 仕上げ（02）で整える</p>
         <ul id="res-motion-steps" class="motion-steps"></ul>
 
         <a id="res-yt-link" href="#" target="_blank" rel="noopener" class="yt-direct-btn">
@@ -1530,14 +1534,15 @@
 
       <!-- 新作アイロン案内エリア（発売後に販売導線へ差し替え） -->
       <div class="iron-product-box">
-        <img class="gear-img" src="iron-main.jpg" alt="SAIGEN SERIES スタイリングアイロン SS-S01（メタリックブルー）">
+        <img class="gear-img" src="iron-main.jpg" width="1200" height="553" loading="lazy" decoding="async" alt="SAIGEN SERIES スタイリングアイロン SS-S01（メタリックブルー）">
         <span class="gear-eyebrow mono">NEW ARRIVAL 12.16 / PRODUCED BY MIKAMI</span>
-        <h3 class="gear-headline">スタイリングアイロン<wbr>SS-S01、<wbr>12月16日発売。</h3>
+        <p class="gear-mikami" style="margin:0 0 10px; font-size:12.5px; line-height:1.7; color:var(--w-72);">プロデュースは、ヘアセット講師のみかみ。解説動画の出演者本人です。</p>
+        <h3 class="gear-headline">スタイリングアイロン<wbr>SS-S01、<wbr>2026年12月16日発売。</h3>
         <p id="res-iron-pitch" class="gear-solution-text"></p>
         <p class="gear-solution-text">プレミアムチタンプレート採用で、150℃でもくっきり跡がつく設計。プレート幅18mm。温度は120〜200℃を5℃刻みで調整できます。¥15,400（税込）</p>
 
         <a class="cta-primary" href="https://saigenseries.com/shop/pages/product" target="_blank" rel="noopener">
-          <span>製品ページを見る（12月16日発売）</span>
+          <span>製品ページを見る（2026年12月16日発売）</span>
         </a>
       </div>
     </div>
@@ -1553,7 +1558,7 @@
         <div class="pm-item">
           <div>
             <span class="pm-role mono">01 / BEFORE IRON</span>
-            <img id="wax-base-img" class="pm-img" alt="">
+            <img id="wax-base-img" class="pm-img" width="84" height="84" loading="lazy" decoding="async" alt="">
             <div id="wax-base-name" class="pm-name"></div>
             <p id="wax-base-desc" class="pm-desc"></p>
           </div>
@@ -1562,7 +1567,7 @@
         <div class="pm-item">
           <div>
             <span class="pm-role mono">02 / FINISH STYLING</span>
-            <img id="wax-main-img" class="pm-img" alt="">
+            <img id="wax-main-img" class="pm-img" width="84" height="84" loading="lazy" decoding="async" alt="">
             <div id="wax-main-name" class="pm-name"></div>
             <p id="wax-main-desc" class="pm-desc"></p>
           </div>
@@ -1692,6 +1697,9 @@
         <path d="M120 36 C70 36, 45 72, 50 122 C70 132, 95 135, 120 132 C145 135, 170 132, 190 122 C195 72, 170 36, 120 36 Z" fill="#232326" stroke="#fff" stroke-width="2"/>
         <!-- 縦落ちスパイラル螺旋軌道 -->
         <path d="M78 55 C62 65, 88 78, 70 92 C55 104, 82 115, 66 130" stroke="#d95338" stroke-width="2.5"/>
+        <polygon points="66,138 60,127 72,127" fill="#d95338"/>
+        <polygon points="110,138 104,127 116,127" fill="#d95338"/>
+        <polygon points="150,138 144,127 156,127" fill="#d95338"/>
         <path d="M118 52 C102 62, 130 76, 112 90 C98 102, 124 114, 110 130" stroke="#d95338" stroke-width="2.5"/>
         <path d="M158 55 C142 65, 170 78, 152 92 C138 104, 164 115, 150 130" stroke="#d95338" stroke-width="2.5"/>
         <circle cx="74" cy="72" r="3" fill="#c9b99a"/>
@@ -1750,7 +1758,8 @@
       steps: [
         "乾いた髪を手でスライスしてダッカールで止め、下の段から始める（上から入れると下の段に届かずムラになる）",
         "根元から引きながら、毛先だけをすっと外へ散らす。グリッと曲げず、引く程度で。冷める時に形がつくので、冷める時にしっかり散らす",
-        "上の段は中間で軽く曲げて散らすと、毛先がいろいろな方向に動いて空気感が出る。前髪は強く巻くと戻せないので、毛先だけ軽く外ハネに"
+        "上の段は中間で軽く曲げて散らすと、毛先がいろいろな方向に動いて空気感が出る。前髪は強く巻くと戻せないので、毛先だけ軽く外ハネに",
+        "仕上げは{main}を少量とり、毛先を中心に散らすようになじませる。つけすぎると重くなるので、少量から足していく"
       ],
       mainWax: { name: "ゆるたば", desc: "セット力4/5・ツヤ2/5のマットワックス。ゆるい束感のラウンドマッシュ向けです。", url: "https://kantanseries.com/yurutaba/" },
       subWax: { name: "ふわもち", desc: "髪が短めの人におすすめ。メインと混ぜて使うこともできます（動画での紹介どおり）。", url: "https://kantanseries.com/fuwamochi/" },
@@ -1807,7 +1816,7 @@
       steps: [
         "根元から濡らし、眉頭の延長線を目安に分け目（6:4が目安）を作る。ドライヤー前に{base}を中間・毛先につける",
         "分け目だけ先に乾かして固定する。次に4本指（グッドの手）で前髪を包んで90度上に持ち上げ、ドライヤーを当てて冷めるまで待つ",
-        "アイロンを縦に入れ、前髪の根元に熱を当てて冷ます。2段目も同じようにすると、上の段の重みで潰れにくくなる",
+        "アイロンを縦に入れ、頭皮から少し離して前髪の根元に熱を当て、冷ます。2段目も同じようにすると、上の段の重みで潰れにくくなる",
         "ワックスは分け目から、根元にグッと押し込むようにつける。仕上げのスプレーは直接かけず、手になじませてから根元だけにつける（直接かけると頭皮の負担になるため）"
       ],
       mainWax: { name: "コンクリ", desc: "シリーズ最強のセット力のクレイワックス。立ち上げた前髪をしっかりキープします。", url: "https://kantanseries.com/concre/" },
@@ -1816,7 +1825,7 @@
     }
   };
 
-  // 設問データ（7問・フェーズ2再設計）
+  // 設問データ（7問）
   const questions = [
     {
       cat: "01 / FACE ARCHITECTURE",
@@ -1890,14 +1899,14 @@
     },
     {
       cat: "06 / DAMAGE HISTORY",
-      title: "カラーやブリーチの履歴はありますか？",
+      title: "カラー・ブリーチ・パーマなどの履歴はありますか？",
       key: "damage",
       grid: false,
       options: [
         { label: "ブリーチあり", desc: "ブリーチをしたことがある（現在の髪に残っている）", value: "bleach" },
         { label: "カラーのみ", desc: "ブリーチ・パーマ・縮毛矯正はなし。カラーはしている", value: "color" },
         { label: "パーマ・縮毛矯正", desc: "パーマや縮毛矯正をしている（カラーとの併用はこちら）", value: "perm" },
-        { label: "なし", desc: "カラーもブリーチもしていない", value: "none" }
+        { label: "なし", desc: "カラー・ブリーチ・パーマなどはしていない", value: "none" }
       ]
     },
     {
@@ -1965,7 +1974,7 @@
     });
   }
 
-  // ===== フェーズ2 診断ロジック（決定表に基づく再設計） =====
+  // ===== 診断ロジック =====
   // 雰囲気→スタイルの近さ（希望が軸。顔型の補正と関門で順位が変わる）
   const fashionAffinity = {
     clean: { centerPart: 100, waveMash: 60, upBang: 55, shadowMash: 50, spiralMash: 35},
@@ -2003,7 +2012,7 @@
     saratsuya: { name: "さらつや（ヘアオイル）", desc: "アイロン前の下地オイル。軽くまとまって、スタイリングの土台を作ります。", url: "https://kantanseries.com/saratsuya/", img: "kantan-saratsuya.png"}
   };
 
-  // 製品画像（公式サイトから取得し同梱。権利: RIGHTS.md §3.6）
+  // 製品画像（公式サイトから取得し同梱）
   const waxImages = { "ふわもち": "kantan-fuwamochi.png", "うるつや": "kantan-urutsuya.png", "ニュアンス": "kantan-nuance.png", "うるたば": "kantan-urutaba.png", "ゆるたば": "kantan-yurutaba.png", "コンクリ": "kantan-concre.jpg", "かちっと": "kantan-kachitto.png" };
 let lastDiagnosisAnswers = null;
 let lastStyleName = "";
@@ -2059,12 +2068,18 @@ let lastStyleName = "";
         notes.push("ご希望の雰囲気に最も近いスタイルです。");
       }
     } else if (pref.excluded === "length") {
-      notes.push(`ご希望の雰囲気に近い「${stylesDB[prefKey].name}」は、前髪が目にかかる長さが必要なため、今回は候補から外しました。髪が伸びてきたら挑戦できます。代わりに、今の長さでも作れる「${chosenName}」を提案します。`);
+      const lenPhrase = prefKey === "centerPart"? "前髪が眉〜目にかかる長さが必要なため": "前髪が目にかかる長さが必要なため";
+      notes.push(`ご希望の雰囲気に近い「${stylesDB[prefKey].name}」は、${lenPhrase}、今回は候補から外しました。髪が伸びてきたら挑戦できます。代わりに、今の長さでも作れる「${chosenName}」を提案します。`);
     } else if (pref.excluded === "beginner") {
       notes.push(`ご希望の「${stylesDB[prefKey].name}」は難易度★★★で、初心者のうちは挫折しやすいスタイルです。まずは「${chosenName}」から始めて、慣れてきたら図鑑から手順を確認してみてください。`);
     } else {
       const reason = faceFitReasons[`${answers.face.value}:${prefKey}`] || "顔型との相性を考慮しました";
       notes.push(`ご希望の雰囲気では「${stylesDB[prefKey].name}」が近いのですが、${reason}ため、今回は「${chosenName}」を提案します。`);
+    }
+    const chosenDelta = (faceFitDelta[answers.face.value] || {})[chosen] || 0;
+    const chosenReason = faceFitReasons[`${answers.face.value}:${chosen}`];
+    if (chosenDelta <= -45 && chosenReason && !notes.some(n => n.includes(chosenReason))) {
+      notes.push(`なお「${chosenName}」は、${chosenReason}ため、似合わせの工夫が要るスタイルです。下の「似合わせのコツ」も参考にしてください。`);
     }
     const chosenFitNote = faceFitTips[`${answers.face.value}:${chosen}`];
     if (chosenFitNote) notes.push(`似合わせのコツ：${chosenFitNote}`);
@@ -2093,6 +2108,7 @@ let lastStyleName = "";
     lastStyleName = res.name;
     if (fromCatalog) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }
     document.getElementById("back-diag-btn").classList.toggle("hidden", !(fromCatalog && lastDiagnosisAnswers));
+    document.querySelectorAll("details.minimal-acc").forEach(dEl => dEl.removeAttribute("open"));
     const personal =!fromCatalog;
     document.getElementById("share-btn").classList.toggle("hidden", !personal);
     const tempInfo = computeTemp();
@@ -2137,7 +2153,7 @@ let lastStyleName = "";
     if (sb) sb.classList.toggle("hidden", !(personal && answers.experience.value === "beginner"));
 
     // 新作アイロンの案内（発売後に販売導線へ差し替え）
-    document.getElementById("res-iron-pitch").textContent = "みかみプロデュースのスタイリングアイロン「SAIGEN SERIES スタイリングアイロン SS-S01」は、12月16日に一般発売を開始します。この診断でご紹介した動きづくりに合わせた設計です。";
+    document.getElementById("res-iron-pitch").textContent = "みかみプロデュースのスタイリングアイロン「SAIGEN SERIES スタイリングアイロン SS-S01」は、2026年12月16日に一般発売を開始します。この診断でご紹介した動きづくりに合わせた設計です。";
 
     // 診断の根拠・注意点
     const notesEl = document.getElementById("res-fit-notes");
@@ -2147,22 +2163,25 @@ let lastStyleName = "";
     } else {
       notes = (fitNotes || []).slice();
       if (tempInfo.capApplied) {
-        notes.push(tempInfo.capped
-          ? `温度について：${tempInfo.capReason}。`
-          : `温度について：${tempInfo.capReason}が、あなたの髪質の基本温度（${tempInfo.base}°C）の方が低いため、そちらを採用しています。`);
+        if (answers.damage.value === "bleach" && answers.curl.value === "strong") {
+          notes.push("温度について：ブリーチ毛のため本来は140°Cまでが目安ですが、強いくせを伸ばすため上限を150°Cとしています。当てる時間は短く区切り、髪の様子を見ながら進めてください。");
+        } else {
+          notes.push(tempInfo.capped
+            ? `温度について：${tempInfo.capReason}。`
+            : `温度について：${tempInfo.capReason}が、あなたの髪質の基本温度（${tempInfo.base}°C）の方が低いため、そちらを採用しています。必要以上に温度を上げないでください。`);
+        }
       }
       const needsCare = answers.damage.value!== "none" || answers.curl.value === "strong";
       notes.push(needsCare
         ? "下地は、ダメージ歴・くせに合わせて「さらけあ（ヘアミルク）」を選びました。"
         : "下地は、軽い仕上がりの「さらつや（ヘアオイル）」を選びました。");
-      if (answers.damage.value === "bleach" && answers.curl.value === "strong") {
-        notes.push("ブリーチ毛に強いくせがあるため上限を150°Cとしています。当てる時間は短く区切り、髪の様子を見ながら進めてください。");
-      }
       if (answers.curl.value === "slight" && answers.damage.value === "none") {
         notes.push("少しうねりのある髪質なので、下地でうねりを整えてからアイロンを入れると、形が安定します。");
       }
       if (answers.curl.value === "straight") {
-        notes.push("直毛は跡がつきにくいので、各カールは冷めるまで形をキープしてから離すと、持ちがよくなります。");
+        notes.push(styleKey === "upBang"
+          ? "直毛は跡がつきにくいので、根元は冷めるまで手で支えて形をキープすると、持ちがよくなります。"
+          : "直毛は跡がつきにくいので、各カールは冷めるまで形をキープしてから離すと、持ちがよくなります。");
       }
       if (answers.thickness.value === "soft" && res.mainWax.name!== "コンクリ") {
         notes.push("軟毛でボリュームが出にくい場合は、メインの代わりに「コンクリ」（軟毛でも束感・ボリュームが出せるクレイワックス）も選択肢になります。");
@@ -2182,10 +2201,11 @@ let lastStyleName = "";
     const baseLink = document.getElementById("wax-base-url");
     const baseImg = document.getElementById("wax-base-img");
     if (personal) {
+      baseImg.onerror = () => baseImg.classList.add("hidden");
       baseImg.src = base.img; baseImg.alt = base.name; baseImg.classList.remove("hidden");
-baseImg.onerror = () => baseImg.classList.add("hidden");
       document.getElementById("wax-base-name").textContent = base.name;
       document.getElementById("wax-base-desc").textContent = base.desc;
+      baseLink.target = "_blank";
       baseLink.href = base.url;
       baseLink.textContent = "詳細を見る ↗︎";
       baseLink.onclick = null;
@@ -2193,15 +2213,17 @@ baseImg.onerror = () => baseImg.classList.add("hidden");
       baseImg.classList.add("hidden");
       document.getElementById("wax-base-name").textContent = "診断で提案します";
       document.getElementById("wax-base-desc").textContent = "下地アイテムは、診断を受けるとダメージ歴やくせに合わせて提案されます。";
+      baseLink.removeAttribute("target");
       baseLink.href = "#";
       baseLink.textContent = "診断を受ける →";
       baseLink.onclick = (e) => { e.preventDefault(); restartQuiz();};
     }
 
     const mainImg = document.getElementById("wax-main-img");
+    mainImg.onerror = () => mainImg.classList.add("hidden");
+    mainImg.classList.remove("hidden");
     mainImg.src = waxImages[res.mainWax.name] || "";
     mainImg.alt = res.mainWax.name;
-mainImg.onerror = () => mainImg.classList.add("hidden");
     document.getElementById("wax-main-name").textContent = res.mainWax.name;
     document.getElementById("wax-main-desc").textContent = res.mainWax.desc;
     document.getElementById("wax-main-url").href = res.mainWax.url;
@@ -2213,12 +2235,14 @@ mainImg.onerror = () => mainImg.classList.add("hidden");
       base: "ハチ周りは抑えてトップで縦を作り、サイドは締めると骨格が綺麗にカバーできます。エラの位置で跳ねる外ハネはエラを強調して見えるので、跳ねさせる位置をずらすのがコツです。",
       oval: "バランスの良い骨格なので、ひし形シルエットを保てば幅広いスタイルが似合います。顔を隠しすぎないのがポイントです。"
     };
-    document.getElementById("acc-face-advice").textContent = personal
-      ? faceAdviceMap[answers.face.value]
-      : "診断を受けると、あなたの骨格に合わせた似合わせのコツを表示します。";
+    let faceAdvice = personal? faceAdviceMap[answers.face.value]: "診断を受けると、あなたの骨格に合わせた似合わせのコツを表示します。";
+    if (personal && styleKey === "upBang" && answers.face.value === "long") {
+      faceAdvice += " アップバングにする場合は、真上に立てすぎず、分け目（6:4）を作って根元だけを起こすと、縦長が強調されにくくなります。";
+    }
+    document.getElementById("acc-face-advice").textContent = faceAdvice;
 
     document.getElementById("acc-sub-wax").innerHTML = `
-      <img class="acc-prod-img" src="${waxImages[res.subWax.name] || ""}" alt="${res.subWax.name}">
+      <img class="acc-prod-img" width="72" height="72" loading="lazy" decoding="async" onerror="this.style.display='none'" src="${waxImages[res.subWax.name] || ""}" alt="${res.subWax.name}">
       <div style="margin:0 0 6px; font-size:11px;">PR　KANTAN series 製品の紹介です。</div>
       <strong style="color:var(--ink);">KANTAN series：${res.subWax.name}</strong>
       <p style="margin:4px 0 8px;">${res.subWax.desc}</p>
@@ -2283,10 +2307,10 @@ mainImg.onerror = () => mainImg.classList.add("hidden");
       return;
     }
     if (navigator.clipboard) {
-      navigator.clipboard.writeText(url).then(() => feedback("リンクをコピーしました")).catch(() => feedback("共有できませんでした"));
+      navigator.clipboard.writeText(url).then(() => feedback("リンクをコピーしました")).catch(() => feedback(fallbackCopy(url)? "リンクをコピーしました": "共有できませんでした"));
       return;
     }
-    feedback("共有できませんでした");
+    feedback(fallbackCopy(url)? "リンクをコピーしました": "共有できませんでした");
   }
 
   function backToDiagnosis() {
@@ -2297,17 +2321,33 @@ mainImg.onerror = () => mainImg.classList.add("hidden");
     window.scrollTo(0, 0);
   }
 
+  function fallbackCopy(text) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      ta.remove();
+      return ok;
+    } catch (e) { return false; }
+  }
+
   function copyKarte() {
     const btn = document.getElementById("karte-copy-btn");
     const done = (msg) => { btn.textContent = msg; setTimeout(() => { btn.textContent = "オーダーメモをコピー"; }, 2000); };
-    const text = document.getElementById("karte-list").innerText;
-    if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => done("コピーしました")).catch(() => done("コピーできませんでした"));
-    else done("コピーできませんでした");
+    const text = Array.from(document.querySelectorAll("#karte-list li")).map(li => li.textContent.replace(/\s+/g, " ").trim()).join("\n");
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => done("コピーしました")).catch(() => done(fallbackCopy(text)? "コピーしました": "コピーできませんでした"));
+    else done(fallbackCopy(text)? "コピーしました": "コピーできませんでした");
   }
 
   function restartQuiz() {
     currentStep = 0;
     touchedSteps.clear();
+    lastDiagnosisAnswers = null;
+    document.querySelectorAll("details.minimal-acc").forEach(dEl => dEl.removeAttribute("open"));
     try { sessionStorage.removeItem("hs_hash"); } catch (e) {}
     const ifrR = document.getElementById("yt-iframe");
     if (ifrR) { ifrR.src = ""; ifrR.classList.add("hidden"); }
@@ -2327,6 +2367,13 @@ mainImg.onerror = () => mainImg.classList.add("hidden");
   function toggleCatalog(show) {
     const modal = document.getElementById("catalog-modal");
     modal.classList.toggle("hidden", !show);
+    if (show) {
+      window._lastFocus = document.activeElement;
+      const closeBtn = modal.querySelector(".modal-close");
+      if (closeBtn) closeBtn.focus();
+    } else if (window._lastFocus && window._lastFocus.focus) {
+      window._lastFocus.focus();
+    }
     document.body.style.overflow = show ? "hidden" : "";
     if (show) {
       const ifr2 = document.getElementById("yt-iframe");
@@ -2343,7 +2390,7 @@ mainImg.onerror = () => mainImg.classList.add("hidden");
               <span class="mono" style="font-size:10px; color:var(--heat); font-weight:700;">${s.code} / ${s.diff}</span>
               <div style="font-size:15px; font-weight:900; margin:2px 0 4px;">${s.name}</div>
               <p style="font-size:11px; color:var(--ink-sub); line-height:1.4;">優先操作：${s.ironTitle}</p>
-              <button class="cat-select-btn" onclick="toggleCatalog(false); renderResultByKey('${key}', true);">この診断結果を見る →</button>
+              <button class="cat-select-btn" onclick="toggleCatalog(false); renderResultByKey('${key}', true);">このスタイルを見る →</button>
             </div>
           </div>
         `;
