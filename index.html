@@ -9,6 +9,9 @@
   <meta property="og:description" content="7つの質問で、あなたに合うヘアスタイルとアイロンの使い方を診断します。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://taichi-nagashima.github.io/hairstyle-checker/">
+<meta property="og:image" content="https://taichi-nagashima.github.io/hairstyle-checker/iron-main.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://taichi-nagashima.github.io/hairstyle-checker/iron-main.jpg">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230A1430'/%3E%3Ctext x='32' y='45' font-family='Helvetica Neue,Arial,sans-serif' font-weight='300' font-size='36' fill='%23C6A15B' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
   <meta name="format-detection" content="telephone=no">
   <title>SAIGEN SERIES｜PERSONAL IRON &amp; STYLING</title>
@@ -891,7 +894,10 @@
       pointer-events: none;
       background: linear-gradient(118deg, transparent 38%, rgba(255, 255, 255, 0.07) 48%, transparent 58%);
     }
-    .gear-eyebrow {
+    .gear-img { width: 100%; display: block; border-radius: 14px; margin-bottom: 18px; }
+.pm-img { width: 84px; height: 84px; object-fit: contain; display: block; margin-bottom: 10px; }
+.acc-prod-img { width: 72px; height: 72px; object-fit: contain; display: block; margin-bottom: 8px; }
+.gear-eyebrow {
       display: flex;
       align-items: center;
       gap: 10px;
@@ -1582,6 +1588,7 @@
 
       <!-- 新作アイロン案内エリア（発売後に販売導線へ差し替え） -->
       <div class="iron-product-box">
+        <img class="gear-img" src="iron-main.jpg" alt="SAIGEN SERIES スタイリングアイロン SS-S01（メタリックブルー）">
         <span class="gear-eyebrow mono">NEW ARRIVAL 12.16 / PRODUCED BY MIKAMI</span>
         <h3 class="gear-headline">スタイリングアイロン<wbr>SS-S01、<wbr>12月16日発売。</h3>
         <p id="res-iron-pitch" class="gear-solution-text"></p>
@@ -1604,6 +1611,7 @@
         <div class="pm-item">
           <div>
             <span class="pm-role mono">01 / BEFORE IRON</span>
+            <img id="wax-base-img" class="pm-img" alt="">
             <div id="wax-base-name" class="pm-name"></div>
             <p id="wax-base-desc" class="pm-desc"></p>
           </div>
@@ -1612,6 +1620,7 @@
         <div class="pm-item">
           <div>
             <span class="pm-role mono">02 / FINISH STYLING</span>
+            <img id="wax-main-img" class="pm-img" alt="">
             <div id="wax-main-name" class="pm-name"></div>
             <p id="wax-main-desc" class="pm-desc"></p>
           </div>
@@ -1632,7 +1641,7 @@
       </details>
 
       <details class="minimal-acc">
-        <summary>もう1つの質感チェンジ用<wbr>ワックス候補</summary>
+        <summary>もう1つの質感チェンジ<wbr>候補</summary>
         <div class="acc-content" id="acc-sub-wax"></div>
       </details>
 
@@ -1687,10 +1696,10 @@
         <!-- 毛流れライン -->
         <path d="M115 52 C90 68, 70 95, 58 128" stroke="#777" stroke-width="1.5"/>
         <path d="M125 52 C150 68, 170 95, 182 128" stroke="#777" stroke-width="1.5"/>
-        <!-- アイロン軌道1：根元立ち上げ -->
-        <path d="M120 75 L120 30" stroke="#d95338" stroke-width="2.5"/>
-        <polygon points="120,24 115,33 125,33" fill="#d95338"/>
-        <text x="128" y="34" fill="#d95338" font-size="9" font-weight="bold">① 根元90°立ち上げ</text>
+        <!-- アイロン軌道1：横から内巻き -->
+        <path d="M94 64 C102 46, 120 37, 140 41" stroke="#d95338" stroke-width="2.5" fill="none"/>
+        <polygon points="146,42 136,36 137,47" fill="#d95338"/>
+        <text x="112" y="26" fill="#d95338" font-size="9" font-weight="bold">① 太めの束を横から内巻き</text>
         <!-- アイロン軌道2：S字リバース毛流れ -->
         <path d="M88 85 C65 95, 52 115, 42 130" stroke="#d95338" stroke-width="2.5"/>
         <polygon points="39,134 41,124 49,129" fill="#d95338"/>
@@ -1721,14 +1730,14 @@
         <path d="M82 115 C82 162, 100 190, 120 195 C140 190, 158 162, 158 115" stroke="#555" stroke-width="1.5" stroke-dasharray="3 3"/>
         <!-- 波打ちシルエット -->
         <path d="M120 38 C72 38, 48 70, 52 115 C68 125, 95 132, 120 128 C145 132, 172 125, 188 115 C192 70, 168 38, 120 38 Z" fill="#232326" stroke="#fff" stroke-width="2"/>
-        <!-- 波打ちウェーブ軌道（内・外・内） -->
+        <!-- 波打ちウェーブ軌道（内・外・内・外） -->
         <path d="M82 52 C68 65, 92 80, 74 95 C60 108, 84 120, 70 132" stroke="#d95338" stroke-width="2.5" fill="none"/>
         <polygon points="67,136 70,127 77,133" fill="#d95338"/>
         <path d="M120 50 C106 63, 132 78, 114 93 C100 106, 126 118, 112 132" stroke="#d95338" stroke-width="2.5" fill="none"/>
         <polygon points="109,136 112,127 119,133" fill="#d95338"/>
         <path d="M158 52 C144 65, 170 80, 152 95 C138 108, 162 120, 148 132" stroke="#d95338" stroke-width="2.5" fill="none"/>
         <polygon points="145,136 148,127 155,133" fill="#d95338"/>
-        <text x="58" y="25" fill="#d95338" font-size="9" font-weight="bold">「内・外・内」の交互ウェーブ軌道</text>
+        <text x="58" y="25" fill="#d95338" font-size="9" font-weight="bold">「内・外・内・外」の交互ウェーブ軌道</text>
       </svg>`,
 
     spiralMash: `
@@ -1742,7 +1751,7 @@
         <circle cx="74" cy="72" r="3" fill="#c9b99a"/>
         <circle cx="115" cy="72" r="3" fill="#c9b99a"/>
         <circle cx="155" cy="72" r="3" fill="#c9b99a"/>
-        <text x="48" y="25" fill="#d95338" font-size="9" font-weight="bold">アイロンを縦に差し込み螺旋状に抜く</text>
+        <text x="48" y="25" fill="#d95338" font-size="9" font-weight="bold">アイロンを縦に挟み、倒しながら抜く</text>
       </svg>`,
 
     upBang: `
@@ -1776,7 +1785,7 @@
       steps: [
         "根元から濡らし、眉頭の延長線を目安に分け目を作る。ドライヤーで分け目から乾かし、毛先が後ろへ流れるベースを作る（形は冷める時につくので、流したい方向に向けたまま冷ます）",
         "アイロンは太めの束を取り、横から内巻きで少し斜めに挟む。中間あたりから挟んで前に持っていくと、毛流れが後ろへ流れる。下の段から、表面だけでなく段ごとに取る",
-        "冷める時に後ろへ流れるよう手で整える。仕上げはさらつやオイルを少量（目安2プッシュ）。つけすぎると清潔感が下がるので少量で"
+        "冷める時に後ろへ流れるよう手で整える。仕上げは{main}を少量。つけすぎると清潔感が下がるので少量で"
       ],
       baseWax: { name: "サラツヤ（オイル）", desc: "アイロン前に使う下地オイル。目安は2プッシュ。", url: "https://kantanseries.com/saratsuya/" },
       mainWax: { name: "ニュアンス", desc: "センターパート専用に作られたバーム。ジェルのような質感で、毛流れのニュアンスを出しやすい仕上がりに。", url: "https://kantanseries.com/nuance/" },
@@ -1809,7 +1818,7 @@
       name: "王道束感・波打ちマッシュ",
       diff: "★★☆",
       time: "6 MIN",
-      desc: "アイロンを「内・外・内」と交互に返して均一なウェーブを作る、メンズセットの王道スタイル。平面的な直毛でも立体感を出しやすいスタイルです。",
+      desc: "アイロンを「内・外・内・外」と交互に返して均一なウェーブを作る、メンズセットの王道スタイル。平面的な直毛でも立体感を出しやすいスタイルです。",
       ironTitle: "交互に返す「波打ちウェーブ」",
       videoId: "tiXqv6Kuzec",
       videoUrl: "https://youtu.be/tiXqv6Kuzec",
@@ -1854,7 +1863,7 @@
       videoId: "vIMsB3HS8fo",
       videoUrl: "https://youtu.be/vIMsB3HS8fo",
       steps: [
-        "根元から濡らし、眉頭の延長線を目安に分け目（6:4が目安）を作る。ドライヤー前にさらつやオイルを中間・毛先につける",
+        "根元から濡らし、眉頭の延長線を目安に分け目（6:4が目安）を作る。ドライヤー前に{base}を中間・毛先につける",
         "分け目だけ先に乾かして固定する。次に4本指（グッドの手）で前髪を包んで90度上に持ち上げ、ドライヤーを当てて冷めるまで待つ",
         "アイロンを縦に入れ、前髪の根元に熱を当てて冷ます。2段目も同じようにすると、上の段の重みで潰れにくくなる",
         "ワックスは分け目から、根元にグッと押し込むようにつける。仕上げのスプレーは直接かけず、手になじませてから根元だけにつける（直接かけると頭皮の負担になるため）"
@@ -2045,9 +2054,12 @@ const faceFitTips = {
 };
 // 下地アイテム（公式情報に基づく。ダメージ・くせで切り替える）
 const baseProducts = {
-saracare: { name: "さらけあ（ヘアミルク）", desc: "アイロン前の下地ミルク。熱に反応するヒートプロテクト成分が、うねりやパサつきを抑えます。", url: "https://kantanseries.com/saracare/"},
-saratsuya: { name: "さらつや（ヘアオイル）", desc: "アイロン前の下地オイル。軽くまとまって、スタイリングの土台を作ります。", url: "https://kantanseries.com/saratsuya/"}
+saracare: { name: "さらけあ（ヘアミルク）", desc: "アイロン前の下地ミルク。熱に反応するヒートプロテクト成分が、うねりやパサつきを抑えます。", url: "https://kantanseries.com/saracare/", img: "kantan-sarakea.png"},
+saratsuya: { name: "さらつや（ヘアオイル）", desc: "アイロン前の下地オイル。軽くまとまって、スタイリングの土台を作ります。", url: "https://kantanseries.com/saratsuya/", img: "kantan-saratsuya.png"}
 };
+
+// 製品画像（公式サイトから取得し同梱。権利: RIGHTS.md §3.6）
+const waxImages = { "ふわもち": "kantan-fuwamochi.png", "うるつや": "kantan-urutsuya.png", "ニュアンス": "kantan-nuance.png", "うるたば": "kantan-urutaba.png", "ゆるたば": "kantan-yurutaba.png", "コンクリ": "kantan-concre.jpg", "かちっと": "kantan-kachitto.png" };
 
 let diagnosed = false;
 
@@ -2164,9 +2176,10 @@ document.getElementById("res-iron-title").textContent = res.ironTitle;
 document.getElementById("res-hair-type-label").textContent = personal? "あなたの髪質・ダメージ歴に合わせた目安温度": "温度は診断を受けると、あなたの髪質に合わせて算出されます";
 document.getElementById("res-temp-large").textContent = personal? tempInfo.temp: "—";
 
+const stepBaseName = personal? ((answers.damage.value!== "none" || answers.curl.value === "strong")? baseProducts.saracare.name: baseProducts.saratsuya.name): "下地アイテム（オイルまたはミルク）";
 const stepsList = document.getElementById("res-motion-steps");
 stepsList.innerHTML = res.steps.map((st, i) => `
-<li><span class="step-idx mono">0${i + 1}</span><span>${st}</span></li>
+<li><span class="step-idx mono">0${i + 1}</span><span>${st.replaceAll("{base}", stepBaseName).replaceAll("{main}", res.mainWax.name)}</span></li>
 `).join("");
 
 document.getElementById("res-yt-link").href = res.videoUrl;
@@ -2217,13 +2230,16 @@ notesEl.classList.add("hidden");
 const needsCare = answers.damage.value!== "none" || answers.curl.value === "strong";
 const base = needsCare? baseProducts.saracare: baseProducts.saratsuya;
 const baseLink = document.getElementById("wax-base-url");
+const baseImg = document.getElementById("wax-base-img");
 if (personal) {
+baseImg.src = base.img; baseImg.alt = base.name; baseImg.classList.remove("hidden");
 document.getElementById("wax-base-name").textContent = base.name;
 document.getElementById("wax-base-desc").textContent = base.desc;
 baseLink.href = base.url;
 baseLink.textContent = "詳細を見る ↗︎";
 baseLink.onclick = null;
 } else {
+baseImg.classList.add("hidden");
 document.getElementById("wax-base-name").textContent = "診断で提案します";
 document.getElementById("wax-base-desc").textContent = "下地アイテムは、診断を受けるとダメージ歴やくせに合わせて提案されます。";
 baseLink.href = "#";
@@ -2231,6 +2247,9 @@ baseLink.textContent = "診断を受ける →";
 baseLink.onclick = (e) => { e.preventDefault(); restartQuiz();};
 }
 
+const mainImg = document.getElementById("wax-main-img");
+mainImg.src = waxImages[res.mainWax.name] || "";
+mainImg.alt = res.mainWax.name;
 document.getElementById("wax-main-name").textContent = res.mainWax.name;
 document.getElementById("wax-main-desc").textContent = res.mainWax.desc;
 document.getElementById("wax-main-url").href = res.mainWax.url;
@@ -2247,6 +2266,8 @@ document.getElementById("acc-face-advice").textContent = personal
 : "診断を受けると、あなたの骨格に合わせた似合わせのコツを表示します。";
 
 document.getElementById("acc-sub-wax").innerHTML = `
+<img class="acc-prod-img" src="${waxImages[res.subWax.name] || ""}" alt="${res.subWax.name}">
+<p style="margin:0 0 6px; font-size:11px;">PR　KANTAN series 製品の紹介です。</p>
 <strong style="color:var(--ink);">KANTAN series：${res.subWax.name}</strong>
 <p style="margin:4px 0 8px;">${res.subWax.desc}</p>
 <a href="${res.subWax.url}" target="_blank" rel="noopener" style="color:var(--ink); font-weight:700;">公式ページで見る ↗</a>
