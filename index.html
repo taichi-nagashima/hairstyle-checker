@@ -204,6 +204,12 @@
       align-items: center;
       gap: 11px;
       white-space: nowrap;
+      background: none;
+      border: none;
+      cursor: pointer;
+      min-height: 44px;
+      padding: 10px 8px 10px 4px;
+      margin-left: -4px;
     }
     .brand-dot {
       width: 6px;
@@ -1523,10 +1529,10 @@
 
 <header class="topbar">
   <div class="topbar-inner">
-    <div class="brand-logo en">
+    <button type="button" class="brand-logo en" onclick="goHome()" aria-label="トップ（スタート画面）に戻る">
       <span class="brand-dot"></span>
       SAIGEN SERIES
-    </div>
+    </button>
     <button class="catalog-trigger mono" onclick="toggleCatalog(true)">ALL 6 STYLES（全6種）↗︎</button>
   </div>
 </header>
@@ -2664,6 +2670,26 @@ let lastStyleName = "";
         `;
       }).join("");
     }
+  }
+
+  function goHome() {
+    const modal = document.getElementById("catalog-modal");
+    if (modal && !modal.classList.contains("hidden")) toggleCatalog(false);
+    currentStep = 0;
+    touchedSteps.clear();
+    lastDiagnosisAnswers = null;
+    document.querySelectorAll("details.minimal-acc").forEach(dEl => dEl.removeAttribute("open"));
+    try { sessionStorage.removeItem("hs_hash"); } catch (e) {}
+    const ifrH = document.getElementById("yt-iframe");
+    if (ifrH) { ifrH.src = ""; ifrH.classList.add("hidden"); }
+    const facH = document.getElementById("yt-facade");
+    if (facH) facH.classList.remove("hidden");
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    document.getElementById("result-screen").classList.add("hidden");
+    document.getElementById("quiz-screen").classList.add("hidden");
+    document.getElementById("start-screen").classList.remove("hidden");
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function startQuiz() {
