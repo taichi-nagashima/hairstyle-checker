@@ -33,13 +33,13 @@
 
       --gold: #C6A15B;
       --gold-soft: #DCC08A;
-      --gold-deep: #8E6D32;       /* 白地の上の金（可読性確保） */
+      --gold-deep: #7C5E27;       /* 白地の上の金（可読性確保） */
 
       --white: #FFFFFF;
       --w-90: rgba(255, 255, 255, 0.90);
       --w-72: rgba(255, 255, 255, 0.72);
       --w-56: rgba(255, 255, 255, 0.56);
-      --w-40: rgba(255, 255, 255, 0.40);
+      --w-40: rgba(255, 255, 255, 0.58);
       --w-line: rgba(255, 255, 255, 0.11);
       --w-line-strong: rgba(255, 255, 255, 0.28);
       --glass: rgba(255, 255, 255, 0.045);
@@ -48,7 +48,7 @@
       --card: #F4F5F8;
       --ink: #0B1020;
       --ink-2: #4A5163;
-      --ink-3: #868C9C;
+      --ink-3: #646B7A;
       --line: rgba(11, 16, 32, 0.11);
       --line-strong: rgba(11, 16, 32, 0.30);
 
@@ -125,18 +125,18 @@
 
     /* 見出し・ラベル・ボタン等の短文：句読点・括弧・<wbr>位置でのみ改行 */
     .q-heading, .style-main-title, .im-title, .gear-headline, .pm-title, .pm-name,
-    .opt-title, .opt-desc, .v-tab-label, .temp-label, .comp-col p, .cta-primary,
-    .yt-direct-btn > span:first-child, .pm-desc, .st-name, .st-comment, .karte-mini li,
-    details.minimal-acc summary, .phrase, .catalog-card, .legend-badge, .acc-content strong {
+    .opt-title, .opt-desc, .v-tab-label, .temp-label, .cta-primary,
+    .yt-direct-btn > span:first-child, .pm-desc, .karte-mini li,
+    details.minimal-acc summary, .catalog-card, .legend-badge, .acc-content strong {
       word-break: keep-all;
       overflow-wrap: anywhere;
     }
     /* 文節単位での改行に対応したブラウザでは全文に適用 */
     @supports (word-break: auto-phrase) {
       body, .q-heading, .style-main-title, .im-title, .gear-headline, .pm-title, .pm-name,
-      .opt-title, .opt-desc, .v-tab-label, .temp-label, .comp-col p, .cta-primary,
-      .yt-direct-btn > span:first-child, .pm-desc, .st-name, .st-comment, .karte-mini li,
-      details.minimal-acc summary, .phrase, .catalog-card, .legend-badge, .acc-content strong {
+      .opt-title, .opt-desc, .v-tab-label, .temp-label, .cta-primary,
+      .yt-direct-btn > span:first-child, .pm-desc, .karte-mini li,
+      details.minimal-acc summary, .catalog-card, .legend-badge, .acc-content strong {
         word-break: auto-phrase;
       }
     }
@@ -213,7 +213,7 @@
       border: 1px solid var(--w-line-strong);
       border-radius: var(--pill);
       color: var(--white);
-      font-size: 9.5px;
+      font-size: 10px;
       letter-spacing: 0.2em;
       padding: 9px 14px 8px 16px;
       white-space: nowrap;
@@ -239,7 +239,7 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      font-size: 9.5px;
+      font-size: 10px;
       color: var(--gold);
       border: 1px solid rgba(198, 161, 91, 0.55);
       border-radius: var(--pill);
@@ -270,7 +270,7 @@
       align-items: center;
       padding-bottom: 16px;
       border-bottom: 1px solid var(--w-line);
-      font-size: 9.5px;
+      font-size: 10px;
       color: var(--w-56);
       white-space: nowrap;
     }
@@ -287,7 +287,7 @@
     .quiz-body { padding: 44px 0 8px; }
     .q-category {
       display: inline-block;
-      font-size: 9.5px;
+      font-size: 10px;
       color: var(--gold);
       border: 1px solid rgba(198, 161, 91, 0.5);
       padding: 6px 14px 5px;
@@ -474,7 +474,7 @@
       gap: 12px;
       padding-bottom: 18px;
       border-bottom: 1px solid var(--w-line);
-      font-size: 9.5px;
+      font-size: 10px;
       color: var(--w-56);
       white-space: nowrap;
     }
@@ -531,7 +531,7 @@
     }
     .spec-label {
       display: block;
-      font-size: 8.5px;
+      font-size: 10px;
       letter-spacing: 0.2em;
       color: var(--w-40);
       white-space: nowrap;
@@ -591,7 +591,7 @@
     .v-tab::after { content: none; }
     .v-tab.active { color: var(--navy); background: var(--white); }
     .v-tab:active { opacity: .75; }
-    .v-tab-no { font-size: 9px; color: var(--gold); letter-spacing: 0.1em; }
+    .v-tab-no { font-size: 10px; color: var(--gold); letter-spacing: 0.1em; }
     .v-tab.active .v-tab-no { color: var(--gold-deep); }
     .v-tab-label { font-size: 11.5px; font-weight: 500; line-height: 1.5; letter-spacing: 0.04em; }
 
@@ -659,10 +659,11 @@
       display: inline-block;
       flex-shrink: 0;
     }
-    #diagram-caption { font-size: 8.5px; color: var(--w-40); white-space: nowrap; }
+    #diagram-caption { font-size: 10px; color: var(--w-40); white-space: nowrap; }
 
     .video-hero-caption {
       margin-top: 18px;
+      padding: 0 20px;
       font-size: 13.5px;
       line-height: 1.7;
       letter-spacing: 0.04em;
@@ -730,7 +731,7 @@
       gap: 10px;
       color: var(--gold);
       border: 1px solid rgba(198, 161, 91, 0.55);
-      font-size: 9.5px;
+      font-size: 10px;
       padding: 7px 16px 6px 14px;
       margin-bottom: 26px;
       white-space: nowrap;
@@ -783,10 +784,6 @@
 .safety-box ul { list-style: disc; padding-left: 18px; }
 .safety-box li { font-size: 12.5px; line-height: 1.8; color: var(--w-72); }
 .safety-box p { font-size: 12.5px; line-height: 1.8; color: var(--w-72); margin-top: 8px; }
-.safety-note {
-      font-size: 11px; line-height: 1.8; color: var(--w-56);
-      border-top: 0; padding: 0 4px; margin: 14px 0 36px;
-    }
     .motion-steps {
       list-style: none;
       display: flex;
@@ -840,7 +837,7 @@
     .yt-direct-btn:active { background: rgba(255, 255, 255, 0.10); transform: scale(0.99); }
     .yt-badge {
       flex-shrink: 0;
-      font-size: 9.5px;
+      font-size: 10px;
       color: var(--navy);
       background: var(--gold);
       border-radius: var(--pill);
@@ -937,32 +934,6 @@
       color: var(--w-90);
       letter-spacing: 0.05em;
     }
-    .compare-table {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      border-top: 1px solid var(--w-line);
-      border-bottom: 1px solid var(--w-line);
-      margin-bottom: 32px;
-      font-size: 12px;
-      line-height: 1.85;
-    }
-    .comp-col { padding: 20px 0 22px; }
-    .comp-col.bad {
-      color: var(--w-40);
-      padding-right: 16px;
-      border-right: 1px solid var(--w-line);
-    }
-    .comp-col.good { color: var(--white); padding-left: 16px; }
-    .comp-head {
-      display: block;
-      font-size: 10px;
-      font-weight: 500;
-      letter-spacing: 0.12em;
-      margin-bottom: 10px;
-      word-break: keep-all;
-    }
-    .comp-col.bad .comp-head { color: var(--w-40); }
-    .comp-col.good .comp-head { color: var(--gold); }
 
     .cta-primary {
       display: flex;
@@ -1022,7 +993,7 @@
       flex-direction: column-reverse;
       gap: 14px;
     }
-    .pm-kicker { font-size: 9.5px; color: var(--ink-3); white-space: nowrap; }
+    .pm-kicker { font-size: 10px; color: var(--ink-3); white-space: nowrap; }
     .pm-title {
       font-size: clamp(30px, 8.8vw, 44px);
       font-weight: 300;
@@ -1044,7 +1015,7 @@
     }
     .pm-role {
       display: block;
-      font-size: 9.5px;
+      font-size: 10px;
       color: var(--gold-deep);
       margin-bottom: 12px;
       white-space: nowrap;
@@ -1191,42 +1162,6 @@
     @media (hover: hover) { #acc-sub-wax a:hover { background: var(--ink); color: var(--white) !important; } }
     #acc-sub-wax a:active { opacity: .6; }
 
-    .salon-lead { margin-bottom: 20px; }
-    .stylist-mini {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 16px;
-      padding: 18px 0;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-    .st-name {
-      font-size: 19px;
-      font-weight: 400;
-      letter-spacing: 0.12em;
-      color: var(--ink);
-      line-height: 1.5;
-    }
-    .st-comment {
-      font-size: 12px;
-      line-height: 1.8;
-      color: var(--ink-2);
-      margin-top: 6px;
-    }
-    .st-tag {
-      flex-shrink: 0;
-      font-size: 10.5px;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      padding: 4px 12px;
-      border: 1px solid var(--gold-deep);
-      border-radius: var(--pill);
-      color: var(--gold-deep);
-      white-space: nowrap;
-      margin-top: 4px;
-    }
-
     /* Order sheet — 美容師に見せる前提で高コントラスト */
     .karte-label {
       display: flex;
@@ -1242,7 +1177,7 @@
       font-weight: 500;
       letter-spacing: 0.06em;
     }
-    .karte-label .mono { font-size: 8.5px; color: var(--gold); white-space: nowrap; }
+    .karte-label .mono { font-size: 10px; color: var(--gold); white-space: nowrap; }
     .karte-mini {
       list-style: none;
       background: var(--white);
@@ -1449,9 +1384,15 @@
         transition-duration: .01ms !important;
       }
     }
-  </style>
+      p, li { overflow-wrap: anywhere; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .opt-card.selected { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold) inset; }
+    .karte-copy-btn { margin-top: 12px; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--ink); background: transparent; color: var(--ink); font-size: 12.5px; font-weight: 600; cursor: pointer; }
+</style>
 </head>
 <body ontouchstart="">
+<h1 class="visually-hidden">SAIGEN SERIES ヘアセット診断</h1>
+<noscript><div style="padding:16px; text-align:center;">この診断はJavaScriptを有効にするとご利用いただけます。</div></noscript>
 
 <header class="topbar">
   <div class="topbar-inner">
@@ -1462,6 +1403,7 @@
     <button class="catalog-trigger mono" onclick="toggleCatalog(true)">ALL 5 STYLES ↗︎</button>
   </div>
 </header>
+<main>
 
 <div class="wrapper">
   <!-- 診断画面 -->
@@ -1519,9 +1461,9 @@
 
       <!-- ビジュアル切替ステージ（アイロン軌道イラスト ⇄ 実演動画プレビュー） -->
       <div class="visual-stage">
-        <div class="visual-tabs">
-          <button id="tab-video" class="v-tab active" onclick="switchVisualTab('video')"><span class="v-tab-no mono">01</span><span class="v-tab-label">完成形を<wbr>動画で見る</span></button>
-          <button id="tab-diagram" class="v-tab" onclick="switchVisualTab('diagram')"><span class="v-tab-no mono">02</span><span class="v-tab-label">作り方・<wbr>アイロン軌道図</span></button>
+        <div class="visual-tabs" role="tablist">
+          <button id="tab-video" class="v-tab active" role="tab" aria-selected="true" onclick="switchVisualTab('video')"><span class="v-tab-no mono">01</span><span class="v-tab-label">完成形を<wbr>動画で見る</span></button>
+          <button id="tab-diagram" class="v-tab" role="tab" aria-selected="false" onclick="switchVisualTab('diagram')"><span class="v-tab-no mono">02</span><span class="v-tab-label">作り方・<wbr>アイロン軌道図</span></button>
         </div>
 
         <p id="video-hero-caption" class="video-hero-caption"><strong>完成形イメージ</strong>　みかみ本人の実演です。仕上がりの質感と動きを、まず動画で確認してください。</p>
@@ -1650,11 +1592,13 @@
         <div class="acc-content">
           <div class="karte-label"><span>美容師に見せるだけ<wbr>オーダーメモ</span><span class="mono">ORDER SHEET</span></div>
           <ul id="karte-list" class="karte-mini"></ul>
+          <button class="karte-copy-btn" id="karte-copy-btn" onclick="copyKarte()">オーダーメモをコピー</button>
         </div>
       </details>
     </div>
 
     <button class="reset-btn en" id="share-btn" onclick="shareResult()">SHARE RESULT ↗</button>
+    <button class="reset-btn hidden" id="back-diag-btn" onclick="backToDiagnosis()">← 自分の診断結果に戻る</button>
     <button class="reset-btn en" onclick="restartQuiz()">← DIAGNOSE AGAIN</button>
   </div>
 </div>
@@ -1674,7 +1618,8 @@
 </footer>
 
 <!-- 全5スタイル図鑑モーダル -->
-<div id="catalog-modal" class="modal-backdrop hidden" onclick="if(event.target===this) toggleCatalog(false)">
+</main>
+<div id="catalog-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="スタイル図鑑" onclick="if(event.target===this) toggleCatalog(false)">
   <div class="modal-sheet">
     <div class="modal-head">
       <span class="modal-title en">ALL 5 STYLE PATTERNS</span>
@@ -1787,7 +1732,6 @@
         "アイロンは太めの束を取り、横から内巻きで少し斜めに挟む。中間あたりから挟んで前に持っていくと、毛流れが後ろへ流れる。下の段から、表面だけでなく段ごとに取る",
         "冷める時に後ろへ流れるよう手で整える。仕上げは{main}を少量。つけすぎると清潔感が下がるので少量で"
       ],
-      baseWax: { name: "サラツヤ（オイル）", desc: "アイロン前に使う下地オイル。目安は2プッシュ。", url: "https://kantanseries.com/saratsuya/" },
       mainWax: { name: "ニュアンス", desc: "センターパート専用に作られたバーム。ジェルのような質感で、毛流れのニュアンスを出しやすい仕上がりに。", url: "https://kantanseries.com/nuance/" },
       subWax: { name: "うるつや", desc: "動きをつけたい時に表面へ足すワックス。ウェットなツヤと束感が出ます。", url: "https://kantanseries.com/urutsuya/" },
       karteCut: "前髪目〜鼻下のセンターパートベース。耳裏が膨らまないようツーブロック＆毛量調整。"
@@ -1807,7 +1751,6 @@
         "根元から引きながら、毛先だけをすっと外へ散らす。グリッと曲げず、引く程度で。冷める時に形がつくので、冷める時にしっかり散らす",
         "上の段は中間で軽く曲げて散らすと、毛先がいろいろな方向に動いて空気感が出る。前髪は強く巻くと戻せないので、毛先だけ軽く外ハネに"
       ],
-      baseWax: { name: "さらけあ", desc: "アイロン前に使うベースケアアイテム。", url: "https://kantanseries.com/saracare/" },
       mainWax: { name: "ゆるたば", desc: "セット力4/5・ツヤ2/5のマットワックス。ゆるい束感のラウンドマッシュ向けです。", url: "https://kantanseries.com/yurutaba/" },
       subWax: { name: "ふわもち", desc: "髪が短めの人におすすめ。メインと混ぜて使うこともできます（動画での紹介どおり）。", url: "https://kantanseries.com/fuwamochi/" },
       karteCut: "目元ギリギリのラウンドマッシュベース。外ハネが動くよう表面にレイヤーを入れる。"
@@ -1827,7 +1770,6 @@
         "アイロンを横に持ち、ダッカールで下の段から取りながら、根元から「内・外・内・外」と手首を回して毛先へ進む（横波打ち）。波の回数は長さに合わせて3〜5回、2段目は最後を「外」で終わらせる",
         "入れたカールは手でほぐしてしっかり散らす（散らさないと形が決まらない）。仕上げはワックスを後ろ→前の順に、握る・揉むように馴染ませ、出っ張る部分を潰して、ひし形のシルエットを意識して整える"
       ],
-      baseWax: { name: "さらけあ", desc: "アイロン前に使うベースケアアイテム。", url: "https://kantanseries.com/saracare/" },
       mainWax: { name: "ふわもち", desc: "クレイ質感のマットワックス。波打ちの空気感と束感を仕上げます。", url: "https://kantanseries.com/fuwamochi/" },
       subWax: { name: "ゆるたば", desc: "作り込みすぎない、ラフで緩めの波打ちマッシュに仕上げたい日に。", url: "https://kantanseries.com/yurutaba/" },
       karteCut: "波打ちが2〜3段入る長さを残したマッシュベース。ハチ周りは膨らまないようタイトに。"
@@ -1847,7 +1789,6 @@
         "手首を返しながら毛先に向かって抜いていく。次の束は逆方向に倒し、前・後ろへ交互に倒していく（左右交互の動き）。スパイラルは1回通せば完結するので、緩く入れることを意識する",
         "前髪は根元から入れると上がりすぎるので、中間・毛先あたりから入れる。仕上げはマット系ワックスを揉み込んでカールを立たせ、スプレーもマット系で仕上げる（ツヤ系はワンカールが消えやすい）"
       ],
-      baseWax: { name: "サラツヤ（オイル）", desc: "スパイラル前に馴染ませる下地オイル。濡れ感のある仕上がりに。", url: "https://kantanseries.com/saratsuya/" },
       mainWax: { name: "ふわもち", desc: "クレイ質感のマットワックス。アイロンのカールを一番残してくれる質感で、動画の仕上げでも使用。", url: "https://kantanseries.com/fuwamochi/" },
       subWax: { name: "うるたば", desc: "セット力4/5のマットワックス。カールと束感をもう少しホールドしたい日に。", url: "https://kantanseries.com/urutaba/" },
       karteCut: "重めマッシュベース。スパイラルで巻いた時に目元へ落ちる長さを計算してカット。"
@@ -1868,7 +1809,6 @@
         "アイロンを縦に入れ、前髪の根元に熱を当てて冷ます。2段目も同じようにすると、上の段の重みで潰れにくくなる",
         "ワックスは分け目から、根元にグッと押し込むようにつける。仕上げのスプレーは直接かけず、手になじませてから根元だけにつける（直接かけると頭皮の負担になるため）"
       ],
-      baseWax: { name: "サラツヤ（オイル）", desc: "ドライヤー前に使う下地オイル。目安は1プッシュ。", url: "https://kantanseries.com/saratsuya/" },
       mainWax: { name: "コンクリ", desc: "シリーズ最強のセット力のクレイワックス。立ち上げた前髪をしっかりキープします。", url: "https://kantanseries.com/concre/" },
       subWax: { name: "かちっと", desc: "仕上げに吹くキープスプレー。作った質感をそのまま活かしてキープします。", url: "https://kantanseries.com/kachitto/" },
       karteCut: "前髪が立ち上がりやすいショートレイヤーベース。サイドはツーブロックでタイトに。"
@@ -1983,6 +1923,7 @@
   };
 
   function renderQuestion() {
+    window.scrollTo(0, 0);
     const q = questions[currentStep];
     document.getElementById("step-counter").textContent = `QUESTION 0${currentStep + 1} / 0${questions.length}`;
     document.getElementById("q-cat").textContent = q.cat;
@@ -2000,6 +1941,7 @@
     q.options.forEach(opt => {
       const btn = document.createElement("button");
       btn.className = "opt-card";
+      if (answers[q.key] && answers[q.key].value === opt.value) btn.classList.add("selected");
       btn.innerHTML = `
         ${opt.svg || ""}
         <div>
@@ -2020,283 +1962,290 @@
     });
   }
 
-// ===== フェーズ2 診断ロジック（決定表に基づく再設計） =====
-// 雰囲気→スタイルの近さ（希望が軸。顔型の補正と関門で順位が変わる）
-const fashionAffinity = {
-clean: { centerPart: 100, waveMash: 60, upBang: 55, shadowMash: 50, spiralMash: 35},
-casual: { shadowMash: 100, waveMash: 70, centerPart: 55, spiralMash: 50, upBang: 40},
-wave: { waveMash: 100, shadowMash: 65, spiralMash: 60, centerPart: 55, upBang: 35},
-street: { spiralMash: 100, shadowMash: 60, waveMash: 55, upBang: 40, centerPart: 30},
-biz: { upBang: 100, centerPart: 65, shadowMash: 45, waveMash: 40, spiralMash: 25}
-};
-const prefStyleByFashion = { clean: "centerPart", casual: "shadowMash", wave: "waveMash", street: "spiralMash", biz: "upBang"};
-// 顔型×スタイルの相性補正（美容業界の共通理論に基づく調査より。マイナスが大きいほど似合わせに工夫が要る）
-const faceFitDelta = {
-round: { spiralMash: -15, shadowMash: -20, waveMash: -20},
-long: { centerPart: -20, spiralMash: -35, upBang: -60},
-base: { waveMash: -5, spiralMash: -5, upBang: -10, shadowMash: -45},
-oval: {}
-};
-// 顔型の理由（降格時の説明文に使う、理由の句）と、似合わせのコツ（採用時にも出す助言文）を分離する
-const faceFitReasons = {
-"long:upBang": "前髪を真上に立てると縦長が強調されやすい",
-"base:shadowMash": "エラの位置で跳ねる外ハネは、エラを強調して見えやすい"
-};
-const faceFitTips = {
-"round:shadowMash": "外ハネはサイドに広がりやすいので、トップに高さを出して縦のラインを作ると締まって見えます",
-"round:waveMash": "波打ちはサイドにボリュームが出やすいので、ハチ周りはタイトに抑えるのがコツです",
-"round:spiralMash": "重めのカールは丸みと重なりやすいので、縦落ちを意識して軽めにほぐすとバランスが取れます",
-"long:centerPart": "分け目をぱっくり広く開けると縦長が強調されるので、分け目は狭めに取るのが似合わせのコツです",
-"long:spiralMash": "重め・縦落ちのカールは縦長を強調しやすいので、サイドに横の動きを足すと整います",
-"long:upBang": "立てすぎず、少し前へ倒し気味にすると収まります",
-"base:shadowMash": "跳ねさせる位置をエラより上にずらすと収まります",
-"base:upBang": "ハチ周りを抑えてトップで縦を作ると、骨格が綺麗にカバーできます"
-};
-// 下地アイテム（公式情報に基づく。ダメージ・くせで切り替える）
-const baseProducts = {
-saracare: { name: "さらけあ（ヘアミルク）", desc: "アイロン前の下地ミルク。熱に反応するヒートプロテクト成分が、うねりやパサつきを抑えます。", url: "https://kantanseries.com/saracare/", img: "kantan-sarakea.png"},
-saratsuya: { name: "さらつや（ヘアオイル）", desc: "アイロン前の下地オイル。軽くまとまって、スタイリングの土台を作ります。", url: "https://kantanseries.com/saratsuya/", img: "kantan-saratsuya.png"}
-};
+  // ===== フェーズ2 診断ロジック（決定表に基づく再設計） =====
+  // 雰囲気→スタイルの近さ（希望が軸。顔型の補正と関門で順位が変わる）
+  const fashionAffinity = {
+    clean: { centerPart: 100, waveMash: 60, upBang: 55, shadowMash: 50, spiralMash: 35},
+    casual: { shadowMash: 100, waveMash: 70, centerPart: 55, spiralMash: 50, upBang: 40},
+    wave: { waveMash: 100, shadowMash: 65, spiralMash: 60, centerPart: 55, upBang: 35},
+    street: { spiralMash: 100, shadowMash: 60, waveMash: 55, upBang: 40, centerPart: 30},
+    biz: { upBang: 100, centerPart: 65, shadowMash: 45, waveMash: 40, spiralMash: 25}
+  };
+  const prefStyleByFashion = { clean: "centerPart", casual: "shadowMash", wave: "waveMash", street: "spiralMash", biz: "upBang"};
+  // 顔型×スタイルの相性補正（美容業界の共通理論に基づく調査より。マイナスが大きいほど似合わせに工夫が要る）
+  const faceFitDelta = {
+    round: { spiralMash: -15, shadowMash: -20, waveMash: -20},
+    long: { centerPart: -20, spiralMash: -35, upBang: -60},
+    base: { waveMash: -5, spiralMash: -5, upBang: -10, shadowMash: -45},
+    oval: {}
+  };
+  // 顔型の理由（降格時の説明文に使う、理由の句）と、似合わせのコツ（採用時にも出す助言文）を分離する
+  const faceFitReasons = {
+    "long:upBang": "前髪を真上に立てると縦長が強調されやすい",
+    "base:shadowMash": "エラの位置で跳ねる外ハネは、エラを強調して見えやすい"
+  };
+  const faceFitTips = {
+    "round:shadowMash": "外ハネはサイドに広がりやすいので、トップに高さを出して縦のラインを作ると締まって見えます",
+    "round:waveMash": "波打ちはサイドにボリュームが出やすいので、ハチ周りはタイトに抑えるのがコツです",
+    "round:spiralMash": "重めのカールは丸みと重なりやすいので、縦落ちを意識して軽めにほぐすとバランスが取れます",
+    "long:centerPart": "分け目をぱっくり広く開けると縦長が強調されるので、分け目は狭めに取るのが似合わせのコツです",
+    "long:spiralMash": "重め・縦落ちのカールは縦長を強調しやすいので、サイドに横の動きを足すと整います",
+    "long:upBang": "立てすぎず、少し前へ倒し気味にすると収まります",
+    "base:shadowMash": "跳ねさせる位置をエラより上にずらすと収まります",
+    "base:upBang": "ハチ周りを抑えてトップで縦を作ると、骨格が綺麗にカバーできます"
+  };
+  // 下地アイテム（公式情報に基づく。ダメージ・くせで切り替える）
+  const baseProducts = {
+    saracare: { name: "さらけあ（ヘアミルク）", desc: "アイロン前の下地ミルク。熱に反応するヒートプロテクト成分が、うねりやパサつきを抑えます。", url: "https://kantanseries.com/saracare/", img: "kantan-sarakea.png"},
+    saratsuya: { name: "さらつや（ヘアオイル）", desc: "アイロン前の下地オイル。軽くまとまって、スタイリングの土台を作ります。", url: "https://kantanseries.com/saratsuya/", img: "kantan-saratsuya.png"}
+  };
 
-// 製品画像（公式サイトから取得し同梱。権利: RIGHTS.md §3.6）
-const waxImages = { "ふわもち": "kantan-fuwamochi.png", "うるつや": "kantan-urutsuya.png", "ニュアンス": "kantan-nuance.png", "うるたば": "kantan-urutaba.png", "ゆるたば": "kantan-yurutaba.png", "コンクリ": "kantan-concre.jpg", "かちっと": "kantan-kachitto.png" };
+  // 製品画像（公式サイトから取得し同梱。権利: RIGHTS.md §3.6）
+  const waxImages = { "ふわもち": "kantan-fuwamochi.png", "うるつや": "kantan-urutsuya.png", "ニュアンス": "kantan-nuance.png", "うるたば": "kantan-urutaba.png", "ゆるたば": "kantan-yurutaba.png", "コンクリ": "kantan-concre.jpg", "かちっと": "kantan-kachitto.png" };
+let lastDiagnosisAnswers = null;
+let lastStyleName = "";
 
-let diagnosed = false;
+  // 温度: 太さ・硬さの基本温度を、ダメージ歴の上限でキャップする
+  function computeTemp() {
+    const baseMap = { soft: 130, normal: 165, hard: 170};
+    const base = baseMap[answers.thickness.value] || 165;
+    let cap = Infinity;
+    let capReason = "";
+    if (answers.damage.value === "color") { cap = 160; capReason = "カラー毛のため、上限160°Cに抑えています";}
+    if (answers.damage.value === "perm") { cap = 150; capReason = "パーマ・縮毛矯正の履歴があるため、上限150°Cに抑えています";}
+    if (answers.damage.value === "bleach") {
+      cap = answers.curl.value === "strong"? 150: 140;
+      capReason = `ブリーチ毛のため、上限${cap}°Cに抑えています`;
+    }
+    const temp = Math.min(base, cap);
+    return { temp: `${temp}°C`, capped: temp < base, capApplied: cap !== Infinity, base, capReason};
+  }
 
-// 温度: 太さ・硬さの基本温度を、ダメージ歴の上限でキャップする
-function computeTemp() {
-const baseMap = { soft: 130, normal: 165, hard: 170};
-const base = baseMap[answers.thickness.value] || 165;
-let cap = Infinity;
-let capReason = "";
-if (answers.damage.value === "color") { cap = 160; capReason = "カラー毛のため、上限160°Cに抑えています";}
-if (answers.damage.value === "perm") { cap = 150; capReason = "パーマ・縮毛矯正の履歴があるため、上限150°Cに抑えています";}
-if (answers.damage.value === "bleach") {
-cap = answers.curl.value === "strong"? 150: 140;
-capReason = `ブリーチ毛のため、上限${cap}°Cに抑えています`;
-}
-const temp = Math.min(base, cap);
-return { temp: `${temp}°C`, capped: temp < base, capApplied: cap !== Infinity, base, capReason};
-}
+  function determineAndShowResult() {
+    const fashion = answers.fashion.value;
+    const prefKey = prefStyleByFashion[fashion];
+    const mashStyles = ["shadowMash", "waveMash", "spiralMash"];
+    const notes = [];
 
-function determineAndShowResult() {
-diagnosed = true;
-const fashion = answers.fashion.value;
-const prefKey = prefStyleByFashion[fashion];
-const mashStyles = ["shadowMash", "waveMash", "spiralMash"];
-const notes = [];
+    const styleOrder = Object.keys(stylesDB);
+    const scored = styleOrder.map((key, idx) => {
+      let excluded = null;
+      if (mashStyles.includes(key) && answers.length.value!== "long") excluded = "length";
+      if (key === "centerPart" && answers.length.value === "short") excluded = "length";
+      if (key === "spiralMash" && answers.experience.value === "beginner") excluded = excluded || "beginner";
+      const delta = (faceFitDelta[answers.face.value] || {})[key] || 0;
+      const affinity = fashionAffinity[fashion][key] || 0;
+      const score = excluded? -Infinity: affinity + delta;
+      const diffLevel = (stylesDB[key].diff.match(/★/g) || []).length;
+      return { key, excluded, delta, affinity, score, diffLevel, idx};
+    });
+    // 同点タイブレーク: (1)スコア (2)希望（雰囲気）への近さ (3)初心者は難易度が低い方 (4)定義順
+    // ※顔型補正はスコアに算入済みのため再び使うと二重計算になる（検証で判明）
+    const beginner = answers.experience.value === "beginner";
+    const chosen = scored.filter(s =>!s.excluded).sort((a, b) =>
+      (b.score - a.score) || (b.affinity - a.affinity) || (beginner? (a.diffLevel - b.diffLevel): 0) || (a.idx - b.idx)
+    )[0].key;
+    const chosenName = stylesDB[chosen].name;
+    const pref = scored.find(s => s.key === prefKey);
 
-const styleOrder = Object.keys(stylesDB);
-const scored = styleOrder.map((key, idx) => {
-let excluded = null;
-if (mashStyles.includes(key) && answers.length.value!== "long") excluded = "length";
-if (key === "centerPart" && answers.length.value === "short") excluded = "length";
-if (key === "spiralMash" && answers.experience.value === "beginner") excluded = excluded || "beginner";
-const delta = (faceFitDelta[answers.face.value] || {})[key] || 0;
-const affinity = fashionAffinity[fashion][key] || 0;
-const score = excluded? -Infinity: affinity + delta;
-const diffLevel = (stylesDB[key].diff.match(/★/g) || []).length;
-return { key, excluded, delta, affinity, score, diffLevel, idx};
-});
-// 同点タイブレーク: (1)スコア (2)希望（雰囲気）への近さ (3)初心者は難易度が低い方 (4)定義順
-// ※顔型補正はスコアに算入済みのため再び使うと二重計算になる（検証で判明）
-const beginner = answers.experience.value === "beginner";
-const chosen = scored.filter(s =>!s.excluded).sort((a, b) =>
-(b.score - a.score) || (b.affinity - a.affinity) || (beginner? (a.diffLevel - b.diffLevel): 0) || (a.idx - b.idx)
-)[0].key;
-const chosenName = stylesDB[chosen].name;
-const pref = scored.find(s => s.key === prefKey);
+    if (prefKey === chosen) {
+      if (pref.delta <= -45) {
+        const reason = faceFitReasons[`${answers.face.value}:${prefKey}`] || "顔型との相性を考慮しました";
+        notes.push(`ご希望の雰囲気に最も近いスタイルです。ただし、${reason}ため、似合わせの工夫が要るスタイルでもあります。`);
+      } else {
+        notes.push("ご希望の雰囲気に最も近いスタイルです。");
+      }
+    } else if (pref.excluded === "length") {
+      notes.push(`ご希望の雰囲気に近い「${stylesDB[prefKey].name}」は、前髪が目にかかる長さが必要なため、今回は候補から外しました。髪が伸びてきたら挑戦できます。代わりに、今の長さでも作れる「${chosenName}」を提案します。`);
+    } else if (pref.excluded === "beginner") {
+      notes.push(`ご希望の「${stylesDB[prefKey].name}」は難易度★★★で、初心者のうちは挫折しやすいスタイルです。まずは「${chosenName}」から始めて、慣れてきたら図鑑から手順を確認してみてください。`);
+    } else {
+      const reason = faceFitReasons[`${answers.face.value}:${prefKey}`] || "顔型との相性を考慮しました";
+      notes.push(`ご希望の雰囲気では「${stylesDB[prefKey].name}」が近いのですが、${reason}ため、今回は「${chosenName}」を提案します。`);
+    }
+    const chosenFitNote = faceFitTips[`${answers.face.value}:${chosen}`];
+    if (chosenFitNote) notes.push(`似合わせのコツ：${chosenFitNote}`);
+    const prefFitTip = prefKey!== chosen? faceFitTips[`${answers.face.value}:${prefKey}`]: null;
+    if (prefFitTip && !pref.excluded) notes.push(`なお「${stylesDB[prefKey].name}」に寄せる場合は：${prefFitTip}`);
+    // 1-1: センターパート×中くらいの長さへの注記
+    if (chosen === "centerPart" && answers.length.value === "medium") {
+      notes.push("前髪は、目にかかる長さまで伸びると動画の完成形に近づきます。今の長さでも分け目は作れますが、毛流れの再現にはもう少し長さがあると仕上がりが安定します。");
+    }
+    // 1-5: 初心者に waveMash が出た場合の注記
+    if (chosen === "waveMash" && answers.experience.value === "beginner") {
+      notes.push("このスタイルは難易度★★☆で、少し練習が要ります。まず休日に試してみるのがおすすめです。");
+    }
 
-if (prefKey === chosen) {
-if (pref.delta <= -45) {
-const reason = faceFitReasons[`${answers.face.value}:${prefKey}`] || "顔型との相性を考慮しました";
-notes.push(`ご希望の雰囲気に最も近いスタイルです。ただし、${reason}ため、似合わせの工夫が要るスタイルでもあります。`);
-} else {
-notes.push("ご希望の雰囲気に最も近いスタイルです。");
-}
-} else if (pref.excluded === "length") {
-notes.push(`ご希望の雰囲気に近い「${stylesDB[prefKey].name}」は、前髪が目にかかる長さが必要なため、今回は候補から外しました。髪が伸びてきたら挑戦できます。代わりに、今の長さでも作れる「${chosenName}」を提案します。`);
-} else if (pref.excluded === "beginner") {
-notes.push(`ご希望の「${stylesDB[prefKey].name}」は難易度★★★で、初心者のうちは挫折しやすいスタイルです。まずは「${chosenName}」から始めて、慣れてきたら図鑑から手順を確認してみてください。`);
-} else {
-const reason = faceFitReasons[`${answers.face.value}:${prefKey}`] || "顔型との相性を考慮しました";
-notes.push(`ご希望の雰囲気では「${stylesDB[prefKey].name}」が近いのですが、${reason}ため、今回は「${chosenName}」を提案します。`);
-}
-const chosenFitNote = faceFitTips[`${answers.face.value}:${chosen}`];
-if (chosenFitNote) notes.push(`似合わせのコツ：${chosenFitNote}`);
-const prefFitTip = prefKey!== chosen? faceFitTips[`${answers.face.value}:${prefKey}`]: null;
-if (prefFitTip && !pref.excluded) notes.push(`なお「${stylesDB[prefKey].name}」に寄せる場合は：${prefFitTip}`);
-// 1-1: センターパート×中くらいの長さへの注記
-if (chosen === "centerPart" && answers.length.value === "medium") {
-notes.push("前髪は、目にかかる長さまで伸びると動画の完成形に近づきます。今の長さでも分け目は作れますが、毛流れの再現にはもう少し長さがあると仕上がりが安定します。");
-}
-// 1-5: 初心者に waveMash が出た場合の注記
-if (chosen === "waveMash" && answers.experience.value === "beginner") {
-notes.push("このスタイルは難易度★★☆で、少し練習が要ります。まず休日に試してみるのがおすすめです。");
-}
+    try { history.replaceState(null, "", "#r=" + questions.map(q => answers[q.key].value).join(",")); } catch (e) {}
+    lastDiagnosisAnswers = JSON.parse(JSON.stringify(answers));
+    renderResultByKey(chosen, false, notes);
+  }
 
-try { history.replaceState(null, "", "#r=" + questions.map(q => answers[q.key].value).join(",")); } catch (e) {}
-renderResultByKey(chosen, false, notes);
-}
+  function renderResultByKey(styleKey, fromCatalog, fitNotes) {
+    document.getElementById("quiz-screen").classList.add("hidden");
+    document.getElementById("result-screen").classList.remove("hidden");
 
-function renderResultByKey(styleKey, fromCatalog, fitNotes) {
-document.getElementById("quiz-screen").classList.add("hidden");
-document.getElementById("result-screen").classList.remove("hidden");
+    const res = stylesDB[styleKey];
+    lastStyleName = res.name;
+    if (fromCatalog) history.replaceState(null, "", location.pathname + location.search);
+    document.getElementById("back-diag-btn").classList.toggle("hidden", !(fromCatalog && lastDiagnosisAnswers));
+    const personal =!fromCatalog;
+    document.getElementById("share-btn").classList.toggle("hidden", !personal);
+    const tempInfo = computeTemp();
 
-const res = stylesDB[styleKey];
-const personal =!fromCatalog;
-document.getElementById("share-btn").classList.toggle("hidden", !personal);
-const tempInfo = computeTemp();
+    // ヘッダー＆スペック反映
+    document.getElementById("res-code").textContent = res.code;
+    document.getElementById("res-en").textContent = res.en;
+    document.getElementById("res-name").textContent = res.name;
+    document.getElementById("spec-diff").textContent = res.diff;
+    document.getElementById("spec-temp").textContent = personal? tempInfo.temp: "—";
+    document.getElementById("spec-time").textContent = res.time;
+    document.getElementById("res-desc").textContent = res.desc;
 
-// ヘッダー＆スペック反映
-document.getElementById("res-code").textContent = res.code;
-document.getElementById("res-en").textContent = res.en;
-document.getElementById("res-name").textContent = res.name;
-document.getElementById("spec-diff").textContent = res.diff;
-document.getElementById("spec-temp").textContent = personal? tempInfo.temp: "—";
-document.getElementById("spec-time").textContent = res.time;
-document.getElementById("res-desc").textContent = res.desc;
+    // ビジュアル（SVG図解＆YouTube埋め込み）
+    document.getElementById("svg-stage").innerHTML = styleSVGs[styleKey];
+    const ytThumb = document.getElementById("yt-thumb");
+    ytThumb.style.visibility = "";
+    ytThumb.onerror = () => { if (!ytThumb.src.includes("hqdefault")) ytThumb.src = `https://i.ytimg.com/vi/${res.videoId}/hqdefault.jpg`; else ytThumb.style.visibility = "hidden"; };
+    ytThumb.onload = () => { if (ytThumb.naturalWidth > 0 && ytThumb.naturalWidth <= 120 && !ytThumb.src.includes("hqdefault")) ytThumb.src = `https://i.ytimg.com/vi/${res.videoId}/hqdefault.jpg`; };
+    ytThumb.src = `https://i.ytimg.com/vi/${res.videoId}/maxresdefault.jpg`;
+    ytThumb.alt = `${res.name}の完成形イメージ（動画サムネイル）`;
+    document.getElementById("yt-facade").dataset.videoId = res.videoId;
+    document.getElementById("yt-facade").classList.remove("hidden");
+    const ytIfr = document.getElementById("yt-iframe");
+    ytIfr.classList.add("hidden");
+    ytIfr.src = "";
+    switchVisualTab('video');
 
-// ビジュアル（SVG図解＆YouTube埋め込み）
-document.getElementById("svg-stage").innerHTML = styleSVGs[styleKey];
-const ytThumb = document.getElementById("yt-thumb");
-ytThumb.onerror = () => { if (!ytThumb.src.includes("hqdefault")) ytThumb.src = `https://i.ytimg.com/vi/${res.videoId}/hqdefault.jpg`; };
-ytThumb.onload = () => { if (ytThumb.naturalWidth > 0 && ytThumb.naturalWidth <= 120 && !ytThumb.src.includes("hqdefault")) ytThumb.src = `https://i.ytimg.com/vi/${res.videoId}/hqdefault.jpg`; };
-ytThumb.src = `https://i.ytimg.com/vi/${res.videoId}/maxresdefault.jpg`;
-ytThumb.alt = `${res.name}の完成形イメージ（動画サムネイル）`;
-document.getElementById("yt-facade").dataset.videoId = res.videoId;
-document.getElementById("yt-facade").classList.remove("hidden");
-const ytIfr = document.getElementById("yt-iframe");
-ytIfr.classList.add("hidden");
-ytIfr.src = "";
-switchVisualTab('video');
+    // アイロン操作セクション
+    document.getElementById("res-iron-title").textContent = res.ironTitle;
+    document.getElementById("res-hair-type-label").textContent = personal? "あなたの髪質・ダメージ歴に合わせた目安温度": "温度は診断を受けると、あなたの髪質に合わせて算出されます";
+    document.getElementById("res-temp-large").textContent = personal? tempInfo.temp: "—";
 
-// アイロン操作セクション
-document.getElementById("res-iron-title").textContent = res.ironTitle;
-document.getElementById("res-hair-type-label").textContent = personal? "あなたの髪質・ダメージ歴に合わせた目安温度": "温度は診断を受けると、あなたの髪質に合わせて算出されます";
-document.getElementById("res-temp-large").textContent = personal? tempInfo.temp: "—";
+    const stepBaseName = personal? ((answers.damage.value!== "none" || answers.curl.value === "strong")? baseProducts.saracare.name: baseProducts.saratsuya.name): "下地アイテム（オイルまたはミルク）";
+    const stepsList = document.getElementById("res-motion-steps");
+    stepsList.innerHTML = res.steps.map((st, i) => `
+      <li><span class="step-idx mono">0${i + 1}</span><span>${st.replaceAll("{base}", stepBaseName).replaceAll("{main}", res.mainWax.name)}</span></li>
+    `).join("");
 
-const stepBaseName = personal? ((answers.damage.value!== "none" || answers.curl.value === "strong")? baseProducts.saracare.name: baseProducts.saratsuya.name): "下地アイテム（オイルまたはミルク）";
-const stepsList = document.getElementById("res-motion-steps");
-stepsList.innerHTML = res.steps.map((st, i) => `
-<li><span class="step-idx mono">0${i + 1}</span><span>${st.replaceAll("{base}", stepBaseName).replaceAll("{main}", res.mainWax.name)}</span></li>
-`).join("");
+    document.getElementById("res-yt-link").href = res.videoUrl;
+    const sb = document.getElementById("safety-beginner");
+    if (sb) sb.classList.toggle("hidden", !(personal && answers.experience.value === "beginner"));
 
-document.getElementById("res-yt-link").href = res.videoUrl;
-const sb = document.getElementById("safety-beginner");
-if (sb) sb.classList.toggle("hidden", !(personal && answers.experience.value === "beginner"));
+    // 新作アイロンの案内（発売後に販売導線へ差し替え）
+    document.getElementById("res-iron-pitch").textContent = "みかみプロデュースのスタイリングアイロン「SAIGEN SERIES スタイリングアイロン SS-S01」は、12月16日に一般発売を開始します。この診断でご紹介した動きづくりに合わせた設計です。";
 
-// 新作アイロンの案内（発売後に販売導線へ差し替え）
-document.getElementById("res-iron-pitch").textContent = "みかみプロデュースのスタイリングアイロン「SAIGEN SERIES スタイリングアイロン SS-S01」は、12月16日に一般発売を開始します。この診断でご紹介した動きづくりに合わせた設計です。";
+    // 診断の根拠・注意点
+    const notesEl = document.getElementById("res-fit-notes");
+    let notes = [];
+    if (!personal) {
+      notes = ["これは図鑑からの表示です（未診断）。温度と処方は、診断を受けるとあなたの髪質・長さ・ダメージ歴に合わせて算出されます。"];
+    } else {
+      notes = (fitNotes || []).slice();
+      if (tempInfo.capApplied) {
+        notes.push(tempInfo.capped
+          ? `温度について：${tempInfo.capReason}。`
+          : `温度について：${tempInfo.capReason}が、あなたの髪質の基本温度（${tempInfo.base}°C）の方が低いため、そちらを採用しています。`);
+      }
+      const needsCare = answers.damage.value!== "none" || answers.curl.value === "strong";
+      notes.push(needsCare
+        ? "下地は、ダメージ歴・くせに合わせて「さらけあ（ヘアミルク）」を選びました。"
+        : "下地は、軽い仕上がりの「さらつや（ヘアオイル）」を選びました。");
+      if (answers.damage.value === "bleach" && answers.curl.value === "strong") {
+        notes.push("ブリーチ毛に強いくせがあるため上限を150°Cとしています。当てる時間は短く区切り、髪の様子を見ながら進めてください。");
+      }
+      if (answers.curl.value === "slight" && answers.damage.value === "none") {
+        notes.push("少しうねりのある髪質なので、下地でうねりを整えてからアイロンを入れると、形が安定します。");
+      }
+      if (answers.curl.value === "straight") {
+        notes.push("直毛は跡がつきにくいので、各カールは冷めるまで形をキープしてから離すと、持ちがよくなります。");
+      }
+      if (answers.thickness.value === "soft" && res.mainWax.name!== "コンクリ") {
+        notes.push("軟毛でボリュームが出にくい場合は、メインの代わりに「コンクリ」（軟毛でも束感・ボリュームが出せるクレイワックス）も選択肢になります。");
+      }
+    }
+    if (notes.length) {
+      notesEl.innerHTML = notes.map(n => `<li>${n}</li>`).join("");
+      notesEl.classList.remove("hidden");
+    } else {
+      notesEl.innerHTML = "";
+      notesEl.classList.add("hidden");
+    }
 
-// 診断の根拠・注意点
-const notesEl = document.getElementById("res-fit-notes");
-let notes = [];
-if (!personal) {
-notes = ["これは図鑑からの表示です（未診断）。温度と処方は、診断を受けるとあなたの髪質・長さ・ダメージ歴に合わせて算出されます。"];
-} else {
-notes = (fitNotes || []).slice();
-if (tempInfo.capApplied) {
-notes.push(tempInfo.capped
-? `温度について：${tempInfo.capReason}。`
-: `温度について：${tempInfo.capReason}が、あなたの髪質の基本温度（${tempInfo.base}°C）の方が低いため、そちらを採用しています。`);
-}
-const needsCare = answers.damage.value!== "none" || answers.curl.value === "strong";
-notes.push(needsCare
-? "下地は、ダメージ歴・くせに合わせて「さらけあ（ヘアミルク）」を選びました。"
-: "下地は、軽い仕上がりの「さらつや（ヘアオイル）」を選びました。");
-if (answers.damage.value === "bleach" && answers.curl.value === "strong") {
-notes.push("ブリーチ毛に強いくせがあるため上限を150°Cとしています。当てる時間は短く区切り、髪の様子を見ながら進めてください。");
-}
-if (answers.curl.value === "slight" && answers.damage.value === "none") {
-notes.push("少しうねりのある髪質なので、下地でうねりを整えてからアイロンを入れると、形が安定します。");
-}
-if (answers.curl.value === "straight") {
-notes.push("直毛は跡がつきにくいので、各カールは冷めるまで形をキープしてから離すと、持ちがよくなります。");
-}
-if (answers.thickness.value === "soft" && res.mainWax.name!== "コンクリ") {
-notes.push("軟毛でボリュームが出にくい場合は、メインの代わりに「コンクリ」（軟毛でも束感・ボリュームが出せるクレイワックス）も選択肢になります。");
-}
-}
-if (notes.length) {
-notesEl.innerHTML = notes.map(n => `<li>${n}</li>`).join("");
-notesEl.classList.remove("hidden");
-} else {
-notesEl.innerHTML = "";
-notesEl.classList.add("hidden");
-}
+    // KANTAN series 2ステップ処方
+    const needsCare = answers.damage.value!== "none" || answers.curl.value === "strong";
+    const base = needsCare? baseProducts.saracare: baseProducts.saratsuya;
+    const baseLink = document.getElementById("wax-base-url");
+    const baseImg = document.getElementById("wax-base-img");
+    if (personal) {
+      baseImg.src = base.img; baseImg.alt = base.name; baseImg.classList.remove("hidden");
+      document.getElementById("wax-base-name").textContent = base.name;
+      document.getElementById("wax-base-desc").textContent = base.desc;
+      baseLink.href = base.url;
+      baseLink.textContent = "詳細を見る ↗︎";
+      baseLink.onclick = null;
+    } else {
+      baseImg.classList.add("hidden");
+      document.getElementById("wax-base-name").textContent = "診断で提案します";
+      document.getElementById("wax-base-desc").textContent = "下地アイテムは、診断を受けるとダメージ歴やくせに合わせて提案されます。";
+      baseLink.href = "#";
+      baseLink.textContent = "診断を受ける →";
+      baseLink.onclick = (e) => { e.preventDefault(); restartQuiz();};
+    }
 
-// KANTAN series 2ステップ処方
-const needsCare = answers.damage.value!== "none" || answers.curl.value === "strong";
-const base = needsCare? baseProducts.saracare: baseProducts.saratsuya;
-const baseLink = document.getElementById("wax-base-url");
-const baseImg = document.getElementById("wax-base-img");
-if (personal) {
-baseImg.src = base.img; baseImg.alt = base.name; baseImg.classList.remove("hidden");
-document.getElementById("wax-base-name").textContent = base.name;
-document.getElementById("wax-base-desc").textContent = base.desc;
-baseLink.href = base.url;
-baseLink.textContent = "詳細を見る ↗︎";
-baseLink.onclick = null;
-} else {
-baseImg.classList.add("hidden");
-document.getElementById("wax-base-name").textContent = "診断で提案します";
-document.getElementById("wax-base-desc").textContent = "下地アイテムは、診断を受けるとダメージ歴やくせに合わせて提案されます。";
-baseLink.href = "#";
-baseLink.textContent = "診断を受ける →";
-baseLink.onclick = (e) => { e.preventDefault(); restartQuiz();};
-}
+    const mainImg = document.getElementById("wax-main-img");
+    mainImg.src = waxImages[res.mainWax.name] || "";
+    mainImg.alt = res.mainWax.name;
+    document.getElementById("wax-main-name").textContent = res.mainWax.name;
+    document.getElementById("wax-main-desc").textContent = res.mainWax.desc;
+    document.getElementById("wax-main-url").href = res.mainWax.url;
 
-const mainImg = document.getElementById("wax-main-img");
-mainImg.src = waxImages[res.mainWax.name] || "";
-mainImg.alt = res.mainWax.name;
-document.getElementById("wax-main-name").textContent = res.mainWax.name;
-document.getElementById("wax-main-desc").textContent = res.mainWax.desc;
-document.getElementById("wax-main-url").href = res.mainWax.url;
+    // 折りたたみサブ情報
+    const faceAdviceMap = {
+      round: "トップに高さを出し、サイドのボリュームを抑えて縦のひし形を意識すると、輪郭がシャープに引き締まって見えます。",
+      long: "縦のラインを足さず、サイドに横の動きを出すのが基本です。トップを高くしすぎたり、前髪を真上に立てたりすると縦長が強調されるので避けましょう。",
+      base: "ハチ周りは抑えてトップで縦を作り、サイドは締めると骨格が綺麗にカバーできます。エラの位置で跳ねる外ハネはエラを強調して見えるので、跳ねさせる位置をずらすのがコツです。",
+      oval: "バランスの良い骨格なので、ひし形シルエットを保てば幅広いスタイルが似合います。顔を隠しすぎないのがポイントです。"
+    };
+    document.getElementById("acc-face-advice").textContent = personal
+      ? faceAdviceMap[answers.face.value]
+      : "診断を受けると、あなたの骨格に合わせた似合わせのコツを表示します。";
 
-// 折りたたみサブ情報
-const faceAdviceMap = {
-round: "トップに高さを出し、サイドのボリュームを抑えて縦のひし形を意識すると、輪郭がシャープに引き締まって見えます。",
-long: "縦のラインを足さず、サイドに横の動きを出すのが基本です。トップを高くしすぎたり、前髪を真上に立てたりすると縦長が強調されるので避けましょう。",
-base: "ハチ周りは抑えてトップで縦を作り、サイドは締めると骨格が綺麗にカバーできます。エラの位置で跳ねる外ハネはエラを強調して見えるので、跳ねさせる位置をずらすのがコツです。",
-oval: "バランスの良い骨格なので、ひし形シルエットを保てば幅広いスタイルが似合います。顔を隠しすぎないのがポイントです。"
-};
-document.getElementById("acc-face-advice").textContent = personal
-? faceAdviceMap[answers.face.value]
-: "診断を受けると、あなたの骨格に合わせた似合わせのコツを表示します。";
+    document.getElementById("acc-sub-wax").innerHTML = `
+      <img class="acc-prod-img" src="${waxImages[res.subWax.name] || ""}" alt="${res.subWax.name}">
+      <p style="margin:0 0 6px; font-size:11px;">PR　KANTAN series 製品の紹介です。</p>
+      <strong style="color:var(--ink);">KANTAN series：${res.subWax.name}</strong>
+      <p style="margin:4px 0 8px;">${res.subWax.desc}</p>
+      <a href="${res.subWax.url}" target="_blank" rel="noopener" style="color:var(--ink); font-weight:700;">公式ページで見る ↗</a>
+    `;
 
-document.getElementById("acc-sub-wax").innerHTML = `
-<img class="acc-prod-img" src="${waxImages[res.subWax.name] || ""}" alt="${res.subWax.name}">
-<p style="margin:0 0 6px; font-size:11px;">PR　KANTAN series 製品の紹介です。</p>
-<strong style="color:var(--ink);">KANTAN series：${res.subWax.name}</strong>
-<p style="margin:4px 0 8px;">${res.subWax.desc}</p>
-<a href="${res.subWax.url}" target="_blank" rel="noopener" style="color:var(--ink); font-weight:700;">公式ページで見る ↗</a>
-`;
+    document.getElementById("karte-list").innerHTML = personal? `
+      <li><strong>希望スタイル</strong>${res.name}</li>
+      <li><strong>骨格・髪質</strong>${answers.face.label} ／ ${answers.thickness.label} ／ ${answers.curl.label}</li>
+      <li><strong>長さ・ダメージ</strong>前髪：${answers.length.label} ／ ダメージ：${answers.damage.label}</li>
+      <li><strong>カット仕様</strong>${res.karteCut}</li>
+    `: `
+      <li><strong>希望スタイル</strong>${res.name}</li>
+      <li><strong>骨格・髪質</strong>未診断（図鑑からの表示）</li>
+      <li><strong>カット仕様</strong>${res.karteCut}</li>
+    `;
 
-document.getElementById("karte-list").innerHTML = personal? `
-<li><strong>希望スタイル</strong>${res.name}</li>
-<li><strong>骨格・髪質</strong>${answers.face.label} ／ ${answers.thickness.label} ／ ${answers.curl.label}</li>
-<li><strong>長さ・ダメージ</strong>前髪：${answers.length.label} ／ ダメージ：${answers.damage.label}</li>
-<li><strong>カット仕様</strong>${res.karteCut}</li>
-`: `
-<li><strong>希望スタイル</strong>${res.name}</li>
-<li><strong>骨格・髪質</strong>未診断（図鑑からの表示）</li>
-<li><strong>カット仕様</strong>${res.karteCut}</li>
-`;
-
-window.scrollTo({ top: 0, behavior: "smooth"});
-}
+    window.scrollTo({ top: 0, behavior: "smooth"});
+  }
   function playVideo() {
     const facade = document.getElementById("yt-facade");
     const vid = facade.dataset.videoId;
     if (!vid) return;
     const ifr = document.getElementById("yt-iframe");
+    ifr.title = "解説動画（YouTube）";
     ifr.src = `https://www.youtube-nocookie.com/embed/${vid}?rel=0&enablejsapi=1&autoplay=1`;
     ifr.classList.remove("hidden");
     facade.classList.add("hidden");
   }
 
   function switchVisualTab(mode) {
+    document.getElementById("tab-video").setAttribute("aria-selected", String(mode === "video"));
+    document.getElementById("tab-diagram").setAttribute("aria-selected", String(mode === "diagram"));
     const isDiagram = (mode === 'diagram');
     document.getElementById("tab-diagram").classList.toggle("active", isDiagram);
     document.getElementById("tab-video").classList.toggle("active", !isDiagram);
@@ -2321,18 +2270,33 @@ window.scrollTo({ top: 0, behavior: "smooth"});
 
   function shareResult() {
     const url = location.href;
+    const b = document.getElementById("share-btn");
+    const feedback = (msg) => { b.textContent = msg; setTimeout(() => { b.textContent = "SHARE RESULT ↗"; }, 2000); };
     if (navigator.share) {
-      navigator.share({ title: document.title, url }).catch(() => {});
+      navigator.share({ title: document.title, text: `私の診断結果は「${lastStyleName}」でした`, url }).catch(() => {});
       return;
     }
     if (navigator.clipboard) {
-      navigator.clipboard.writeText(url).then(() => {
-        const b = document.getElementById("share-btn");
-        const orig = b.textContent;
-        b.textContent = "リンクをコピーしました";
-        setTimeout(() => { b.textContent = orig; }, 2000);
-      }).catch(() => {});
+      navigator.clipboard.writeText(url).then(() => feedback("リンクをコピーしました")).catch(() => feedback("共有できませんでした"));
+      return;
     }
+    feedback("共有できませんでした");
+  }
+
+  function backToDiagnosis() {
+    if (!lastDiagnosisAnswers) return;
+    Object.keys(answers).forEach(k => delete answers[k]);
+    Object.assign(answers, JSON.parse(JSON.stringify(lastDiagnosisAnswers)));
+    determineAndShowResult();
+    window.scrollTo(0, 0);
+  }
+
+  function copyKarte() {
+    const btn = document.getElementById("karte-copy-btn");
+    const done = (msg) => { btn.textContent = msg; setTimeout(() => { btn.textContent = "オーダーメモをコピー"; }, 2000); };
+    const text = document.getElementById("karte-list").innerText;
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => done("コピーしました")).catch(() => done("コピーできませんでした"));
+    else done("コピーできませんでした");
   }
 
   function restartQuiz() {
@@ -2345,9 +2309,17 @@ window.scrollTo({ top: 0, behavior: "smooth"});
   }
 
   // 全5スタイル図鑑モーダルの描画と開閉
+  document.querySelectorAll("button:not([type])").forEach(b => b.setAttribute("type", "button"));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") toggleCatalog(false); });
+
   function toggleCatalog(show) {
     const modal = document.getElementById("catalog-modal");
     modal.classList.toggle("hidden", !show);
+    document.body.style.overflow = show ? "hidden" : "";
+    if (show) {
+      const ifr2 = document.getElementById("yt-iframe");
+      if (ifr2 && ifr2.contentWindow && ifr2.src) ifr2.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', "*");
+    }
     if (show) {
       const list = document.getElementById("catalog-list");
       list.innerHTML = Object.keys(stylesDB).map(key => {
