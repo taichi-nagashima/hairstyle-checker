@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>診断画面モック（SAIGEN世界観）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0A1430; --night:#050914; --black:#000;
+    --gold:#C6A15B; --gold-grad:linear-gradient(170deg,#FBE7A6 0%,#E9C36F 38%,#C3943F 62%,#F1D58B 100%);
+    --white:#fff; --w-90:rgba(255,255,255,.90); --w-72:rgba(255,255,255,.72); --w-56:rgba(255,255,255,.56);
+    --w-line:rgba(255,255,255,.11); --w-line-strong:rgba(255,255,255,.28);
+    --f-sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+    --f-label:"Jost","Futura PT",Futura,"Avenir Next","Helvetica Neue",sans-serif;
+    --ease:cubic-bezier(.22,1,.36,1); --ease-out:cubic-bezier(.16,1,.3,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:var(--f-sans); color:var(--white);
+    background:linear-gradient(180deg,var(--navy) 0%,#070E24 46%,var(--black) 100%);
+    min-height:100svh; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:0 20px 64px;}
+  header{display:flex;align-items:center;gap:10px;padding:18px 0 14px;border-bottom:1px solid var(--w-line);}
+  header .mark{width:26px;height:26px;border-radius:50%;background:var(--gold-grad);display:flex;align-items:center;justify-content:center;color:#0A1430;font-family:var(--f-label);font-size:11px;font-weight:500;}
+  header .brand{font-family:var(--f-label);font-size:13px;letter-spacing:.34em;color:var(--w-90);}
+  .mock-note{margin:18px 0 0;font-size:11px;line-height:1.8;color:var(--w-56);border:1px dashed var(--w-line-strong);padding:10px 14px;}
+  /* ---- quiz ---- */
+  .quiz{margin-top:44px;}
+  .quiz + .quiz{margin-top:72px;}
+  .meta{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--f-label);font-size:10.5px;letter-spacing:.22em;color:var(--w-56);padding-bottom:14px;}
+  .meta .now{color:var(--w-90);}
+  .track{height:1px;background:var(--w-line);position:relative;margin-bottom:40px;}
+  .track i{position:absolute;left:0;top:0;height:1px;background:var(--gold-grad);display:block;}
+  .cat{display:flex;align-items:center;gap:12px;font-family:var(--f-label);font-size:10.5px;letter-spacing:.3em;color:var(--gold);margin-bottom:20px;}
+  .cat::before{content:"";width:26px;height:1px;background:var(--gold);}
+  h2{font-size:clamp(22px,6.4vw,30px);font-weight:300;line-height:1.6;letter-spacing:.06em;margin-bottom:34px;}
+  /* list options: hairline rows */
+  .opts{border-top:1px solid var(--w-line);}
+  .row{position:relative;display:flex;align-items:center;gap:18px;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--w-line);padding:20px 4px 20px 2px;cursor:pointer;color:var(--white);font-family:inherit;-webkit-tap-highlight-color:transparent;}
+  .row .num{font-family:var(--f-label);font-size:21px;font-weight:300;letter-spacing:.06em;color:var(--w-56);min-width:34px;transition:color .25s var(--ease);}
+  .row .txt{flex:1;}
+  .row .t{display:block;font-size:15px;font-weight:500;line-height:1.6;letter-spacing:.04em;}
+  .row .d{display:block;font-size:12.5px;color:var(--w-56);margin-top:3px;line-height:1.75;letter-spacing:.03em;}
+  .row .arr{font-family:var(--f-label);color:var(--w-56);font-size:15px;transition:color .25s var(--ease),transform .25s var(--ease);}
+  .row:active .arr{transform:translateX(3px);}
+  .row.sel{background:rgba(198,161,91,.06);}
+  .row.sel::before{content:"";position:absolute;left:-20px;top:0;bottom:0;width:2px;background:var(--gold-grad);}
+  .row.sel .num{background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .row.sel .arr{color:var(--gold);}
+  /* grid options (face) */
+  .grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--w-line);border-left:1px solid var(--w-line);}
+  .cell{position:relative;background:none;border:none;border-right:1px solid var(--w-line);border-bottom:1px solid var(--w-line);padding:24px 16px 20px;cursor:pointer;color:var(--white);font-family:inherit;text-align:left;-webkit-tap-highlight-color:transparent;}
+  .cell .num{position:absolute;top:12px;left:14px;font-family:var(--f-label);font-size:10.5px;letter-spacing:.14em;color:var(--w-56);}
+  .cell svg{display:block;width:46px;height:46px;margin:14px 0 14px;color:var(--w-90);}
+  .cell svg *{stroke:currentColor;stroke-width:1;fill:none;}
+  .cell .t{display:block;font-size:14.5px;font-weight:500;letter-spacing:.04em;}
+  .cell .d{display:block;font-size:11.5px;color:var(--w-56);margin-top:3px;line-height:1.7;}
+  .cell.sel{box-shadow:inset 0 0 0 1px var(--gold);background:rgba(198,161,91,.05);}
+  .cell.sel .num{color:var(--gold);}
+  .back{margin-top:26px;background:none;border:none;color:var(--w-56);font-size:12px;letter-spacing:.06em;cursor:pointer;font-family:inherit;padding:6px 0;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><span class="mark">S</span><span class="brand">SAIGEN SERIES</span></header>
+  <p class="mock-note">診断画面リデザインのモックです。上がQ1（顔型・グリッド）、下がQ2（リスト）です。リストの2番目とグリッドの1番目は「選択済み」の見え方です。タップはできません。</p>
+
+  <!-- Q1 grid -->
+  <section class="quiz">
+    <div class="meta"><span class="now">QUESTION 01</span><span>/ 07</span></div>
+    <div class="track"><i style="width:14.2%"></i></div>
+    <p class="cat">FACE ARCHITECTURE</p>
+    <h2>あなたの「骨格・顔型」に最も近いものは？</h2>
+    <div class="grid">
+      <button class="cell sel"><span class="num">01</span>
+        <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14"/></svg>
+        <span class="t">丸顔</span><span class="d">輪郭に丸みがある</span></button>
+      <button class="cell"><span class="num">02</span>
+        <svg viewBox="0 0 40 40"><ellipse cx="20" cy="20" rx="10" ry="16"/></svg>
+        <span class="t">面長</span><span class="d">縦ラインがすっきり</span></button>
+      <button class="cell"><span class="num">03</span>
+        <svg viewBox="0 0 40 40"><path d="M9 12 H31 V25 L20 35 L9 25 Z"/></svg>
+        <span class="t">ベース型</span><span class="d">エラ・ハチがしっかり</span></button>
+      <button class="cell"><span class="num">04</span>
+        <svg viewBox="0 0 40 40"><path d="M10 14 C10 7, 30 7, 30 14 C30 24, 24 34, 20 35 C16 34, 10 24, 10 14 Z"/></svg>
+        <span class="t">卵型・逆三角</span><span class="d">シャープ・バランス型</span></button>
+    </div>
+  </section>
+
+  <!-- Q2 list -->
+  <section class="quiz">
+    <div class="meta"><span class="now">QUESTION 02</span><span>/ 07</span></div>
+    <div class="track"><i style="width:28.5%"></i></div>
+    <p class="cat">FASHION &amp; VIBE</p>
+    <h2>普段のファッションや目指したい雰囲気は？</h2>
+    <div class="opts">
+      <button class="row"><span class="num">01</span><span class="txt"><span class="t">キレイめ・韓国・大人モード</span><span class="d">シャツやスラックスに合う、色気と清潔感のある毛流れ</span></span><span class="arr">→</span></button>
+      <button class="row sel"><span class="num">02</span><span class="txt"><span class="t">ナチュラル・ゆるめトレンド</span><span class="d">作り込みすぎない、ふわっと空気感のある無造作ヘア</span></span><span class="arr">→</span></button>
+      <button class="row"><span class="num">03</span><span class="txt"><span class="t">王道モテ・束感マッシュ</span><span class="d">立体的なウェーブと束感でシルエットを綺麗に見せたい</span></span><span class="arr">→</span></button>
+      <button class="row"><span class="num">04</span><span class="txt"><span class="t">ストリート・古着・パーマ風</span><span class="d">縦落ちのスパイラルカールで圧倒的なこなれ感を出したい</span></span><span class="arr">→</span></button>
+      <button class="row"><span class="num">05</span><span class="txt"><span class="t">爽やか短髪・ビジネス・誠実</span><span class="d">おでこを出して男らしく清潔感全開に決めたい</span></span><span class="arr">→</span></button>
+    </div>
+    <button class="back">← 前の質問に戻る</button>
+  </section>
+</div>
+</body>
+</html>
