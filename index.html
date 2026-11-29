@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0A1430">
-  <meta name="description" content="7つの質問で、顔型・髪質・なりたい雰囲気に合うヘアスタイルとアイロンの使い方を提案する無料診断。SAIGEN SERIES の製品紹介（プロモーション）を含みます。">
+  <meta name="description" content="6つの質問で、顔型・髪質・なりたい雰囲気に合うヘアスタイルとアイロンの使い方を提案する無料診断。SAIGEN SERIES の製品紹介（プロモーション）を含みます。">
   <meta property="og:title" content="SAIGEN SERIES｜PERSONAL IRON &amp; STYLING">
-  <meta property="og:description" content="7つの質問で、あなたに合うヘアスタイルとアイロンの使い方を診断します。">
+  <meta property="og:description" content="6つの質問で、あなたに合うヘアスタイルとアイロンの使い方を診断します。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://taichi-nagashima.github.io/hairstyle-checker/">
 <meta property="og:image" content="https://taichi-nagashima.github.io/hairstyle-checker/iron-main.jpg">
@@ -1675,7 +1675,7 @@
       <div class="stage-cross" aria-hidden="true">&times;</div>
       <img class="start-iron" src="iron-float.png" alt="SAIGEN SERIES スタイリングアイロン SS-S01" width="531" height="482">
     </div>
-    <p class="start-lead">みかみ監修。<br>7つの質問で、似合うスタイル・温度・ワックスが分かります。</p>
+    <p class="start-lead">みかみ監修。<br>6つの質問で、似合うスタイル・温度・ワックスが分かります。</p>
     <button class="start-cta" onclick="startQuiz()">診断をはじめる</button>
     <p class="quiz-legal-note" style="font-size:11.5px; line-height:1.7; color:var(--w-72);">この診断の結果には製品紹介（PR）が含まれます。ご利用にあたっては<a href="legal.html#terms" style="color:var(--gold);">利用規約</a>・<a href="legal.html#privacy" style="color:var(--gold);">プライバシーポリシー</a>をご確認ください。</p>
     <div class="start-styles">
@@ -1689,11 +1689,11 @@
     <div class="quiz-meta">
       <div class="quiz-step-group">
         <span id="step-counter" class="q-num-tag mono" aria-live="polite">Question 01</span>
-        <span class="q-total mono">/ 07</span>
+        <span class="q-total mono">/ 06</span>
       </div>
       <span id="q-cat" class="q-category mono">FACE ARCHITECTURE</span>
     </div>
-    <div class="step-segments" id="segments" role="progressbar" aria-label="診断の進み具合" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1"></div>
+    <div class="step-segments" id="segments" role="progressbar" aria-label="診断の進み具合" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1"></div>
     <div class="quiz-body">
       <h2 id="q-title" class="q-heading"></h2>
       <div id="q-options" class="opt-list"></div>
@@ -2225,18 +2225,7 @@
       ]
     },
     {
-      cat: "05 / HAIR LENGTH",
-      title: "前髪の長さはどのくらいですか？",
-      key: "length",
-      grid: false,
-      options: [
-        { label: "目に少しかかるくらい", desc: "前髪を下ろすと目元にかかる長さ", value: "long" },
-        { label: "眉くらい", desc: "前髪が眉のあたりまでの長さ", value: "medium" },
-        { label: "おでこが出る短さ", desc: "前髪を下ろしてもおでこが見える長さ", value: "short" }
-      ]
-    },
-    {
-      cat: "06 / DAMAGE HISTORY",
+      cat: "05 / DAMAGE HISTORY",
       title: "カラー・ブリーチ・パーマなどの履歴はありますか？",
       key: "damage",
       grid: false,
@@ -2248,7 +2237,7 @@
       ]
     },
     {
-      cat: "07 / IRON EXPERIENCE",
+      cat: "06 / IRON EXPERIENCE",
       title: "ヘアアイロンの経験はどのくらいですか？",
       key: "experience",
       grid: false,
@@ -2265,7 +2254,6 @@
     fashion: { value: "clean", label: "キレイめ・韓国・大人モード" },
     thickness: { value: "normal", label: "普通" },
     curl: { value: "straight", label: "直毛" },
-    length: { value: "long", label: "目に少しかかるくらい" },
     damage: { value: "none", label: "なし" },
     experience: { value: "experienced", label: "慣れている" }
   };
@@ -2410,8 +2398,6 @@ let lastStyleName = "";
     const styleOrder = Object.keys(stylesDB);
     const scored = styleOrder.map((key, idx) => {
       let excluded = null;
-      if (mashStyles.includes(key) && answers.length.value!== "long") excluded = "length";
-      if (key === "centerPart" && answers.length.value === "short") excluded = "length";
       if (key === "spiralMash" && answers.experience.value === "beginner") excluded = excluded || "beginner";
       const delta = (faceFitDelta[answers.face.value] || {})[key] || 0;
       const affinity = fashionAffinity[fashion][key] || 0;
@@ -2435,9 +2421,6 @@ let lastStyleName = "";
       } else {
         notes.push("ご希望の雰囲気に最も近いスタイルです。");
       }
-    } else if (pref.excluded === "length") {
-      const lenPhrase = prefKey === "centerPart"? "前髪が眉〜目にかかる長さが必要なため": prefKey === "mashWolf"? "襟足を作れる長さが必要なため": "前髪が目にかかる長さが必要なため";
-      notes.push(`ご希望の雰囲気に近い「${stylesDB[prefKey].name}」は、${lenPhrase}、今回は候補から外しました。髪が伸びてきたら挑戦できます。代わりに、今の長さでも作れる「${chosenName}」を提案します。`);
     } else if (pref.excluded === "beginner") {
       notes.push(`ご希望の「${stylesDB[prefKey].name}」は難易度★★★で、初心者のうちは挫折しやすいスタイルです。まずは「${chosenName}」から始めて、慣れてきたら図鑑から手順を確認してみてください。`);
     } else {
@@ -2453,9 +2436,13 @@ let lastStyleName = "";
     if (chosenFitNote) notes.push(`似合わせのコツ：${chosenFitNote}`);
     const prefFitTip = prefKey!== chosen? faceFitTips[`${answers.face.value}:${prefKey}`]: null;
     if (prefFitTip && !pref.excluded) notes.push(`なお「${stylesDB[prefKey].name}」に寄せる場合は：${prefFitTip}`);
-    // 1-1: センターパート×中くらいの長さへの注記
-    if (chosen === "centerPart" && answers.length.value === "medium") {
-      notes.push("前髪は、目にかかる長さまで伸びると動画の完成形に近づきます。今の長さでも分け目は作れますが、毛流れの再現にはもう少し長さがあると仕上がりが安定します。");
+    // 必要な長さの案内（長さは診断の入力ではなく、結果側で提示する情報）
+    if (mashStyles.includes(chosen)) {
+      notes.push(chosen === "mashWolf"
+        ? "このスタイルは、前髪と襟足に長さがあると再現しやすいです。今より短い場合は、伸びてからの挑戦がおすすめです。"
+        : "このスタイルは、前髪が目にかかるくらいの長さがあると再現しやすいです。今より短い場合は、伸びてからの挑戦がおすすめです。");
+    } else if (chosen === "centerPart") {
+      notes.push("前髪が目にかかる長さまで伸びると、動画の完成形に近づきます。短めでも分け目は作れますが、毛流れの再現には長さがある方が仕上がりが安定します。");
     }
     // 1-5: 初心者に waveMash が出た場合の注記
     if ((chosen === "waveMash" || chosen === "mashWolf") && answers.experience.value === "beginner") {
@@ -2641,7 +2628,7 @@ let lastStyleName = "";
     document.getElementById("karte-list").innerHTML = personal? `
       <li><strong>希望スタイル</strong>${res.name}</li>
       <li><strong>骨格・髪質</strong>${answers.face.label} ／ ${answers.thickness.label} ／ ${answers.curl.label}</li>
-      <li><strong>長さ・ダメージ</strong>前髪：${answers.length.label} ／ ダメージ：${answers.damage.label}</li>
+      <li><strong>ダメージ</strong>${answers.damage.label}</li>
       <li><strong>カット仕様</strong>${res.karteCut}</li>
     `: `
       <li><strong>希望スタイル</strong>${res.name}</li>
