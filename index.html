@@ -1057,6 +1057,19 @@
       .pm-grid { grid-template-columns: 1fr 1fr; }
       .pm-item + .pm-item { border-left: 0; }
     }
+    .pm-cands { margin-top: 28px; border-top: 1px solid var(--line-strong); padding-top: 26px; }
+    .pm-cands-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 16px; }
+    .pm-cands-title { font-size: 16px; font-weight: 700; color: var(--ink); letter-spacing: 0.04em; }
+    .pm-cand-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .pm-cand { padding: 20px; background: var(--card); border-radius: var(--radius-card); }
+    .pm-cand-img { width: 64px; height: 64px; object-fit: contain; display: block; margin-bottom: 8px; }
+    .pm-cand-name { font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+    .pm-cand-link { display: inline-block; margin-top: 10px; font-size: 12px; font-weight: 700; color: var(--ink); }
+    .pm-spray { margin-top: 16px; font-size: 12px; line-height: 1.8; color: var(--ink-2); }
+    .pm-spray a { color: var(--ink); font-weight: 700; }
+    @media (min-width: 520px) {
+      .pm-cand-grid { grid-template-columns: 1fr 1fr; }
+    }
 
     /* 4. NOTES — ライトグレーのセクション */
     .notes {
@@ -1401,7 +1414,7 @@
       <span class="brand-dot"></span>
       SAIGEN SERIES
     </div>
-    <button class="catalog-trigger mono" onclick="toggleCatalog(true)">ALL 5 STYLES（全5種）↗︎</button>
+    <button class="catalog-trigger mono" onclick="toggleCatalog(true)">ALL 6 STYLES（全6種）↗︎</button>
   </div>
 </header>
 <main>
@@ -1573,6 +1586,29 @@
           <a id="wax-main-url" href="#" target="_blank" rel="noopener" class="pm-link">詳細を見る ↗︎</a>
         </div>
       </div>
+      <div class="pm-cands">
+        <div class="pm-cands-head">
+          <span class="pm-cands-title">目的で選べる、もう2つの候補</span>
+          <span class="pm-kicker mono">MORE OPTIONS</span>
+        </div>
+        <div class="pm-cand-grid">
+          <div class="pm-cand">
+            <span class="pm-role mono">KEEP / キープ重視</span>
+            <img id="wax-keep-img" class="pm-cand-img" width="64" height="64" loading="lazy" decoding="async" alt="">
+            <div id="wax-keep-name" class="pm-cand-name"></div>
+            <p id="wax-keep-desc" class="pm-desc"></p>
+            <a id="wax-keep-url" href="#" target="_blank" rel="noopener" class="pm-cand-link">公式ページで見る ↗</a>
+          </div>
+          <div class="pm-cand">
+            <span class="pm-role mono">TEXTURE / 質感チェンジ</span>
+            <img id="wax-sub-img" class="pm-cand-img" width="64" height="64" loading="lazy" decoding="async" alt="">
+            <div id="wax-sub-name" class="pm-cand-name"></div>
+            <p id="wax-sub-desc" class="pm-desc"></p>
+            <a id="wax-sub-url" href="#" target="_blank" rel="noopener" class="pm-cand-link">公式ページで見る ↗</a>
+          </div>
+        </div>
+        <p class="pm-spray">仕上げに長くキープしたい日は、<a href="https://kantanseries.com/kachitto/" target="_blank" rel="noopener">かちっと（ヘアスプレー）</a>を。作った質感をそのまま活かす、全スタイル対応の仕上げスプレーです。</p>
+      </div>
     </div>
 
     <!-- 4. サブ情報（必要な人だけ開くアコーディオン） -->
@@ -1584,11 +1620,6 @@
       <details class="minimal-acc">
         <summary>あなたの骨格に合わせた<wbr>似合わせのコツ</summary>
         <div class="acc-content" id="acc-face-advice"></div>
-      </details>
-
-      <details class="minimal-acc">
-        <summary>もう1つの質感チェンジ<wbr>候補</summary>
-        <div class="acc-content" id="acc-sub-wax"></div>
       </details>
 
       <details class="minimal-acc">
@@ -1623,11 +1654,11 @@
   </div>
 </footer>
 
-<!-- 全5スタイル図鑑モーダル -->
+<!-- 全6スタイル図鑑モーダル -->
 <div id="catalog-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="スタイル図鑑" onclick="if(event.target===this) toggleCatalog(false)">
   <div class="modal-sheet">
     <div class="modal-head">
-      <span class="modal-title en">ALL 5 STYLE PATTERNS</span>
+      <span class="modal-title en">ALL 6 STYLE PATTERNS</span>
       <button class="modal-close mono" onclick="toggleCatalog(false)">CLOSE ×</button>
     </div>
     <div id="catalog-list"></div>
@@ -1720,10 +1751,29 @@
         <path d="M135 72 L142 22" stroke="#d95338" stroke-width="2.5"/>
         <polygon points="143,17 137,25 147,26" fill="#d95338"/>
         <text x="52" y="135" fill="#d95338" font-size="10" font-weight="bold">根元を90°に立ち上げて熱固定</text>
+      </svg>`,
+
+    mashWolf: `
+      <svg viewBox="0 0 240 220" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M82 115 C82 162, 100 190, 120 195 C140 190, 158 162, 158 115" stroke="#555" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <!-- マッシュウルフシルエット（サイド長め＋襟足） -->
+        <path d="M120 34 C74 34, 47 66, 44 108 C43 128, 46 148, 52 160 L58 178 C62 182, 68 180, 68 172 L70 148 C84 158, 102 162, 120 160 C138 162, 156 158, 170 148 L172 172 C172 180, 178 182, 182 178 L188 160 C194 148, 197 128, 196 108 C193 66, 166 34, 120 34 Z" fill="#232326" stroke="#fff" stroke-width="2"/>
+        <!-- 波打ち軌道（サイド） -->
+        <path d="M78 58 C66 70, 88 82, 72 96 C62 106, 80 116, 70 128" stroke="#d95338" stroke-width="2.5" fill="none"/>
+        <polygon points="67,132 70,123 77,129" fill="#d95338"/>
+        <path d="M162 58 C174 70, 152 82, 168 96 C178 106, 160 116, 170 128" stroke="#d95338" stroke-width="2.5" fill="none"/>
+        <polygon points="173,132 170,123 163,129" fill="#d95338"/>
+        <!-- 襟足は落とす -->
+        <path d="M60 156 L60 172" stroke="#d95338" stroke-width="2.2"/>
+        <polygon points="60,178 56,169 64,169" fill="#d95338"/>
+        <path d="M180 156 L180 172" stroke="#d95338" stroke-width="2.2"/>
+        <polygon points="180,178 176,169 184,169" fill="#d95338"/>
+        <text x="40" y="24" fill="#d95338" font-size="10" font-weight="bold">① サイドから波打ち（毛先は内巻き）</text>
+        <text x="42" y="208" fill="#d95338" font-size="10" font-weight="bold">② 襟足は外ハネにせず、そのまま落とす</text>
       </svg>`
   };
 
-  // 全5パターンのヘアスタイル・アイロン・ワックス・美容師データ
+  // 全6パターンのヘアスタイル・アイロン・ワックス・美容師データ
   const stylesDB = {
     centerPart: {
       code: "STYLE #01",
@@ -1741,6 +1791,7 @@
         "冷める時に後ろへ流れるよう手で整える。仕上げは{main}を少量。つけすぎると清潔感が下がるので少量で"
       ],
       mainWax: { name: "ニュアンス", desc: "センターパート専用に作られたバーム。ジェルのような質感で、毛流れのニュアンスを出しやすい仕上がりに。", url: "https://kantanseries.com/nuance/" },
+      keepWax: { name: "うるたば", desc: "公式の位置づけは「タイトセンターパート」。セット力4/5・ツヤ3/5で、タイトに決めて長く持たせたい日に。", url: "https://kantanseries.com/urutaba/" },
       subWax: { name: "うるつや", desc: "動きをつけたい時に表面へ足すワックス。ウェットなツヤと束感が出ます。", url: "https://kantanseries.com/urutsuya/" },
       karteCut: "前髪目〜鼻下のセンターパートベース。耳裏が膨らまないようツーブロック＆毛量調整。"
     },
@@ -1761,7 +1812,8 @@
         "仕上げは{main}を少量とり、毛先を中心に散らすようになじませる。つけすぎると重くなるので、少量から足していく"
       ],
       mainWax: { name: "ゆるたば", desc: "セット力4/5・ツヤ2/5のマットワックス。ゆるい束感のラウンドマッシュ向けです。", url: "https://kantanseries.com/yurutaba/" },
-      subWax: { name: "ふわもち", desc: "髪が短めの人におすすめ。メインと混ぜて使うこともできます（動画での紹介どおり）。", url: "https://kantanseries.com/fuwamochi/" },
+      keepWax: { name: "ふわもち", desc: "セット力5/5・ツヤ1/5。束感とキープ力が欲しい日に。メインと混ぜて使うこともできます（動画での紹介どおり）。", url: "https://kantanseries.com/fuwamochi/" },
+      subWax: { name: "うるつや", desc: "ツヤのあるウェットな質感に変えたい日に。マットな本命と対照的な仕上がりになります。", url: "https://kantanseries.com/urutsuya/" },
       karteCut: "目元ギリギリのラウンドマッシュベース。外ハネが動くよう表面にレイヤーを入れる。"
     },
     waveMash: {
@@ -1780,6 +1832,7 @@
         "入れたカールは手でほぐしてしっかり散らす（散らさないと形が決まらない）。仕上げは{main}を後ろ→前の順に、握る・揉むように馴染ませ、出っ張る部分を潰して、ひし形のシルエットを意識して整える"
       ],
       mainWax: { name: "ふわもち", desc: "クレイ質感のマットワックス。波打ちの空気感と束感を仕上げます。", url: "https://kantanseries.com/fuwamochi/" },
+      keepWax: { name: "コンクリ", desc: "シリーズ最強のセット力のクレイワックス。波打ちをしっかり残して、長く持たせたい日に。", url: "https://kantanseries.com/concre/" },
       subWax: { name: "ゆるたば", desc: "作り込みすぎない、ラフで緩めの波打ちマッシュに仕上げたい日に。", url: "https://kantanseries.com/yurutaba/" },
       karteCut: "波打ちが2〜3段入る長さを残したマッシュベース。ハチ周りは膨らまないようタイトに。"
     },
@@ -1799,6 +1852,7 @@
         "前髪は根元から入れると上がりすぎるので、中間・毛先あたりから入れる。仕上げは{main}（マット系ワックス）を揉み込んでカールを立たせ、スプレーもマット系で仕上げる（ツヤ系はワンカールが消えやすい）"
       ],
       mainWax: { name: "ふわもち", desc: "クレイ質感のマットワックス。アイロンのカールを残しやすい質感で、動画の仕上げでも使用。", url: "https://kantanseries.com/fuwamochi/" },
+      keepWax: { name: "コンクリ", desc: "シリーズ最強のセット力のクレイワックス。カールをしっかり残して、長く持たせたい日に。", url: "https://kantanseries.com/concre/" },
       subWax: { name: "うるたば", desc: "セット力4/5のマットワックス。カールと束感をもう少しホールドしたい日に。", url: "https://kantanseries.com/urutaba/" },
       karteCut: "重めマッシュベース。スパイラルで巻いた時に目元へ落ちる長さを計算してカット。"
     },
@@ -1819,8 +1873,30 @@
         "仕上げの{main}は分け目から、根元にグッと押し込むようにつける。仕上げのスプレーは直接かけず、手になじませてから根元だけにつける（直接かけると頭皮の負担になるため）"
       ],
       mainWax: { name: "コンクリ", desc: "シリーズ最強のセット力のクレイワックス。立ち上げた前髪をしっかりキープします。", url: "https://kantanseries.com/concre/" },
-      subWax: { name: "かちっと", desc: "仕上げに吹くキープスプレー。作った質感をそのまま活かしてキープします。", url: "https://kantanseries.com/kachitto/" },
+      keepWax: { name: "ふわもち", desc: "セット力5/5・ツヤ1/5のマットワックス。本命より軽く、ナチュラルに立ち上げたい日に。", url: "https://kantanseries.com/fuwamochi/" },
+      subWax: { name: "うるつや", desc: "動画でも使われているツヤ系ワックス。ツヤのある仕上がりに変えたい日に。", url: "https://kantanseries.com/urutsuya/" },
       karteCut: "前髪が立ち上がりやすいショートレイヤーベース。サイドはツーブロックでタイトに。"
+    },
+    mashWolf: {
+      code: "STYLE #06",
+      en: "MASH WOLF",
+      name: "こなれマッシュウルフ",
+      diff: "★★☆",
+      time: "6 MIN",
+      desc: "マッシュベースに襟足を残し、波打ちの動きを入れる個性派スタイル。トップは膨らませすぎず、丸いシルエットと襟足の長さで「こなれ感」を出します。ストリートや韓国系のファッションと相性が良いスタイルです。",
+      ironTitle: "「波打ちで作る丸み」＆「襟足は落として残す」",
+      videoId: "n6OWG3ZcC7s",
+      videoUrl: "https://youtu.be/n6OWG3ZcC7s",
+      steps: [
+        "{base}をなじませ、完全に乾かしてから始める。サイドから波打ちを入れていく。スライスは薄めに取るとカールがつきやすく失敗しにくい。毛先は内巻きで締める",
+        "トップはボリュームを出しすぎないよう意識し、前髪は内巻きに。全体を大まかに巻いたら、足りない所に波打ちを足していく。後ろも同じ要領で入れる",
+        "襟足は外ハネにすると丸くなりすぎるので、あえて外ハネにせず、そのまま落として長さを出す。耳の横の毛は少し前に持ってきて、耳に触れるくらいにするとウルフらしさが出る",
+        "仕上げは{main}を枝豆1個分ほど手に伸ばし、後ろからつける（襟足からつけるとムラになりやすい）。前へ進みながらくしゃくしゃと馴染ませ、根元にもつける。トップを立てすぎず横を膨らませ、丸いシルエットに整える"
+      ],
+      mainWax: { name: "ふわもち", desc: "公式の位置づけは「無造作マッシュ」。セット力5/5のマットワックスで、波打ちの動きと丸いシルエットを仕上げます。", url: "https://kantanseries.com/fuwamochi/" },
+      keepWax: { name: "コンクリ", desc: "シリーズ最強のセット力のクレイワックス。襟足の形をしっかり残して、長く持たせたい日に。", url: "https://kantanseries.com/concre/" },
+      subWax: { name: "ゆるたば", desc: "セット力4/5・ツヤ2/5。作り込みすぎない、ラフで緩めのウルフに仕上げたい日に。", url: "https://kantanseries.com/yurutaba/" },
+      karteCut: "襟足を残したマッシュウルフベース。トップは長めに残し、サイドは耳に触れる長さで、襟足はシャープに。"
     }
   };
 
@@ -1982,24 +2058,26 @@
   // ===== 診断ロジック =====
   // 雰囲気→スタイルの近さ（希望が軸。顔型の補正と関門で順位が変わる）
   const fashionAffinity = {
-    clean: { centerPart: 100, waveMash: 60, upBang: 55, shadowMash: 50, spiralMash: 35},
-    casual: { shadowMash: 100, waveMash: 70, centerPart: 55, spiralMash: 50, upBang: 40},
-    wave: { waveMash: 100, shadowMash: 65, spiralMash: 60, centerPart: 55, upBang: 35},
-    street: { spiralMash: 100, shadowMash: 60, waveMash: 55, upBang: 40, centerPart: 30},
-    biz: { upBang: 100, centerPart: 65, shadowMash: 45, waveMash: 40, spiralMash: 25}
+    clean: { centerPart: 100, mashWolf: 75, waveMash: 60, upBang: 55, shadowMash: 50, spiralMash: 35},
+    casual: { shadowMash: 100, waveMash: 70, centerPart: 55, mashWolf: 55, spiralMash: 50, upBang: 40},
+    wave: { waveMash: 100, shadowMash: 65, spiralMash: 60, mashWolf: 60, centerPart: 55, upBang: 35},
+    street: { spiralMash: 100, mashWolf: 95, shadowMash: 60, waveMash: 55, upBang: 40, centerPart: 30},
+    biz: { upBang: 100, centerPart: 65, shadowMash: 45, waveMash: 40, spiralMash: 25, mashWolf: 15}
   };
   const prefStyleByFashion = { clean: "centerPart", casual: "shadowMash", wave: "waveMash", street: "spiralMash", biz: "upBang"};
   // 顔型×スタイルの相性補正（美容業界の共通理論に基づく調査より。マイナスが大きいほど似合わせに工夫が要る）
   const faceFitDelta = {
     round: { spiralMash: -15, shadowMash: -20, waveMash: -20},
-    long: { centerPart: -20, spiralMash: -35, upBang: -60},
-    base: { waveMash: -5, spiralMash: -5, upBang: -10, shadowMash: -45},
-    oval: {}
+    long: { centerPart: -20, spiralMash: -35, upBang: -60, mashWolf: -30},
+    base: { waveMash: -5, spiralMash: -5, upBang: -10, shadowMash: -45, mashWolf: -25},
+    oval: { mashWolf: 10}
   };
   // 顔型の理由（降格時の説明文に使う、理由の句）と、似合わせのコツ（採用時にも出す助言文）を分離する
   const faceFitReasons = {
     "long:upBang": "前髪を真上に立てると縦長が強調されやすい",
-    "base:shadowMash": "エラの位置で跳ねる外ハネは、エラを強調して見えやすい"
+    "base:shadowMash": "エラの位置で跳ねる外ハネは、エラを強調して見えやすい",
+    "long:mashWolf": "ウルフは縦長に見せる力がある",
+    "base:mashWolf": "襟足のボリュームが耳の後ろに溜まると、顔が大きく見えやすい"
   };
   const faceFitTips = {
     "round:shadowMash": "外ハネはサイドに広がりやすいので、トップに高さを出して縦のラインを作ると締まって見えます",
@@ -2009,7 +2087,10 @@
     "long:spiralMash": "重め・縦落ちのカールは縦長を強調しやすいので、サイドに横の動きを足すと整います",
     "long:upBang": "立てすぎず、少し前へ倒し気味にすると収まります",
     "base:shadowMash": "跳ねさせる位置をエラより上にずらすと収まります",
-    "base:upBang": "ハチ周りを抑えてトップで縦を作ると、骨格が綺麗にカバーできます"
+    "base:upBang": "ハチ周りを抑えてトップで縦を作ると、骨格が綺麗にカバーできます",
+    "long:mashWolf": "襟足はコンパクトにまとめ、横にボリュームを出すと縦長が強調されにくくなります。前髪を下ろすのも有効です（みかみ本人の似合わせ解説より）",
+    "base:mashWolf": "顔回りの毛を長めに残して顔を閉めるようにすると、顔が締まって見えます（みかみ本人の似合わせ解説より）",
+    "oval:mashWolf": "高さと襟足をしっかり見せると輪郭が強調され、可愛い印象が引き締まります（みかみ本人の似合わせ解説より）"
   };
   // 下地アイテム（公式情報に基づく。ダメージ・くせで切り替える）
   const baseProducts = {
@@ -2041,7 +2122,7 @@ let lastStyleName = "";
   function determineAndShowResult() {
     const fashion = answers.fashion.value;
     const prefKey = prefStyleByFashion[fashion];
-    const mashStyles = ["shadowMash", "waveMash", "spiralMash"];
+    const mashStyles = ["shadowMash", "waveMash", "spiralMash", "mashWolf"];
     const notes = [];
 
     const styleOrder = Object.keys(stylesDB);
@@ -2073,7 +2154,7 @@ let lastStyleName = "";
         notes.push("ご希望の雰囲気に最も近いスタイルです。");
       }
     } else if (pref.excluded === "length") {
-      const lenPhrase = prefKey === "centerPart"? "前髪が眉〜目にかかる長さが必要なため": "前髪が目にかかる長さが必要なため";
+      const lenPhrase = prefKey === "centerPart"? "前髪が眉〜目にかかる長さが必要なため": prefKey === "mashWolf"? "襟足を作れる長さが必要なため": "前髪が目にかかる長さが必要なため";
       notes.push(`ご希望の雰囲気に近い「${stylesDB[prefKey].name}」は、${lenPhrase}、今回は候補から外しました。髪が伸びてきたら挑戦できます。代わりに、今の長さでも作れる「${chosenName}」を提案します。`);
     } else if (pref.excluded === "beginner") {
       notes.push(`ご希望の「${stylesDB[prefKey].name}」は難易度★★★で、初心者のうちは挫折しやすいスタイルです。まずは「${chosenName}」から始めて、慣れてきたら図鑑から手順を確認してみてください。`);
@@ -2095,7 +2176,7 @@ let lastStyleName = "";
       notes.push("前髪は、目にかかる長さまで伸びると動画の完成形に近づきます。今の長さでも分け目は作れますが、毛流れの再現にはもう少し長さがあると仕上がりが安定します。");
     }
     // 1-5: 初心者に waveMash が出た場合の注記
-    if (chosen === "waveMash" && answers.experience.value === "beginner") {
+    if ((chosen === "waveMash" || chosen === "mashWolf") && answers.experience.value === "beginner") {
       notes.push("このスタイルは難易度★★☆で、少し練習が要ります。まず休日に試してみるのがおすすめです。");
     }
 
@@ -2198,7 +2279,7 @@ let lastStyleName = "";
           ? "直毛は跡がつきにくいので、根元は冷めるまで手で支えて形をキープすると、持ちがよくなります。"
           : "直毛は跡がつきにくいので、各カールは冷めるまで形をキープしてから離すと、持ちがよくなります。");
       }
-      if (answers.thickness.value === "soft" && res.mainWax.name!== "コンクリ") {
+      if (answers.thickness.value === "soft" && res.mainWax.name!== "コンクリ" && res.keepWax.name!== "コンクリ") {
         notes.push("軟毛でボリュームが出にくい場合は、メインの代わりに「コンクリ」（KANTAN seriesのクレイワックス。軟毛でも束感・ボリュームが出せます）も選択肢になります。");
       }
     }
@@ -2256,13 +2337,23 @@ let lastStyleName = "";
     }
     document.getElementById("acc-face-advice").textContent = faceAdvice;
 
-    document.getElementById("acc-sub-wax").innerHTML = `
-      <img class="acc-prod-img" width="72" height="72" loading="lazy" decoding="async" onerror="this.style.display='none'" src="${waxImages[res.subWax.name] || ""}" alt="${res.subWax.name}">
-      <div style="margin:0 0 6px; font-size:11px;">PR　KANTAN series 製品の紹介です。</div>
-      <strong style="color:var(--ink);">KANTAN series：${res.subWax.name}</strong>
-      <p style="margin:4px 0 8px;">${res.subWax.desc}</p>
-      <a href="${res.subWax.url}" target="_blank" rel="noopener" style="color:var(--ink); font-weight:700;">公式ページで見る ↗</a>
-    `;
+    const keepImg = document.getElementById("wax-keep-img");
+    keepImg.onerror = () => keepImg.classList.add("hidden");
+    keepImg.classList.remove("hidden");
+    keepImg.src = waxImages[res.keepWax.name] || "";
+    keepImg.alt = res.keepWax.name;
+    document.getElementById("wax-keep-name").textContent = res.keepWax.name;
+    document.getElementById("wax-keep-desc").textContent = res.keepWax.desc;
+    document.getElementById("wax-keep-url").href = res.keepWax.url;
+
+    const subImg = document.getElementById("wax-sub-img");
+    subImg.onerror = () => subImg.classList.add("hidden");
+    subImg.classList.remove("hidden");
+    subImg.src = waxImages[res.subWax.name] || "";
+    subImg.alt = res.subWax.name;
+    document.getElementById("wax-sub-name").textContent = res.subWax.name;
+    document.getElementById("wax-sub-desc").textContent = res.subWax.desc;
+    document.getElementById("wax-sub-url").href = res.subWax.url;
 
     document.getElementById("karte-list").innerHTML = personal? `
       <li><strong>希望スタイル</strong>${res.name}</li>
@@ -2385,7 +2476,7 @@ let lastStyleName = "";
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  // 全5スタイル図鑑モーダルの描画と開閉
+  // 全6スタイル図鑑モーダルの描画と開閉
   document.querySelectorAll("button:not([type])").forEach(b => b.setAttribute("type", "button"));
   document.querySelector(".visual-tabs").addEventListener("keydown", (e) => {
     if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
