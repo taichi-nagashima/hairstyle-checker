@@ -1462,11 +1462,10 @@
   var skip = false;
   try {
     if (location.hash.indexOf('#r=') === 0) skip = true;
-    if (sessionStorage.getItem('hs_intro_seen')) skip = true;
+    if (sessionStorage.getItem('hs_hash')) skip = true;
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) skip = true;
   } catch (e) {}
   if (skip) { el.style.display = 'none'; return; }
-  try { sessionStorage.setItem('hs_intro_seen', '1'); } catch (e) {}
   var played = false, removed = false;
   var removeEl = function () { if (!removed && el.parentNode) { removed = true; el.parentNode.removeChild(el); } };
   var finish = function () { el.classList.add('intro-done'); setTimeout(removeEl, 950); };
