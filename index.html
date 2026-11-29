@@ -1131,12 +1131,25 @@
       color: transparent;
     }
     .start-lead { font-size: 13.5px; line-height: 2; color: var(--w-72); margin: 0 0 28px; }
-    .start-hero { border: 1px solid var(--w-line); border-radius: 18px; overflow: hidden; margin-bottom: 24px; }
-    .start-hero img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 60%; }
-    .start-waxes { background: #FFFFFF; border-radius: 16px; padding: 16px 14px 12px; margin: -8px 0 24px; }
-    .start-waxes-imgs { display: flex; justify-content: space-between; align-items: flex-end; gap: 4px; }
-    .start-waxes-imgs img { width: calc((100% - 24px) / 7); max-width: 52px; height: auto; display: block; }
-    .start-waxes-caption { color: #3F3F3F; font-size: 11.5px; line-height: 1.6; text-align: center; margin: 10px 0 0; }
+    .start-stage { position: relative; margin: 4px 0 0; padding-top: 8px; }
+    .start-stage::before { content: ""; position: absolute; inset: 4% -4% 8% 6%; background: radial-gradient(closest-side, rgba(142, 166, 204, 0.30), transparent 72%); pointer-events: none; }
+    .start-iron { position: relative; display: block; width: 90%; height: auto; margin-left: auto; filter: drop-shadow(0 22px 26px rgba(0, 0, 0, 0.50)); animation: ironFloat 6s ease-in-out infinite alternate; }
+    @keyframes ironFloat { from { transform: translateY(0); } to { transform: translateY(-7px); } }
+    .wax-dot { position: absolute; width: 56px; height: 56px; opacity: 0; transform: scale(0.3); z-index: 2; }
+    .wax-dot--lg { width: 66px; height: 66px; }
+    .wax-dot--sm { width: 46px; height: 46px; }
+    .wax-dot-in { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; background: #FFFFFF; border: 1px solid rgba(198, 161, 91, 0.55); border-radius: 50%; box-shadow: 0 10px 22px rgba(0, 0, 0, 0.38); overflow: hidden; }
+    .wax-dot-in img { width: 80%; height: 80%; object-fit: contain; display: block; }
+    #start-screen.in .wax-dot { animation: dotIn 0.65s cubic-bezier(.34, 1.56, .64, 1) forwards; animation-delay: var(--d, 0s); }
+    #start-screen.in .wax-dot-in { animation: dotFloat var(--fd, 4s) ease-in-out infinite alternate; }
+    @keyframes dotIn { to { opacity: 1; transform: scale(1); } }
+    @keyframes dotFloat { from { transform: translateY(-2.5px); } to { transform: translateY(2.5px); } }
+    .start-stage-caption { color: var(--w-72); font-size: 11.5px; line-height: 1.6; text-align: center; margin: 0 0 24px; }
+    @media (prefers-reduced-motion: reduce) {
+      .start-iron { animation: none; }
+      .wax-dot { opacity: 1; transform: none; }
+      #start-screen.in .wax-dot, #start-screen.in .wax-dot-in { animation: none; }
+    }
     .start-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 28px; }
     .start-chip { font-size: 11px; color: var(--w-72); border: 1px solid var(--w-line); border-radius: var(--pill); padding: 7px 14px; white-space: nowrap; }
     .start-cta {
@@ -1548,19 +1561,17 @@
     <p class="intro-kicker mono">KANTAN SERIES × SAIGEN SERIES</p>
     <p class="start-title">ヘアセット診断</p>
     <p class="start-lead">ヘアセットの先生・みかみ監修。<br>7つの質問に答えるだけで、あなたに合うスタイルと<br>アイロンの温度、おすすめワックスを提案します。</p>
-    <div class="start-hero"><img src="iron-card.jpg" alt="SAIGEN SERIES スタイリングアイロン SS-S01" width="730" height="553"></div>
-    <div class="start-waxes">
-      <div class="start-waxes-imgs">
-        <img src="kantan-fuwamochi.png" alt="ふわもち（ヘアワックス）" loading="lazy" onerror="this.style.display='none'">
-        <img src="kantan-urutsuya.png" alt="うるつや（ヘアワックス）" loading="lazy" onerror="this.style.display='none'">
-        <img src="kantan-nuance.png" alt="ニュアンス（ヘアバーム）" loading="lazy" onerror="this.style.display='none'">
-        <img src="kantan-urutaba.png" alt="うるたば（ヘアワックス）" loading="lazy" onerror="this.style.display='none'">
-        <img src="kantan-yurutaba.png" alt="ゆるたば（ヘアワックス）" loading="lazy" onerror="this.style.display='none'">
-        <img src="kantan-concre.jpg" alt="コンクリ（ヘアクレイ）" loading="lazy" onerror="this.style.display='none'">
-        <img src="kantan-kachitto.png" alt="かちっと（ヘアスプレー）" loading="lazy" onerror="this.style.display='none'">
-      </div>
-      <p class="start-waxes-caption">結果では、あなたに合うワックスも提案します</p>
+    <div class="start-stage" id="start-stage">
+      <img class="start-iron" src="iron-float.png" alt="SAIGEN SERIES スタイリングアイロン SS-S01" width="531" height="482">
+      <span class="wax-dot" style="left:2%; top:6%; --d:.10s; --fd:3.6s;"><span class="wax-dot-in"><img src="kantan-fuwamochi.png" alt="ふわもち" loading="lazy" onerror="this.closest('.wax-dot').style.display='none'"></span></span>
+      <span class="wax-dot wax-dot--lg" style="left:17%; top:0%; --d:.24s; --fd:4.2s;"><span class="wax-dot-in"><img src="kantan-urutsuya.png" alt="うるつや" loading="lazy" onerror="this.closest('.wax-dot').style.display='none'"></span></span>
+      <span class="wax-dot" style="left:0%; top:36%; --d:.38s; --fd:3.9s;"><span class="wax-dot-in"><img src="kantan-nuance.png" alt="ニュアンス" loading="lazy" onerror="this.closest('.wax-dot').style.display='none'"></span></span>
+      <span class="wax-dot wax-dot--sm" style="left:9%; top:64%; --d:.52s; --fd:4.4s;"><span class="wax-dot-in"><img src="kantan-urutaba.png" alt="うるたば" loading="lazy" onerror="this.closest('.wax-dot').style.display='none'"></span></span>
+      <span class="wax-dot" style="left:25%; top:84%; --d:.66s; --fd:3.7s;"><span class="wax-dot-in"><img src="kantan-yurutaba.png" alt="ゆるたば" loading="lazy" onerror="this.closest('.wax-dot').style.display='none'"></span></span>
+      <span class="wax-dot wax-dot--sm" style="right:3%; top:0%; --d:.80s; --fd:4.1s;"><span class="wax-dot-in"><img src="kantan-concre.jpg" alt="コンクリ" loading="lazy" onerror="this.closest('.wax-dot').style.display='none'"></span></span>
+      <span class="wax-dot" style="right:0%; top:58%; --d:.94s; --fd:3.8s;"><span class="wax-dot-in"><img src="kantan-kachitto.png" alt="かちっと" loading="lazy" onerror="this.closest('.wax-dot').style.display='none'"></span></span>
     </div>
+    <p class="start-stage-caption">結果では、あなたに合うワックスも提案します</p>
     <div class="start-chips">
       <span class="start-chip">全7問</span>
       <span class="start-chip">約1分</span>
@@ -2688,6 +2699,13 @@ let lastStyleName = "";
     }
   }
 
+  function armStage(replay) {
+    const ss = document.getElementById("start-screen");
+    if (!ss) return;
+    if (replay) { ss.classList.remove("in"); void ss.offsetWidth; }
+    ss.classList.add("in");
+  }
+
   function goHome() {
     const modal = document.getElementById("catalog-modal");
     if (modal && !modal.classList.contains("hidden")) toggleCatalog(false);
@@ -2704,6 +2722,7 @@ let lastStyleName = "";
     document.getElementById("result-screen").classList.add("hidden");
     document.getElementById("quiz-screen").classList.add("hidden");
     document.getElementById("start-screen").classList.remove("hidden");
+    armStage(true);
     renderQuestion();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -2721,6 +2740,20 @@ let lastStyleName = "";
     if (!box) return;
     box.innerHTML = Object.values(stylesDB).map(s => `<figure class="start-thumb"><img src="https://i.ytimg.com/vi/${s.videoId}/maxresdefault.jpg" onload="if(this.naturalWidth>0&&this.naturalWidth<=120&&!this.src.includes('hqdefault'))this.src='https://i.ytimg.com/vi/${s.videoId}/hqdefault.jpg';" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${s.videoId}/hqdefault.jpg';" alt="${s.name}の完成形イメージ" loading="lazy"><figcaption>${s.name}</figcaption></figure>`).join("");
   }
+
+  (function () {
+    let armed = false;
+    const arm = () => { if (!armed) { armed = true; armStage(false); } };
+    const introEl = document.getElementById("intro-loader");
+    if (!introEl) { arm(); return; }
+    const tryArm = () => {
+      if (introEl.classList.contains("intro-done") || !document.body.contains(introEl)) arm();
+    };
+    new MutationObserver(tryArm).observe(introEl, { attributes: true, attributeFilter: ["class"] });
+    new MutationObserver(tryArm).observe(document.body, { childList: true });
+    setTimeout(tryArm, 4600);
+    setTimeout(arm, 5400);
+  })();
 
   (function initFromHash() {
     renderStartThumbs();
