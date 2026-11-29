@@ -1123,8 +1123,9 @@
 
     /* START SCREEN — 診断のタイトル画面 */
     .start-frame { margin-top: 28px; text-align: center; animation: fadeIn .7s var(--ease-out); display: flex; flex-direction: column; min-height: calc(100svh - 57px); }
+    .start-en { font-family: var(--f-display); font-size: 11px; font-weight: 500; letter-spacing: .34em; color: var(--gold); margin: 0 0 14px; }
     .start-title {
-      font-family: var(--f-display); font-weight: 200;
+      font-family: var(--f-display); font-weight: 500;
       font-size: clamp(36px, 10vw, 54px); letter-spacing: .14em;
       margin: 0 0 12px;
       background: var(--gold-grad);
@@ -1554,6 +1555,7 @@
 <div class="wrapper">
   <!-- スタート画面 -->
   <div id="start-screen" class="start-frame">
+    <p class="start-en" aria-hidden="true">HAIR SET DIAGNOSIS</p>
     <p class="start-title">ヘアセット診断</p>
     <div class="start-stage" id="start-stage">
       <div class="orbit" aria-hidden="true">
