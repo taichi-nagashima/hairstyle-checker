@@ -1071,6 +1071,22 @@
       .pm-cand-grid { grid-template-columns: 1fr 1fr; }
     }
 
+    /* INTRO LOADER — SAIGEN公式サイトのオープニング再現（黒→ロゴのフェード） */
+    #intro-loader {
+      position: fixed; inset: 0; z-index: 9999; background: #000;
+      display: flex; align-items: center; justify-content: center;
+      animation: intro-out .5s ease 1.15s forwards;
+    }
+    #intro-loader .intro-inner { text-align: center; animation: intro-in .55s ease both; padding: 0 24px; }
+    .intro-mark { width: 118px; height: auto; display: block; margin: 0 auto 16px; }
+    .intro-text { width: 208px; max-width: 72vw; height: auto; display: block; margin: 0 auto; }
+    @keyframes intro-in { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes intro-out { to { opacity: 0; visibility: hidden; } }
+    #intro-loader.intro-skip { animation: intro-out .25s ease forwards; }
+    @media (prefers-reduced-motion: reduce) {
+      #intro-loader { display: none; }
+    }
+
     /* 4. NOTES — ライトグレーのセクション */
     .notes {
       counter-reset: note;
@@ -1405,6 +1421,29 @@
 </style>
 </head>
 <body ontouchstart="">
+<div id="intro-loader" aria-hidden="true">
+  <div class="intro-inner">
+    <img class="intro-mark" src="saigen-logo-mark.png" alt="" width="354" height="207">
+    <img class="intro-text" src="saigen-logo-text.png" alt="" width="873" height="76">
+  </div>
+</div>
+<script>
+(function () {
+  var el = document.getElementById('intro-loader');
+  if (!el) return;
+  var skip = false;
+  try {
+    if (location.hash.indexOf('#r=') === 0) skip = true;
+    if (sessionStorage.getItem('hs_intro_seen')) skip = true;
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) skip = true;
+  } catch (e) {}
+  if (skip) { el.style.display = 'none'; return; }
+  try { sessionStorage.setItem('hs_intro_seen', '1'); } catch (e) {}
+  var done = function () { if (el.parentNode) el.parentNode.removeChild(el); };
+  el.addEventListener('click', function () { el.classList.add('intro-skip'); setTimeout(done, 280); });
+  setTimeout(done, 1750);
+})();
+</script>
 <h1 class="visually-hidden">SAIGEN SERIES ヘアセット診断</h1>
 <noscript><div style="padding:16px; text-align:center;">この診断はJavaScriptを有効にするとご利用いただけます。</div></noscript>
 
