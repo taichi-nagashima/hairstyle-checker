@@ -1526,8 +1526,8 @@
   var play = function () {
     if (played) return; played = true;
     requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('intro-play'); }); });
-    setTimeout(finish, 3000);
-    setTimeout(removeEl, 4100);
+    setTimeout(finish, 3200);
+    setTimeout(removeEl, 4300);
   };
   el.addEventListener('click', function () { if (played) finish(); });
   if (document.readyState === 'complete') play();
