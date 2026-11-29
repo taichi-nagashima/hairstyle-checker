@@ -1078,7 +1078,15 @@
       animation: intro-out .5s ease 1.15s forwards;
     }
     #intro-loader .intro-inner { text-align: center; animation: intro-in .55s ease both; padding: 0 24px; }
-    .intro-mark { width: 118px; height: auto; display: block; margin: 0 auto 16px; }
+    .intro-logo-draw { width: 118px; height: auto; display: block; margin: 0 auto 16px; }
+    .intro-draw-path {
+      fill: none; stroke: #fff; stroke-width: 26; stroke-linecap: round;
+      stroke-dasharray: 1; stroke-dashoffset: 1;
+      animation: intro-draw .85s ease-out .05s forwards;
+    }
+    .intro-draw-hand { animation-delay: .3s; animation-duration: .6s; }
+    .intro-draw-full { opacity: 0; animation: intro-in .35s ease .8s forwards; }
+    @keyframes intro-draw { to { stroke-dashoffset: 0; } }
     .intro-text { width: 208px; max-width: 72vw; height: auto; display: block; margin: 0 auto; }
     @keyframes intro-in { from { opacity: 0; } to { opacity: 1; } }
     @keyframes intro-out { to { opacity: 0; visibility: hidden; } }
@@ -1423,7 +1431,16 @@
 <body ontouchstart="">
 <div id="intro-loader" aria-hidden="true">
   <div class="intro-inner">
-    <img class="intro-mark" src="saigen-logo-mark.png" alt="" width="354" height="207">
+    <svg class="intro-logo-draw" viewBox="0 0 354 207" role="img" aria-label="SAIGEN SERIES">
+      <defs>
+        <mask id="intro-logo-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="354" height="207">
+          <path class="intro-draw-path" pathLength="1" d="M57.3 39.6 A78 78 0 1 0 180 103.5 L175 103 A78 78 0 0 1 331 103 A78 78 0 0 1 185.5 142"/>
+          <path class="intro-draw-path intro-draw-hand" pathLength="1" d="M103 100 L100 10 L160 60"/>
+        </mask>
+      </defs>
+      <image href="saigen-logo-mark.png" width="354" height="207" mask="url(#intro-logo-mask)"/>
+      <image class="intro-draw-full" href="saigen-logo-mark.png" width="354" height="207"/>
+    </svg>
     <img class="intro-text" src="saigen-logo-text.png" alt="" width="873" height="76">
   </div>
 </div>
