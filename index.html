@@ -775,7 +775,12 @@
       -webkit-text-fill-color: transparent;
     }
 
-    .safety-note {
+    .safety-box { margin: 16px 0 4px; padding: 14px 16px; border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: 12px; background: rgba(255,255,255,.03); }
+.safety-box-title { font-size: 12px; font-weight: 700; letter-spacing: .08em; color: var(--w-90); margin-bottom: 8px; }
+.safety-box ul { list-style: disc; padding-left: 18px; }
+.safety-box li { font-size: 12.5px; line-height: 1.8; color: var(--w-72); }
+.safety-box p { font-size: 12.5px; line-height: 1.8; color: var(--w-72); margin-top: 8px; }
+.safety-note {
       font-size: 11px; line-height: 1.8; color: var(--w-56);
       border-top: 0; padding: 0 4px; margin: 14px 0 36px;
     }
@@ -1552,11 +1557,20 @@
           <span id="res-hair-type-label" class="temp-label">あなたの髪質に合わせた目安温度</span>
           <span id="res-temp-large" class="temp-number mono">160°C</span>
         </div>
-        <p class="safety-note">※ SAIGEN SERIES スタイリングアイロン（プレミアムチタンプレート／12月16日発売）は、150℃でもくっきり跡がつく設計です。一般的なアイロンでは、上の目安温度を参考にしてください。</p>
+        <div class="safety-box">
+          <p class="safety-box-title">安全に使うために</p>
+          <ul>
+            <li>温度と手順は目安です。髪が完全に乾いた状態で使ってください。</li>
+            <li>同じ箇所に当て続けず、数秒ずつ区切って進めてください。</li>
+            <li>根元を挟むときは、頭皮・耳・首にプレートが触れないよう注意してください（やけど防止）。</li>
+            <li>ブリーチ・パーマ・縮毛矯正などで傷んだ髪は、低めの温度から試してください。</li>
+            <li>スプレーはアイロンから離れた場所で使い、つけた部分にアイロンを当て直さないでください。</li>
+            <li>使用後は電源を切り、高温のプレートを燃えやすいもののそばに置かないでください。</li>
+          </ul>
+          <p id="safety-beginner" class="hidden">初めての方は、まず電源を切った状態でアイロンの動きを練習してから始めるのがおすすめです。</p>
+        </div>
 
         <ul id="res-motion-steps" class="motion-steps"></ul>
-
-        <p class="safety-note">※ 温度と手順は目安です。髪が完全に乾いた状態で使ってください。ブリーチ・パーマなどで傷んだ髪は、低めの温度から試してください。根元を挟むときは頭皮に触れないよう注意してください（やけど防止）。</p>
 
         <a id="res-yt-link" href="#" target="_blank" rel="noopener" class="yt-direct-btn">
           <span>YouTubeアプリで<wbr>解説動画を<wbr>フル視聴する</span>
@@ -1571,7 +1585,7 @@
         <span class="gear-eyebrow mono">NEW ARRIVAL 12.16 / PRODUCED BY MIKAMI</span>
         <h3 class="gear-headline">スタイリングアイロン<wbr>SS-S01、<wbr>12月16日発売。</h3>
         <p id="res-iron-pitch" class="gear-solution-text"></p>
-        <p class="gear-solution-text">プレミアムチタンプレート採用、プレート幅18mm。温度は120〜200℃を5℃刻みで調整できます。¥15,400（税込）</p>
+        <p class="gear-solution-text">プレミアムチタンプレート採用で、150℃でもくっきり跡がつく設計。プレート幅18mm。温度は120〜200℃を5℃刻みで調整できます。¥15,400（税込）</p>
 
         <a class="cta-primary" href="https://saigenseries.com/shop/pages/product" target="_blank" rel="noopener">
           <span>製品ページを見る（12月16日発売）</span>
@@ -1932,6 +1946,7 @@
       options: [
         { label: "ブリーチあり", desc: "ブリーチをしたことがある（現在の髪に残っている）", value: "bleach" },
         { label: "カラーのみ", desc: "ブリーチはなし。カラーはしている", value: "color" },
+        { label: "パーマ・縮毛矯正", desc: "ブリーチ・カラーはなし。パーマや縮毛矯正をしている", value: "perm" },
         { label: "なし", desc: "カラーもブリーチもしていない", value: "none" }
       ]
     },
@@ -2013,14 +2028,19 @@ long: { centerPart: -20, spiralMash: -35, upBang: -60},
 base: { waveMash: -5, spiralMash: -5, upBang: -10, shadowMash: -45},
 oval: {}
 };
-const faceFitNotes = {
+// 顔型の理由（降格時の説明文に使う、理由の句）と、似合わせのコツ（採用時にも出す助言文）を分離する
+const faceFitReasons = {
+"long:upBang": "前髪を真上に立てると縦長が強調されやすい",
+"base:shadowMash": "エラの位置で跳ねる外ハネは、エラを強調して見えやすい"
+};
+const faceFitTips = {
 "round:shadowMash": "外ハネはサイドに広がりやすいので、トップに高さを出して縦のラインを作ると締まって見えます",
 "round:waveMash": "波打ちはサイドにボリュームが出やすいので、ハチ周りはタイトに抑えるのがコツです",
 "round:spiralMash": "重めのカールは丸みと重なりやすいので、縦落ちを意識して軽めにほぐすとバランスが取れます",
 "long:centerPart": "分け目をぱっくり広く開けると縦長が強調されるので、分け目は狭めに取るのが似合わせのコツです",
 "long:spiralMash": "重め・縦落ちのカールは縦長を強調しやすいので、サイドに横の動きを足すと整います",
-"long:upBang": "前髪を真上に立てると縦長が強調されやすいので、立てすぎず少し前へ倒し気味にすると収まります",
-"base:shadowMash": "エラの位置で跳ねる外ハネはエラを強調して見えるので、跳ねさせる位置をエラより上にずらすと収まります",
+"long:upBang": "立てすぎず、少し前へ倒し気味にすると収まります",
+"base:shadowMash": "跳ねさせる位置をエラより上にずらすと収まります",
 "base:upBang": "ハチ周りを抑えてトップで縦を作ると、骨格が綺麗にカバーできます"
 };
 // 下地アイテム（公式情報に基づく。ダメージ・くせで切り替える）
@@ -2038,12 +2058,13 @@ const base = baseMap[answers.thickness.value] || 165;
 let cap = Infinity;
 let capReason = "";
 if (answers.damage.value === "color") { cap = 160; capReason = "カラー毛のため、上限160°Cに抑えています";}
+if (answers.damage.value === "perm") { cap = 150; capReason = "パーマ・縮毛矯正の履歴があるため、上限150°Cに抑えています";}
 if (answers.damage.value === "bleach") {
 cap = answers.curl.value === "strong"? 150: 140;
 capReason = `ブリーチ毛のため、上限${cap}°Cに抑えています`;
 }
 const temp = Math.min(base, cap);
-return { temp: `${temp}°C`, capped: temp < base, capReason};
+return { temp: `${temp}°C`, capped: temp < base, capApplied: cap !== Infinity, base, capReason};
 }
 
 function determineAndShowResult() {
@@ -2053,30 +2074,54 @@ const prefKey = prefStyleByFashion[fashion];
 const mashStyles = ["shadowMash", "waveMash", "spiralMash"];
 const notes = [];
 
-const scored = Object.keys(stylesDB).map(key => {
+const styleOrder = Object.keys(stylesDB);
+const scored = styleOrder.map((key, idx) => {
 let excluded = null;
 if (mashStyles.includes(key) && answers.length.value!== "long") excluded = "length";
+if (key === "centerPart" && answers.length.value === "short") excluded = "length";
 if (key === "spiralMash" && answers.experience.value === "beginner") excluded = excluded || "beginner";
 const delta = (faceFitDelta[answers.face.value] || {})[key] || 0;
-const score = excluded? -Infinity: (fashionAffinity[fashion][key] || 0) + delta;
-return { key, excluded, delta, score};
+const affinity = fashionAffinity[fashion][key] || 0;
+const score = excluded? -Infinity: affinity + delta;
+const diffLevel = (stylesDB[key].diff.match(/★/g) || []).length;
+return { key, excluded, delta, affinity, score, diffLevel, idx};
 });
-const chosen = scored.filter(s =>!s.excluded).sort((a, b) => b.score - a.score)[0].key;
+// 同点タイブレーク: (1)スコア (2)希望（雰囲気）への近さ (3)初心者は難易度が低い方 (4)定義順
+// ※顔型補正はスコアに算入済みのため再び使うと二重計算になる（検証で判明）
+const beginner = answers.experience.value === "beginner";
+const chosen = scored.filter(s =>!s.excluded).sort((a, b) =>
+(b.score - a.score) || (b.affinity - a.affinity) || (beginner? (a.diffLevel - b.diffLevel): 0) || (a.idx - b.idx)
+)[0].key;
 const chosenName = stylesDB[chosen].name;
 const pref = scored.find(s => s.key === prefKey);
 
 if (prefKey === chosen) {
+if (pref.delta <= -45) {
+const reason = faceFitReasons[`${answers.face.value}:${prefKey}`] || "顔型との相性を考慮しました";
+notes.push(`ご希望の雰囲気に最も近いスタイルです。ただし、${reason}ため、似合わせの工夫が要るスタイルでもあります。`);
+} else {
 notes.push("ご希望の雰囲気に最も近いスタイルです。");
+}
 } else if (pref.excluded === "length") {
-notes.push(`ご希望の雰囲気に近い「${stylesDB[prefKey].name}」は、前髪が目にかかる長さが必要なため、今回は候補から外しました。髪が伸びてきたら挑戦できます。代わりに、短めでも作れる「${chosenName}」を提案します。`);
+notes.push(`ご希望の雰囲気に近い「${stylesDB[prefKey].name}」は、前髪が目にかかる長さが必要なため、今回は候補から外しました。髪が伸びてきたら挑戦できます。代わりに、今の長さでも作れる「${chosenName}」を提案します。`);
 } else if (pref.excluded === "beginner") {
 notes.push(`ご希望の「${stylesDB[prefKey].name}」は難易度★★★で、初心者のうちは挫折しやすいスタイルです。まずは「${chosenName}」から始めて、慣れてきたら図鑑から手順を確認してみてください。`);
 } else {
-const reason = faceFitNotes[`${answers.face.value}:${prefKey}`] || "顔型との相性を考慮しました";
+const reason = faceFitReasons[`${answers.face.value}:${prefKey}`] || "顔型との相性を考慮しました";
 notes.push(`ご希望の雰囲気では「${stylesDB[prefKey].name}」が近いのですが、${reason}ため、今回は「${chosenName}」を提案します。`);
 }
-const chosenFitNote = faceFitNotes[`${answers.face.value}:${chosen}`];
+const chosenFitNote = faceFitTips[`${answers.face.value}:${chosen}`];
 if (chosenFitNote) notes.push(`似合わせのコツ：${chosenFitNote}`);
+const prefFitTip = prefKey!== chosen? faceFitTips[`${answers.face.value}:${prefKey}`]: null;
+if (prefFitTip && !pref.excluded) notes.push(`なお「${stylesDB[prefKey].name}」に寄せる場合は：${prefFitTip}`);
+// 1-1: センターパート×中くらいの長さへの注記
+if (chosen === "centerPart" && answers.length.value === "medium") {
+notes.push("前髪は、目にかかる長さまで伸びると動画の完成形に近づきます。今の長さでも分け目は作れますが、毛流れの再現にはもう少し長さがあると仕上がりが安定します。");
+}
+// 1-5: 初心者に waveMash が出た場合の注記
+if (chosen === "waveMash" && answers.experience.value === "beginner") {
+notes.push("このスタイルは難易度★★☆で、少し練習が要ります。まず休日に試してみるのがおすすめです。");
+}
 
 try { history.replaceState(null, "", "#r=" + questions.map(q => answers[q.key].value).join(",")); } catch (e) {}
 renderResultByKey(chosen, false, notes);
@@ -2125,6 +2170,8 @@ stepsList.innerHTML = res.steps.map((st, i) => `
 `).join("");
 
 document.getElementById("res-yt-link").href = res.videoUrl;
+const sb = document.getElementById("safety-beginner");
+if (sb) sb.classList.toggle("hidden", !(personal && answers.experience.value === "beginner"));
 
 // 新作アイロンの案内（発売後に販売導線へ差し替え）
 document.getElementById("res-iron-pitch").textContent = "みかみプロデュースのスタイリングアイロン「SAIGEN SERIES スタイリングアイロン SS-S01」は、12月16日に一般発売を開始します。この診断でご紹介した動きづくりに合わせた設計です。";
@@ -2136,11 +2183,24 @@ if (!personal) {
 notes = ["これは図鑑からの表示です（未診断）。温度と処方は、診断を受けるとあなたの髪質・長さ・ダメージ歴に合わせて算出されます。"];
 } else {
 notes = (fitNotes || []).slice();
-if (tempInfo.capped) notes.push(`温度について：${tempInfo.capReason}。`);
+if (tempInfo.capApplied) {
+notes.push(tempInfo.capped
+? `温度について：${tempInfo.capReason}。`
+: `温度について：${tempInfo.capReason}が、あなたの髪質の基本温度（${tempInfo.base}°C）の方が低いため、そちらを採用しています。`);
+}
 const needsCare = answers.damage.value!== "none" || answers.curl.value === "strong";
 notes.push(needsCare
 ? "下地は、ダメージ歴・くせに合わせて「さらけあ（ヘアミルク）」を選びました。"
 : "下地は、軽い仕上がりの「さらつや（ヘアオイル）」を選びました。");
+if (answers.damage.value === "bleach" && answers.curl.value === "strong") {
+notes.push("ブリーチ毛に強いくせがあるため上限を150°Cとしています。当てる時間は短く区切り、髪の様子を見ながら進めてください。");
+}
+if (answers.curl.value === "slight" && answers.damage.value === "none") {
+notes.push("少しうねりのある髪質なので、下地でうねりを整えてからアイロンを入れると、形が安定します。");
+}
+if (answers.curl.value === "straight") {
+notes.push("直毛は跡がつきにくいので、各カールは冷めるまで形をキープしてから離すと、持ちがよくなります。");
+}
 if (answers.thickness.value === "soft" && res.mainWax.name!== "コンクリ") {
 notes.push("軟毛でボリュームが出にくい場合は、メインの代わりに「コンクリ」（軟毛でも束感・ボリュームが出せるクレイワックス）も選択肢になります。");
 }
@@ -2210,7 +2270,7 @@ window.scrollTo({ top: 0, behavior: "smooth"});
     const vid = facade.dataset.videoId;
     if (!vid) return;
     const ifr = document.getElementById("yt-iframe");
-    ifr.src = `https://www.youtube.com/embed/${vid}?rel=0&enablejsapi=1&autoplay=1`;
+    ifr.src = `https://www.youtube-nocookie.com/embed/${vid}?rel=0&enablejsapi=1&autoplay=1`;
     ifr.classList.remove("hidden");
     facade.classList.add("hidden");
   }
