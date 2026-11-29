@@ -1133,10 +1133,9 @@
     .start-lead { font-size: 13.5px; line-height: 2; color: var(--w-72); margin: 0 0 28px; }
     .start-stage { position: relative; height: 400px; margin: 6px calc(-1 * var(--gutter)) 0; overflow: hidden; }
     .start-stage::before { content: ""; position: absolute; left: 40%; top: 50%; width: 340px; height: 340px; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(142, 166, 204, 0.26), transparent 72%); pointer-events: none; }
-    .orbit { position: absolute; width: 78%; aspect-ratio: 1 / 1; left: -45%; top: 50%; margin-top: -39%; z-index: 1; transition: transform 0.9s cubic-bezier(.65, 0, .35, 1); }
-    .orbit::before { content: ""; position: absolute; inset: 0; border: 1px solid rgba(198, 161, 91, 0.38); border-radius: 50%; }
-    .orbit::after { content: ""; position: absolute; inset: 30px; border: 1px dashed rgba(142, 166, 204, 0.22); border-radius: 50%; }
+    .orbit { position: absolute; width: 78%; aspect-ratio: 1 / 1; left: -49%; top: 50%; margin-top: -39%; z-index: 1; transition: transform 0.9s cubic-bezier(.65, 0, .35, 1); }
     .orbit-dot { position: absolute; width: 84px; height: 84px; margin: -42px 0 0 -42px; }
+    .orbit-dot--tall { width: 96px; height: 118px; margin: -59px 0 0 -48px; }
     .orbit-dot-in { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; transition: transform 0.9s cubic-bezier(.65, 0, .35, 1); }
     .orbit-dot-in img { width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.45)); }
     .stage-cross { position: absolute; left: 47.5%; top: 50%; transform: translate(-50%, -50%); font-family: var(--f-label); font-size: 40px; font-weight: 500; line-height: 1; background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; z-index: 3; }
@@ -1561,7 +1560,7 @@
       <div class="orbit" aria-hidden="true">
         <span class="orbit-dot" style="left:75.0%; top:6.7%;"><span class="orbit-dot-in"><img src="kantan-fuwamochi-trim.png" alt="ふわもち" loading="lazy" onerror="this.closest('.orbit-dot').style.display='none'"></span></span>
         <span class="orbit-dot" style="left:100.0%; top:50.0%;"><span class="orbit-dot-in"><img src="kantan-urutsuya-trim.png" alt="うるつや" loading="lazy" onerror="this.closest('.orbit-dot').style.display='none'"></span></span>
-        <span class="orbit-dot" style="left:75.0%; top:93.3%;"><span class="orbit-dot-in"><img src="kantan-nuance-trim.png" alt="ニュアンス" loading="lazy" onerror="this.closest('.orbit-dot').style.display='none'"></span></span>
+        <span class="orbit-dot orbit-dot--tall" style="left:75.0%; top:93.3%;"><span class="orbit-dot-in"><img src="kantan-nuance-trim.png" alt="ニュアンス" loading="lazy" onerror="this.closest('.orbit-dot').style.display='none'"></span></span>
         <span class="orbit-dot" style="left:25.0%; top:93.3%;"><span class="orbit-dot-in"><img src="kantan-urutaba-trim.png" alt="うるたば" loading="lazy" onerror="this.closest('.orbit-dot').style.display='none'"></span></span>
         <span class="orbit-dot" style="left:0.0%; top:50.0%;"><span class="orbit-dot-in"><img src="kantan-yurutaba-trim.png" alt="ゆるたば" loading="lazy" onerror="this.closest('.orbit-dot').style.display='none'"></span></span>
         <span class="orbit-dot" style="left:25.0%; top:6.7%;"><span class="orbit-dot-in"><img src="kantan-concre-trim.png" alt="コンクリ" loading="lazy" onerror="this.closest('.orbit-dot').style.display='none'"></span></span>
@@ -2761,10 +2760,10 @@ let lastStyleName = "";
     if (dots.length < 2) return;
     let step = 0;
     const apply = () => {
-      orbit.style.transform = "rotate(" + (-60 * step) + "deg)";
-      const featured = (((1 + step) % dots.length) + dots.length) % dots.length;
+      orbit.style.transform = "rotate(" + (60 * step) + "deg)";
+      const featured = (((1 - step) % dots.length) + dots.length) % dots.length;
       inners.forEach((el, i) => {
-        el.style.transform = "rotate(" + (60 * step) + "deg) scale(" + (i === featured ? 1.15 : 1) + ")";
+        el.style.transform = "rotate(" + (-60 * step) + "deg) scale(" + (i === featured ? 1.15 : 0.78) + ")";
       });
     };
     apply();
