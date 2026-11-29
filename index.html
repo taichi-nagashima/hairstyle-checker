@@ -88,7 +88,7 @@
       -webkit-text-size-adjust: 100%;
       text-size-adjust: 100%;
       background: var(--night);
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     body {
@@ -891,7 +891,7 @@
       pointer-events: none;
       background: linear-gradient(118deg, transparent 38%, rgba(255, 255, 255, 0.07) 48%, transparent 58%);
     }
-    .gear-img { width: 100%; display: block; border-radius: 14px; margin-bottom: 18px; }
+    .gear-img { width: 100%; height: auto; display: block; border-radius: 14px; margin-bottom: 18px; }
 .pm-img { width: 84px; height: 84px; object-fit: contain; display: block; margin-bottom: 10px; }
 .acc-prod-img { width: 72px; height: 72px; object-fit: contain; display: block; margin-bottom: 8px; }
 .gear-eyebrow {
@@ -1415,10 +1415,6 @@
     <div class="quiz-meta">
       <span id="step-counter" class="mono" aria-live="polite">QUESTION 01 / 07</span>
       <div class="step-segments" id="segments" role="progressbar" aria-label="診断の進み具合" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1">
-        <span class="seg active"></span>
-        <span class="seg"></span>
-        <span class="seg"></span>
-        <span class="seg"></span>
       </div>
     </div>
     <div class="quiz-body">
@@ -1461,6 +1457,7 @@
 
       <!-- ビジュアル切替ステージ（アイロン軌道イラスト ⇄ 実演動画プレビュー） -->
       <div class="visual-stage">
+        <p class="pr-note" style="margin:0 0 14px;">PR　この結果ページには、SAIGEN SERIES および KANTAN series の製品紹介が含まれます。</p>
         <div class="visual-tabs" role="tablist">
           <button id="tab-video" class="v-tab active" role="tab" aria-selected="true" aria-controls="yt-facade" onclick="switchVisualTab('video')"><span class="v-tab-no mono">01</span><span class="v-tab-label">完成形を<wbr>動画で見る</span></button>
           <button id="tab-diagram" class="v-tab" role="tab" aria-selected="false" aria-controls="svg-stage" onclick="switchVisualTab('diagram')"><span class="v-tab-no mono">02</span><span class="v-tab-label">作り方・<wbr>アイロン軌道図</span></button>
@@ -1505,12 +1502,12 @@
           <span id="res-hair-type-label" class="temp-label">あなたの髪質に合わせた目安温度</span>
           <span id="res-temp-large" class="temp-number mono">160°C</span>
         </div>
-        <p class="pr-note" style="margin:0 0 14px;">PR　この結果ページには、SAIGEN SERIES および KANTAN series の製品紹介が含まれます。</p>
         <div class="safety-box">
           <p class="safety-box-title">安全に使うために</p>
           <ul>
             <li>温度と手順は目安です。髪が完全に乾いた状態で使ってください。</li>
             <li>同じ箇所に当て続けず、数秒ずつ区切って進めてください。</li>
+            <li>煙が出る・焦げ臭いなどの異常を感じたら、すぐに使用を中止してください。</li>
             <li>根元を挟むときは、頭皮・耳・首にプレートが触れないよう注意してください（やけど防止）。</li>
             <li>ブリーチ・パーマ・縮毛矯正などで傷んだ髪は、低めの温度から試してください。</li>
             <li>スプレーはアイロンから離れた場所で使い、つけた部分にアイロンを当て直さないでください。</li>
@@ -1534,12 +1531,12 @@
 
       <!-- 新作アイロン案内エリア（発売後に販売導線へ差し替え） -->
       <div class="iron-product-box">
-        <img class="gear-img" src="iron-main.jpg" width="1200" height="553" loading="lazy" decoding="async" alt="SAIGEN SERIES スタイリングアイロン SS-S01（メタリックブルー）">
+        <img class="gear-img" src="iron-main.jpg" width="1200" height="553" loading="lazy" decoding="async" onerror="this.classList.add('hidden')" alt="SAIGEN SERIES スタイリングアイロン SS-S01（メタリックブルー）">
         <span class="gear-eyebrow mono">NEW ARRIVAL 12.16 / PRODUCED BY MIKAMI</span>
         <p class="gear-mikami" style="margin:0 0 10px; font-size:12.5px; line-height:1.7; color:var(--w-72);">プロデュースは、ヘアセット講師のみかみ。解説動画の出演者本人です。</p>
         <h3 class="gear-headline">スタイリングアイロン<wbr>SS-S01、<wbr>2026年12月16日発売。</h3>
         <p id="res-iron-pitch" class="gear-solution-text"></p>
-        <p class="gear-solution-text">プレミアムチタンプレート採用で、150℃でもくっきり跡がつく設計。プレート幅18mm。温度は120〜200℃を5℃刻みで調整できます。¥15,400（税込）</p>
+        <p class="gear-solution-text">プレミアムチタンプレート採用で、150°Cでもくっきり跡がつく設計。プレート幅18mm。温度は120〜200°Cを5°C刻みで調整できます。¥15,400（税込）<br><span style="font-size:11px;">※価格は掲載時点の税込価格です。最新の価格・販売条件は公式ページをご確認ください。</span></p>
 
         <a class="cta-primary" href="https://saigenseries.com/shop/pages/product" target="_blank" rel="noopener">
           <span>製品ページを見る（2026年12月16日発売）</span>
@@ -1777,8 +1774,8 @@
       videoUrl: "https://youtu.be/tiXqv6Kuzec",
       steps: [
         "ドライヤーで土台を作った状態から始める。まず前髪のくせを、力を入れず軽くスッと伸ばす（くせが強い人はここをしっかり伸ばす）",
-        "アイロンを横に持ち、ダッカールで下の段から取りながら、根元から「内・外・内・外」と手首を回して毛先へ進む（横波打ち）。波の回数は長さに合わせて3〜5回、2段目は最後を「外」で終わらせる",
-        "入れたカールは手でほぐしてしっかり散らす（散らさないと形が決まらない）。仕上げはワックスを後ろ→前の順に、握る・揉むように馴染ませ、出っ張る部分を潰して、ひし形のシルエットを意識して整える"
+        "アイロンを横に持ち、ダッカールで下の段から取りながら、頭皮から少し離した根元から「内・外・内・外」と手首を回して毛先へ進む（横波打ち）。波の回数は長さに合わせて3〜5回、2段目は最後を「外」で終わらせる",
+        "入れたカールは手でほぐしてしっかり散らす（散らさないと形が決まらない）。仕上げは{main}を後ろ→前の順に、握る・揉むように馴染ませ、出っ張る部分を潰して、ひし形のシルエットを意識して整える"
       ],
       mainWax: { name: "ふわもち", desc: "クレイ質感のマットワックス。波打ちの空気感と束感を仕上げます。", url: "https://kantanseries.com/fuwamochi/" },
       subWax: { name: "ゆるたば", desc: "作り込みすぎない、ラフで緩めの波打ちマッシュに仕上げたい日に。", url: "https://kantanseries.com/yurutaba/" },
@@ -1795,11 +1792,11 @@
       videoId: "4j0_mfTThSw",
       videoUrl: "https://youtu.be/4j0_mfTThSw",
       steps: [
-        "ダッカールで分け取り、アイロンを縦に入れて根元を挟み、そのままスーッと倒す。力を入れすぎないのが大事（強く曲げると螺旋状に固まって扱いづらくなる）",
+        "ダッカールで分け取り、アイロンを縦に入れて、頭皮から少し離して根元を挟み、そのままスーッと倒す。力を入れすぎないのが大事（強く曲げると螺旋状に固まって扱いづらくなる）",
         "手首を返しながら毛先に向かって抜いていく。次の束は逆方向に倒し、前・後ろへ交互に倒していく（左右交互の動き）。スパイラルは1回通せば完結するので、緩く入れることを意識する",
-        "前髪は根元から入れると上がりすぎるので、中間・毛先あたりから入れる。仕上げはマット系ワックスを揉み込んでカールを立たせ、スプレーもマット系で仕上げる（ツヤ系はワンカールが消えやすい）"
+        "前髪は根元から入れると上がりすぎるので、中間・毛先あたりから入れる。仕上げは{main}（マット系ワックス）を揉み込んでカールを立たせ、スプレーもマット系で仕上げる（ツヤ系はワンカールが消えやすい）"
       ],
-      mainWax: { name: "ふわもち", desc: "クレイ質感のマットワックス。アイロンのカールを一番残してくれる質感で、動画の仕上げでも使用。", url: "https://kantanseries.com/fuwamochi/" },
+      mainWax: { name: "ふわもち", desc: "クレイ質感のマットワックス。アイロンのカールを残しやすい質感で、動画の仕上げでも使用。", url: "https://kantanseries.com/fuwamochi/" },
       subWax: { name: "うるたば", desc: "セット力4/5のマットワックス。カールと束感をもう少しホールドしたい日に。", url: "https://kantanseries.com/urutaba/" },
       karteCut: "重めマッシュベース。スパイラルで巻いた時に目元へ落ちる長さを計算してカット。"
     },
@@ -2163,8 +2160,10 @@ let lastStyleName = "";
     } else {
       notes = (fitNotes || []).slice();
       if (tempInfo.capApplied) {
-        if (answers.damage.value === "bleach" && answers.curl.value === "strong") {
+        if (answers.damage.value === "bleach" && answers.curl.value === "strong" && tempInfo.capped) {
           notes.push("温度について：ブリーチ毛のため本来は140°Cまでが目安ですが、強いくせを伸ばすため上限を150°Cとしています。当てる時間は短く区切り、髪の様子を見ながら進めてください。");
+        } else if (answers.damage.value === "bleach" && answers.curl.value === "strong") {
+          notes.push(`温度について：ブリーチ毛のため本来は140°Cまでが目安で、強いくせがある場合でも上限は150°Cですが、あなたの髪質の基本温度（${tempInfo.base}°C）の方が低いため、そちらを採用しています。必要以上に温度を上げないでください。`);
         } else {
           notes.push(tempInfo.capped
             ? `温度について：${tempInfo.capReason}。`
@@ -2303,7 +2302,11 @@ let lastStyleName = "";
     const b = document.getElementById("share-btn");
     const feedback = (msg) => { b.textContent = msg; setTimeout(() => { b.textContent = "SHARE RESULT ↗"; }, 2000); };
     if (navigator.share) {
-      navigator.share({ title: document.title, text: `私の診断結果は「${lastStyleName}」でした`, url }).catch(() => {});
+      navigator.share({ title: document.title, text: `私の診断結果は「${lastStyleName}」でした`, url }).catch((err) => {
+        if (err && err.name === "AbortError") return;
+        if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => feedback("リンクをコピーしました")).catch(() => feedback(fallbackCopy(url)? "リンクをコピーしました": "共有できませんでした"));
+        else feedback(fallbackCopy(url)? "リンクをコピーしました": "共有できませんでした");
+      });
       return;
     }
     if (navigator.clipboard) {
@@ -2338,7 +2341,12 @@ let lastStyleName = "";
   function copyKarte() {
     const btn = document.getElementById("karte-copy-btn");
     const done = (msg) => { btn.textContent = msg; setTimeout(() => { btn.textContent = "オーダーメモをコピー"; }, 2000); };
-    const text = Array.from(document.querySelectorAll("#karte-list li")).map(li => li.textContent.replace(/\s+/g, " ").trim()).join("\n");
+    const text = Array.from(document.querySelectorAll("#karte-list li")).map(li => {
+      const st = li.querySelector("strong");
+      if (!st) return li.textContent.replace(/\s+/g, " ").trim();
+      const rest = li.textContent.replace(st.textContent, "").replace(/\s+/g, " ").trim();
+      return st.textContent.trim() + "：" + rest;
+    }).join("\n");
     if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => done("コピーしました")).catch(() => done(fallbackCopy(text)? "コピーしました": "コピーできませんでした"));
     else done(fallbackCopy(text)? "コピーしました": "コピーできませんでした");
   }
@@ -2353,7 +2361,7 @@ let lastStyleName = "";
     if (ifrR) { ifrR.src = ""; ifrR.classList.add("hidden"); }
     const facR = document.getElementById("yt-facade");
     if (facR) facR.classList.remove("hidden");
-    try { history.replaceState(null, "", location.pathname); } catch (e) {}
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
     document.getElementById("result-screen").classList.add("hidden");
     document.getElementById("quiz-screen").classList.remove("hidden");
     renderQuestion();
@@ -2362,22 +2370,29 @@ let lastStyleName = "";
 
   // 全5スタイル図鑑モーダルの描画と開閉
   document.querySelectorAll("button:not([type])").forEach(b => b.setAttribute("type", "button"));
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") toggleCatalog(false); });
+  document.querySelector(".visual-tabs").addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    const toVideo = e.key === "ArrowRight"? false: true;
+    switchVisualTab(toVideo? "video": "diagram");
+    document.getElementById(toVideo? "tab-video": "tab-diagram").focus();
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !document.getElementById("catalog-modal").classList.contains("hidden")) toggleCatalog(false); });
 
   function toggleCatalog(show) {
     const modal = document.getElementById("catalog-modal");
+    const wasHidden = modal.classList.contains("hidden");
     modal.classList.toggle("hidden", !show);
     if (show) {
       window._lastFocus = document.activeElement;
       const closeBtn = modal.querySelector(".modal-close");
       if (closeBtn) closeBtn.focus();
-    } else if (window._lastFocus && window._lastFocus.focus) {
+    } else if (!wasHidden && window._lastFocus && window._lastFocus.focus) {
       window._lastFocus.focus();
     }
     document.body.style.overflow = show ? "hidden" : "";
     if (show) {
       const ifr2 = document.getElementById("yt-iframe");
-      if (ifr2 && ifr2.contentWindow && ifr2.src) ifr2.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', "*");
+      try { if (ifr2 && ifr2.contentWindow && ifr2.src) ifr2.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', "*"); } catch (e) {}
     }
     if (show) {
       const list = document.getElementById("catalog-list");
