@@ -248,6 +248,9 @@
       isolation: isolate;
       margin-top: 56px;
       animation: fadeIn .7s var(--ease-out);
+      display: flex;
+      flex-direction: column;
+      min-height: calc(100svh - 57px);
     }
     /* 診断中だけの背景：公式 .bg-fixed 準拠のコバルト深光（紫・ピンクなし）。開始/結果画面の背景には触らない */
     .quiz-frame::before {
@@ -309,7 +312,7 @@
       display: grid;
       grid-template-columns: repeat(7, 1fr);
       gap: 4px;
-      margin-top: 14px;
+      margin-top: 10px;
     }
     .seg {
       height: 2px;
@@ -320,7 +323,7 @@
     .seg.done { background: var(--gold-flat); opacity: 0.52; }
     .seg.active { background: var(--gold-flat); opacity: 1; }
 
-    .quiz-body { padding: 36px 0 4px; }
+    .quiz-body { padding: 20px 0 4px; flex: 1; display: flex; flex-direction: column; }
     .q-heading {
       font-size: clamp(21px, 5.8vw, 26px);
       font-weight: 500;
@@ -329,12 +332,12 @@
       font-feature-settings: "palt";
       text-wrap: balance;
       color: var(--white);
-      margin-bottom: 28px;
+      margin-bottom: 18px;
     }
 
     /* ---------- Options: Machined Slate Plate ---------- */
-    .opt-list { display: flex; flex-direction: column; gap: 10px; }
-    .opt-list.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .opt-list { display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .opt-list.grid-2 { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 10px; }
     .opt-card {
       position: relative;
       width: 100%;
@@ -366,7 +369,8 @@
       align-items: center;
       gap: 14px;
       min-height: 78px;
-      padding: 18px 18px 18px 16px;
+      padding: 14px 18px 14px 16px;
+      flex: 1 0 auto;
     }
     .opt-list:not(.grid-2) .opt-num {
       align-self: stretch;
@@ -444,7 +448,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 184px;
+      min-height: 172px;
       padding: 14px 16px 18px;
       background: linear-gradient(142deg, rgba(24, 38, 76, 0.72) 0%, rgba(11, 16, 30, 0.88) 54%, rgba(6, 8, 14, 0.96) 100%);
     }
@@ -517,7 +521,8 @@
 
     /* Back button: SAIGEN .btn 式ピル（44pxタップ保証） */
     .q-back-btn {
-      margin-top: 28px;
+      margin-top: 18px;
+      align-self: flex-start;
       display: inline-flex;
       align-items: center;
       gap: 12px;
@@ -1578,7 +1583,7 @@
     /* ---------- Larger screens ---------- */
     @media (min-width: 600px) {
       :root { --gutter: 28px; }
-      .quiz-frame { margin-top: 88px; }
+      .quiz-frame { margin-top: 88px; min-height: calc(100svh - 88px); }
       .visual-stage { margin-left: 0; margin-right: 0; border: 1px solid var(--w-line); border-radius: 20px; }
       .iron-master-module { margin-left: 0; margin-right: 0; }
       .im-header, .recipe-panel { padding-left: 0; padding-right: 0; }
