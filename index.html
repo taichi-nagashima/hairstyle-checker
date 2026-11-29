@@ -1133,14 +1133,14 @@
     .start-lead { font-size: 13.5px; line-height: 2; color: var(--w-72); margin: 0 0 28px; }
     .start-stage { position: relative; height: 400px; margin: 6px calc(-1 * var(--gutter)) 0; overflow: hidden; }
     .start-stage::before { content: ""; position: absolute; left: 40%; top: 50%; width: 340px; height: 340px; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(142, 166, 204, 0.26), transparent 72%); pointer-events: none; }
-    .orbit { position: absolute; width: 85%; aspect-ratio: 1 / 1; left: -54.5%; top: 50%; margin-top: -42.5%; z-index: 1; animation: orbitSpin 42s linear infinite; }
+    .orbit { position: absolute; width: 78%; aspect-ratio: 1 / 1; left: -45%; top: 50%; margin-top: -39%; z-index: 1; animation: orbitSpin 42s linear infinite; }
     .orbit::before { content: ""; position: absolute; inset: 0; border: 1px solid rgba(198, 161, 91, 0.38); border-radius: 50%; }
     .orbit::after { content: ""; position: absolute; inset: 30px; border: 1px dashed rgba(142, 166, 204, 0.22); border-radius: 50%; }
     @keyframes orbitSpin { to { transform: rotate(360deg); } }
-    .orbit-dot { position: absolute; width: 46px; height: 46px; margin: -23px 0 0 -23px; }
-    .orbit-dot-in { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; background: #FFFFFF; border: 1px solid rgba(198, 161, 91, 0.55); border-radius: 50%; box-shadow: 0 10px 22px rgba(0, 0, 0, 0.38); overflow: hidden; animation: orbitSpinRev 42s linear infinite; }
+    .orbit-dot { position: absolute; width: 76px; height: 76px; margin: -38px 0 0 -38px; }
+    .orbit-dot-in { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; animation: orbitSpinRev 42s linear infinite; }
     @keyframes orbitSpinRev { to { transform: rotate(-360deg); } }
-    .orbit-dot-in img { width: 80%; height: 80%; object-fit: contain; display: block; }
+    .orbit-dot-in img { width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.45)); }
     .stage-cross { position: absolute; left: 47.5%; top: 50%; transform: translate(-50%, -50%); font-family: var(--f-label); font-size: 40px; font-weight: 500; line-height: 1; background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; z-index: 3; }
     .start-iron { position: absolute; right: 1%; top: 50%; width: 45%; max-width: 250px; height: auto; transform: translateY(-50%); filter: drop-shadow(0 22px 26px rgba(0, 0, 0, 0.50)); animation: ironFloat 6s ease-in-out infinite alternate; z-index: 2; }
     @keyframes ironFloat { from { margin-top: 0; } to { margin-top: -7px; } }
@@ -1566,7 +1566,7 @@
         <span class="orbit-dot" style="left:98.7%; top:61.1%;"><span class="orbit-dot-in"><img src="kantan-nuance.png" alt="ニュアンス" loading="lazy" onerror="this.closest('.orbit-dot').style.display='none'"></span></span>
         <span class="orbit-dot" style="left:71.7%; top:95.0%;"><span class="orbit-dot-in"><img src="kantan-urutaba.png" alt="うるたば" loading="lazy" onerror="this.closest('.orbit-dot').style.display='none'"></span></span>
         <span class="orbit-dot" style="left:28.3%; top:95.0%;"><span class="orbit-dot-in"><img src="kantan-yurutaba.png" alt="ゆるたば" loading="lazy" onerror="this.closest('.orbit-dot').style.display='none'"></span></span>
-        <span class="orbit-dot" style="left:1.3%; top:61.1%;"><span class="orbit-dot-in"><img src="kantan-concre.jpg" alt="コンクリ" loading="lazy" onerror="this.closest('.orbit-dot').style.display='none'"></span></span>
+        <span class="orbit-dot" style="left:1.3%; top:61.1%;"><span class="orbit-dot-in"><img src="kantan-concre-cut.png" alt="コンクリ" loading="lazy" onerror="this.closest('.orbit-dot').style.display='none'"></span></span>
         <span class="orbit-dot" style="left:10.9%; top:18.8%;"><span class="orbit-dot-in"><img src="kantan-kachitto.png" alt="かちっと" loading="lazy" onerror="this.closest('.orbit-dot').style.display='none'"></span></span>
       </div>
       <div class="stage-cross" aria-hidden="true">&times;</div>
