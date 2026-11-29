@@ -15,6 +15,9 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230A1430'/%3E%3Ctext x='32' y='45' font-family='Helvetica Neue,Arial,sans-serif' font-weight='300' font-size='36' fill='%23C6A15B' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
   <meta name="format-detection" content="telephone=no">
   <title>SAIGEN SERIES｜PERSONAL IRON &amp; STYLING</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     /* =========================================================
        SAIGEN SERIES — Design System
@@ -29,9 +32,11 @@
       --navy-3: #17295E;
       --night: #050914;
       --black: #000;
-      --metal: #9DB2E6;           /* 製品のメタリックブルー */
+      --metal: #8EA6CC;           /* 製品のメタリックブルー（SAIGEN --c-blue-light） */
 
       --gold: #C6A15B;
+      --gold-grad: linear-gradient(170deg, #FBE7A6 0%, #E9C36F 38%, #C3943F 62%, #F1D58B 100%);
+      --gold-flat: linear-gradient(90deg, #B88A37 0%, #F3DC93 50%, #C39443 100%);
       --gold-soft: #DCC08A;
       --gold-deep: #7C5E27;       /* 白地の上の金（可読性確保） */
 
@@ -45,12 +50,12 @@
       --glass: rgba(255, 255, 255, 0.045);
 
       --mist: #EDEFF3;            /* ライトグレーのセクション */
-      --card: #F4F5F8;
-      --ink: #0B1020;
-      --ink-2: #4A5163;
-      --ink-3: #646B7A;
-      --line: rgba(11, 16, 32, 0.11);
-      --line-strong: rgba(11, 16, 32, 0.30);
+      --card: #FFFFFF;
+      --ink: #191919;
+      --ink-2: #3F3F3F;
+      --ink-3: #5F5F5F;
+      --line: rgba(25, 25, 25, 0.12);
+      --line-strong: rgba(25, 25, 25, 0.30);
 
       --rose: #E8576A;            /* 図解の「赤矢印」— シネマティックな光のローズ */
 
@@ -65,13 +70,13 @@
 
       /* Type — system sans-serif only (no web fonts) */
       --f-sans: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic UI", "Yu Gothic", YuGothic, Meiryo, sans-serif;
-      --f-label: "Helvetica Neue", "Avenir Next", "Segoe UI", Roboto, Arial, var(--f-sans);
-      --f-display: "Helvetica Neue", "Segoe UI", Roboto, Arial, var(--f-sans);
+      --f-label: "Jost", "Futura PT", Futura, "Avenir Next", "Helvetica Neue", var(--f-sans);
+      --f-display: "Jost", "Futura PT", Futura, "Avenir Next", "Helvetica Neue", var(--f-sans);
 
       --gutter: 20px;
-      --radius-card: 24px;
+      --radius-card: 16px;
       --pill: 999px;
-      --ease: cubic-bezier(.22, .61, .36, 1);
+      --ease: cubic-bezier(.22, 1, .36, 1);
       --ease-out: cubic-bezier(.16, 1, .3, 1);
 
       --grad-night: linear-gradient(180deg, var(--navy) 0%, #070E24 46%, var(--black) 100%);
@@ -99,7 +104,7 @@
       background: transparent;
       color: var(--white);
       line-height: 1.9;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.06em;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       -webkit-tap-highlight-color: transparent;
@@ -502,7 +507,9 @@
       letter-spacing: 0.04em;
       font-feature-settings: "palt";
       text-wrap: balance;
-      color: var(--white);
+      background: var(--gold-grad);
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent;
     }
 
     .spec-grid {
@@ -880,7 +887,7 @@
         radial-gradient(90% 70% at 0% 100%, rgba(52, 96, 228, 0.26) 0%, transparent 62%),
         linear-gradient(165deg, #1A3272 0%, #0C1838 44%, #03050C 100%);
       border: 1px solid rgba(157, 178, 230, 0.20);
-      border-radius: 28px;
+      border-radius: 20px;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 40px 90px -40px rgba(40, 80, 200, 0.6);
     }
     .iron-product-box::before {   /* メタリックな光沢 */
@@ -1111,7 +1118,10 @@
     .start-title {
       font-family: var(--f-display); font-weight: 200;
       font-size: clamp(36px, 10vw, 54px); letter-spacing: .14em;
-      color: var(--white); margin: 0 0 18px;
+      margin: 0 0 18px;
+      background: var(--gold-grad);
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent;
     }
     .start-lead { font-size: 13.5px; line-height: 2; color: var(--w-72); margin: 0 0 28px; }
     .start-hero { border: 1px solid var(--w-line); border-radius: 18px; overflow: hidden; margin-bottom: 24px; }
@@ -1120,7 +1130,7 @@
     .start-chip { font-size: 11px; color: var(--w-72); border: 1px solid var(--w-line); border-radius: var(--pill); padding: 7px 14px; white-space: nowrap; }
     .start-cta {
       display: block; width: 100%; max-width: 320px; margin: 0 auto; min-height: 54px;
-      border: none; border-radius: var(--pill); background: var(--gold); color: #14100A;
+      border: none; border-radius: var(--pill); background: var(--gold-grad); color: #14100A;
       font-size: 15px; font-weight: 700; letter-spacing: .12em; cursor: pointer;
     }
     .start-frame .quiz-legal-note { margin: 16px 0 44px; }
@@ -1344,7 +1354,7 @@
       background: var(--grad-night);
       color: var(--white);
       border: 1px solid var(--w-line);
-      border-radius: 28px;
+      border-radius: 20px;
       overflow: hidden;
       box-shadow: 0 40px 100px -30px rgba(0, 0, 0, 0.8);
       animation: riseIn .45s var(--ease-out);
@@ -1443,7 +1453,7 @@
     @media (min-width: 600px) {
       :root { --gutter: 28px; }
       .quiz-frame { margin-top: 88px; }
-      .visual-stage { margin-left: 0; margin-right: 0; border: 1px solid var(--w-line); border-radius: 28px; }
+      .visual-stage { margin-left: 0; margin-right: 0; border: 1px solid var(--w-line); border-radius: 20px; }
       .iron-master-module { margin-left: 0; margin-right: 0; }
       .im-header, .recipe-panel { padding-left: 0; padding-right: 0; }
       .iron-master-module .pr-note { margin-left: 0; margin-right: 0; }
