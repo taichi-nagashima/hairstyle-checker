@@ -1645,7 +1645,7 @@
         <!-- タブ1: YouTube実演プレビュー -->
         <div id="pane-video" class="photo-pane" role="tabpanel" aria-labelledby="tab-video">
           <button id="yt-facade" class="yt-facade" onclick="playVideo()" aria-label="完成形の実演動画を再生する">
-            <img id="yt-thumb" alt="完成形イメージ（動画サムネイル）">
+            <img id="yt-thumb" alt="完成形イメージ">
             <span class="yt-play">▶</span>
           </button>
           <iframe id="yt-iframe" class="hidden" title="解説動画（YouTube）" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
@@ -1927,6 +1927,8 @@
   };
 
   // 全6パターンのヘアスタイル・アイロン・ワックス・美容師データ
+  const HERO_IMG = { "JJ8gOOEsL3I": "assets/hero-centerPart.jpg", "CnCOdVvWx_c": "assets/hero-shadowMash.jpg", "tiXqv6Kuzec": "assets/hero-waveMash.jpg", "4j0_mfTThSw": "assets/hero-spiralMash.jpg", "vIMsB3HS8fo": "assets/hero-upBang.jpg", "n6OWG3ZcC7s": "assets/hero-mashWolf.jpg" };
+  const heroSrc = (videoId) => HERO_IMG[videoId] || `https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`;
   const stylesDB = {
     centerPart: {
       code: "STYLE #01",
@@ -2370,10 +2372,10 @@ let lastStyleName = "";
     if (stageSvg) { stageSvg.setAttribute("role", "img"); stageSvg.setAttribute("aria-label", res.name + "のアイロン軌道図"); }
     const ytThumb = document.getElementById("yt-thumb");
     ytThumb.style.visibility = "";
-    ytThumb.onerror = () => { if (!ytThumb.src.includes("hqdefault")) ytThumb.src = `https://i.ytimg.com/vi/${res.videoId}/hqdefault.jpg`; else ytThumb.style.visibility = "hidden"; };
-    ytThumb.onload = () => { if (ytThumb.naturalWidth > 0 && ytThumb.naturalWidth <= 120 && !ytThumb.src.includes("hqdefault")) ytThumb.src = `https://i.ytimg.com/vi/${res.videoId}/hqdefault.jpg`; };
-    ytThumb.src = `https://i.ytimg.com/vi/${res.videoId}/maxresdefault.jpg`;
-    ytThumb.alt = `${res.name}の完成形イメージ（動画サムネイル）`;
+    ytThumb.onerror = () => { if (!ytThumb.src.includes("ytimg")) ytThumb.src = `https://i.ytimg.com/vi/${res.videoId}/maxresdefault.jpg`; else if (!ytThumb.src.includes("hqdefault")) ytThumb.src = `https://i.ytimg.com/vi/${res.videoId}/hqdefault.jpg`; else ytThumb.style.visibility = "hidden"; };
+    ytThumb.onload = () => { if (ytThumb.src.includes("ytimg") && ytThumb.naturalWidth > 0 && ytThumb.naturalWidth <= 120 && !ytThumb.src.includes("hqdefault")) ytThumb.src = `https://i.ytimg.com/vi/${res.videoId}/hqdefault.jpg`; };
+    ytThumb.src = heroSrc(res.videoId);
+    ytThumb.alt = `${res.name}の完成形イメージ`;
     document.getElementById("yt-facade").dataset.videoId = res.videoId;
     document.getElementById("yt-facade").classList.remove("hidden");
     const ytIfr = document.getElementById("yt-iframe");
@@ -2679,7 +2681,7 @@ let lastStyleName = "";
         const s = stylesDB[key];
         return `
           <div class="catalog-card">
-            <div class="cat-svg-box"><img class="cat-thumb" src="https://i.ytimg.com/vi/${s.videoId}/maxresdefault.jpg" onload="if(this.naturalWidth>0&&this.naturalWidth<=120&&!this.src.includes('hqdefault'))this.src='https://i.ytimg.com/vi/${s.videoId}/hqdefault.jpg';" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${s.videoId}/hqdefault.jpg';" alt="${s.name}の完成形イメージ" loading="lazy"></div>
+            <div class="cat-svg-box"><img class="cat-thumb" src="${heroSrc(s.videoId)}" onload="if(this.naturalWidth>0&&this.naturalWidth<=120&&!this.src.includes('hqdefault'))this.src='https://i.ytimg.com/vi/${s.videoId}/hqdefault.jpg';" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${s.videoId}/hqdefault.jpg';" alt="${s.name}の完成形イメージ" loading="lazy"></div>
             <div>
               <span class="mono" style="font-size:10px; color:var(--heat); font-weight:700;">${s.code} / ${s.diff}</span>
               <div style="font-size:15px; font-weight:900; margin:2px 0 4px;">${s.name}</div>
@@ -2731,7 +2733,7 @@ let lastStyleName = "";
   function renderStartThumbs() {
     const box = document.getElementById("start-thumbs");
     if (!box) return;
-    box.innerHTML = Object.values(stylesDB).map(s => `<figure class="start-thumb"><img src="https://i.ytimg.com/vi/${s.videoId}/maxresdefault.jpg" onload="if(this.naturalWidth>0&&this.naturalWidth<=120&&!this.src.includes('hqdefault'))this.src='https://i.ytimg.com/vi/${s.videoId}/hqdefault.jpg';" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${s.videoId}/hqdefault.jpg';" alt="${s.name}の完成形イメージ" loading="lazy"><figcaption>${s.name}</figcaption></figure>`).join("");
+    box.innerHTML = Object.values(stylesDB).map(s => `<figure class="start-thumb"><img src="${heroSrc(s.videoId)}" onload="if(this.naturalWidth>0&&this.naturalWidth<=120&&!this.src.includes('hqdefault'))this.src='https://i.ytimg.com/vi/${s.videoId}/hqdefault.jpg';" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${s.videoId}/hqdefault.jpg';" alt="${s.name}の完成形イメージ" loading="lazy"><figcaption>${s.name}</figcaption></figure>`).join("");
   }
 
   (function () {
