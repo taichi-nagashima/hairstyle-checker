@@ -1122,7 +1122,7 @@
     }
 
     /* START SCREEN — 診断のタイトル画面 */
-    .start-frame { margin-top: 36px; text-align: center; animation: fadeIn .7s var(--ease-out); }
+    .start-frame { margin-top: 28px; text-align: center; animation: fadeIn .7s var(--ease-out); display: flex; flex-direction: column; min-height: calc(100svh - 57px); }
     .start-title {
       font-family: var(--f-display); font-weight: 200;
       font-size: clamp(36px, 10vw, 54px); letter-spacing: .14em;
@@ -1132,7 +1132,7 @@
       color: transparent;
     }
     .start-lead { font-size: 13.5px; line-height: 1.9; color: var(--w-72); margin: 0 0 20px; }
-    .start-stage { position: relative; height: min(400px, 47svh); margin: 0 calc(-1 * var(--gutter)) 0; overflow: hidden; }
+    .start-stage { position: relative; flex: 1 0 auto; height: auto; min-height: 220px; max-height: 400px; margin: 0 calc(-1 * var(--gutter)) 0; overflow: hidden; }
     .start-stage::before { content: ""; position: absolute; left: 40%; top: 50%; width: 340px; height: 340px; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(142, 166, 204, 0.26), transparent 72%); pointer-events: none; }
     .orbit { position: absolute; width: 78%; aspect-ratio: 1 / 1; left: -49%; top: 50%; margin-top: -39%; z-index: 1; transition: transform 0.9s cubic-bezier(.65, 0, .35, 1); }
     .orbit-dot { position: absolute; width: 84px; height: 84px; margin: -42px 0 0 -42px; }
@@ -1554,7 +1554,6 @@
 <div class="wrapper">
   <!-- スタート画面 -->
   <div id="start-screen" class="start-frame">
-    <p class="intro-kicker mono">KANTAN SERIES × SAIGEN SERIES</p>
     <p class="start-title">ヘアセット診断</p>
     <p class="start-lead">ヘアセットの先生・みかみ監修。<br>7つの質問に答えるだけで、あなたに合うスタイルと<br>アイロンの温度、おすすめワックスを提案します。</p>
     <div class="start-stage" id="start-stage">
