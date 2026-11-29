@@ -1223,7 +1223,9 @@
       -webkit-tap-highlight-color: transparent;
       transition: background-color .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease), transform .18s var(--ease);
     }
-    .reset-btn + .reset-btn { margin-top: 12px; }
+    .reset-btn { margin-top: 12px; }
+    .modal-close, .cat-select-btn, .karte-copy-btn { min-height: 44px; }
+    .foot-links a { display: inline-block; padding: 10px 8px; }
     #share-btn { background: var(--white); color: var(--navy); border-color: var(--white); font-weight: 500; }
     @media (hover: hover) {
       .reset-btn:hover { background: var(--white); color: var(--navy); border-color: var(--white); }
@@ -1400,7 +1402,7 @@
       <span class="brand-dot"></span>
       SAIGEN SERIES
     </div>
-    <button class="catalog-trigger mono" onclick="toggleCatalog(true)">ALL 5 STYLES ↗︎</button>
+    <button class="catalog-trigger mono" onclick="toggleCatalog(true)">ALL 5 STYLES（全5種）↗︎</button>
   </div>
 </header>
 <main>
@@ -1412,6 +1414,7 @@
       <p class="intro-kicker mono">Personal Diagnosis</p>
       <p class="intro-title">Personal Iron<br>&amp; Styling</p>
     </div>
+    <p class="quiz-legal-note" style="margin:0 0 18px; font-size:11.5px; line-height:1.7; color:var(--ink-3);">この診断の結果には製品紹介（PR）が含まれます。ご利用にあたっては<a href="legal.html#terms" style="color:var(--gold-deep);">利用規約</a>・<a href="legal.html#privacy" style="color:var(--gold-deep);">プライバシーポリシー</a>をご確認ください。</p>
     <div class="quiz-meta">
       <span id="step-counter" class="mono" aria-live="polite">QUESTION 01 / 07</span>
       <div class="step-segments" id="segments" role="progressbar" aria-label="診断の進み具合" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1">
@@ -1459,14 +1462,14 @@
       <p class="pr-note" style="margin:0 0 14px;">PR　この結果ページには、SAIGEN SERIES および KANTAN series の製品紹介が含まれます。</p>
       <div class="visual-stage">
         <div class="visual-tabs" role="tablist">
-          <button id="tab-video" class="v-tab active" role="tab" aria-selected="true" aria-controls="yt-facade" onclick="switchVisualTab('video')"><span class="v-tab-no mono">01</span><span class="v-tab-label">完成形を<wbr>動画で見る</span></button>
-          <button id="tab-diagram" class="v-tab" role="tab" aria-selected="false" aria-controls="svg-stage" onclick="switchVisualTab('diagram')"><span class="v-tab-no mono">02</span><span class="v-tab-label">作り方・<wbr>アイロン軌道図</span></button>
+          <button id="tab-video" class="v-tab active" role="tab" aria-selected="true" aria-controls="pane-video" onclick="switchVisualTab('video')"><span class="v-tab-no mono">01</span><span class="v-tab-label">完成形を<wbr>動画で見る</span></button>
+          <button id="tab-diagram" class="v-tab" role="tab" aria-selected="false" aria-controls="pane-diagram" onclick="switchVisualTab('diagram')"><span class="v-tab-no mono">02</span><span class="v-tab-label">作り方・<wbr>アイロン軌道図</span></button>
         </div>
 
         <p id="video-hero-caption" class="video-hero-caption"><strong>完成形イメージ</strong>　みかみ本人の実演です。仕上がりの質感と動きを、まず動画で確認してください。</p>
 
         <!-- タブ2: 特徴を捉えたカスタム軌道イラスト -->
-        <div id="pane-diagram" class="blueprint-pane hidden">
+        <div id="pane-diagram" class="blueprint-pane hidden" role="tabpanel" aria-labelledby="tab-diagram">
           <div id="svg-stage" class="diagram-svg-wrap"></div>
           <div class="diagram-legend">
             <span class="legend-badge"><span class="heat-dot"></span><span>赤矢印＝<wbr>アイロンを通す<wbr>軌道と方向</span></span>
@@ -1475,7 +1478,7 @@
         </div>
 
         <!-- タブ1: YouTube実演プレビュー -->
-        <div id="pane-video" class="photo-pane">
+        <div id="pane-video" class="photo-pane" role="tabpanel" aria-labelledby="tab-video">
           <button id="yt-facade" class="yt-facade" onclick="playVideo()" aria-label="完成形の実演動画を再生する">
             <img id="yt-thumb" alt="完成形イメージ（動画サムネイル）">
             <span class="yt-play">▶</span>
@@ -1506,19 +1509,19 @@
           <p class="safety-box-title">安全に使うために</p>
           <ul>
             <li>温度と手順は目安です。髪が完全に乾いた状態で使ってください。</li>
-            <li>同じ箇所に当て続けず、数秒ずつ区切って進めてください。</li>
+            <li>同じ箇所に当て続けず、1箇所につき1〜3秒を目安に区切って進めてください。</li>
             <li>煙が出る・焦げ臭いなどの異常を感じたら、すぐに使用を中止してください。</li>
             <li>根元を挟むときは、頭皮・耳・首にプレートが触れないよう注意してください（やけど防止）。</li>
             <li>ブリーチ・パーマ・縮毛矯正などで傷んだ髪は、低めの温度から試してください。</li>
             <li>スプレーはアイロンから離れた場所で使い、つけた部分にアイロンを当て直さないでください。</li>
-            <li>使用後は電源を切り、高温のプレートを燃えやすいもののそばに置かないでください。</li>
+            <li>使用後は電源を切り、プラグを抜いてください。高温のプレートが冷めてから保管し、燃えやすいもののそばには置かないでください。</li>
             <li>濡れた手で触ったり、水回りで使ったりしないでください（感電防止）。</li>
             <li>お使いの機器の取扱説明書の注意事項も、あわせて確認してください。</li>
           </ul>
           <p id="safety-beginner" class="hidden">初めての方は、まず電源を切った状態でアイロンの動きを練習してから始めるのがおすすめです。</p>
         </div>
 
-        <p class="flow-note" style="margin:14px 0 4px; font-size:12.5px; color:var(--w-72);">進め方：下地（01）をつける → 髪を完全に乾かす → アイロン → 仕上げ（02）で整える</p>
+        <p class="flow-note" style="margin:14px 0 4px; font-size:12.5px; color:var(--w-72);">進め方：下地をつける → 髪を完全に乾かす → アイロン → 仕上げで整える（使うアイテムは下の01・02のカードの通り）</p>
         <ul id="res-motion-steps" class="motion-steps"></ul>
 
         <a id="res-yt-link" href="#" target="_blank" rel="noopener" class="yt-direct-btn">
@@ -1599,7 +1602,7 @@
       </details>
     </div>
 
-    <button class="reset-btn en" id="share-btn" onclick="shareResult()">SHARE RESULT ↗</button>
+    <button class="reset-btn" id="share-btn" onclick="shareResult()">結果をシェア ↗</button>
     <button class="reset-btn hidden" id="back-diag-btn" onclick="backToDiagnosis()">← 自分の診断結果に戻る</button>
     <button class="reset-btn en" onclick="restartQuiz()">← DIAGNOSE AGAIN</button>
   </div>
@@ -1647,13 +1650,13 @@
         <!-- アイロン軌道1：横から内巻き -->
         <path d="M94 64 C102 46, 120 37, 140 41" stroke="#d95338" stroke-width="2.5" fill="none"/>
         <polygon points="146,42 136,36 137,47" fill="#d95338"/>
-        <text x="112" y="26" fill="#d95338" font-size="9" font-weight="bold">① 太めの束を横から内巻き</text>
+        <text x="112" y="26" fill="#d95338" font-size="10" font-weight="bold">① 太めの束を横から内巻き</text>
         <!-- アイロン軌道2：S字リバース毛流れ -->
         <path d="M88 85 C65 95, 52 115, 42 130" stroke="#d95338" stroke-width="2.5"/>
         <polygon points="39,134 41,124 49,129" fill="#d95338"/>
         <path d="M152 85 C175 95, 188 115, 198 130" stroke="#d95338" stroke-width="2.5"/>
         <polygon points="201,134 191,129 199,124" fill="#d95338"/>
-        <text x="18" y="152" fill="#e4e4e7" font-size="9" font-weight="bold">② 前に引いて後ろへ流す</text>
+        <text x="18" y="152" fill="#e4e4e7" font-size="10" font-weight="bold">② 前に引いて後ろへ流す</text>
       </svg>`,
 
     shadowMash: `
@@ -1670,7 +1673,7 @@
         <polygon points="80,96 87,90 88,99" fill="#d95338"/>
         <path d="M135 65 Q145 92 158 95" stroke="#d95338" stroke-width="2.2" fill="none"/>
         <polygon points="162,96 154,99 155,90" fill="#d95338"/>
-        <text x="58" y="25" fill="#d95338" font-size="9" font-weight="bold">中間から軽く「外ハネ」＋散らす</text>
+        <text x="58" y="25" fill="#d95338" font-size="10" font-weight="bold">中間から軽く「外ハネ」＋散らす</text>
       </svg>`,
 
     waveMash: `
@@ -1685,7 +1688,7 @@
         <polygon points="109,136 112,127 119,133" fill="#d95338"/>
         <path d="M158 52 C144 65, 170 80, 152 95 C138 108, 162 120, 148 132" stroke="#d95338" stroke-width="2.5" fill="none"/>
         <polygon points="145,136 148,127 155,133" fill="#d95338"/>
-        <text x="58" y="25" fill="#d95338" font-size="9" font-weight="bold">「内・外・内・外」の交互ウェーブ軌道</text>
+        <text x="58" y="25" fill="#d95338" font-size="10" font-weight="bold">「内・外・内・外」の交互ウェーブ軌道</text>
       </svg>`,
 
     spiralMash: `
@@ -1702,7 +1705,7 @@
         <circle cx="74" cy="72" r="3" fill="#c9b99a"/>
         <circle cx="115" cy="72" r="3" fill="#c9b99a"/>
         <circle cx="155" cy="72" r="3" fill="#c9b99a"/>
-        <text x="48" y="25" fill="#d95338" font-size="9" font-weight="bold">アイロンを縦に挟み、倒しながら抜く</text>
+        <text x="48" y="25" fill="#d95338" font-size="10" font-weight="bold">アイロンを縦に挟み、倒しながら抜く</text>
       </svg>`,
 
     upBang: `
@@ -1717,7 +1720,7 @@
         <polygon points="120,13 115,22 125,22" fill="#d95338"/>
         <path d="M135 72 L142 22" stroke="#d95338" stroke-width="2.5"/>
         <polygon points="143,17 137,25 147,26" fill="#d95338"/>
-        <text x="52" y="135" fill="#d95338" font-size="9" font-weight="bold">前髪根元を90°垂直に立ち上げて熱固定</text>
+        <text x="52" y="135" fill="#d95338" font-size="10" font-weight="bold">前髪根元を90°垂直に立ち上げて熱固定</text>
       </svg>`
   };
 
@@ -1734,7 +1737,7 @@
       videoId: "JJ8gOOEsL3I",
       videoUrl: "https://youtu.be/JJ8gOOEsL3I",
       steps: [
-        "根元から濡らし、眉頭の延長線を目安に分け目を作る。ドライヤーで分け目から乾かし、毛先が後ろへ流れるベースを作る（形は冷める時につくので、流したい方向に向けたまま冷ます）",
+        "根元から濡らし、{base}をなじませてから、眉頭の延長線を目安に分け目を作る。ドライヤーで分け目から乾かし、毛先が後ろへ流れるベースを作る（形は冷める時につくので、流したい方向に向けたまま冷ます）",
         "アイロンは太めの束を取り、横から内巻きで少し斜めに挟む。中間あたりから挟んで前に持っていくと、毛流れが後ろへ流れる。下の段から、表面だけでなく段ごとに取る",
         "冷める時に後ろへ流れるよう手で整える。仕上げは{main}を少量。つけすぎると清潔感が下がるので少量で"
       ],
@@ -1753,8 +1756,8 @@
       videoId: "CnCOdVvWx_c",
       videoUrl: "https://youtu.be/CnCOdVvWx_c",
       steps: [
-        "乾いた髪を手でスライスしてダッカールで止め、下の段から始める（上から入れると下の段に届かずムラになる）",
-        "根元から引きながら、毛先だけをすっと外へ散らす。グリッと曲げず、引く程度で。冷める時に形がつくので、冷める時にしっかり散らす",
+        "{base}を全体になじませ、完全に乾かしてから始める。乾いた髪を手でスライスしてダッカールで止め、下の段から始める（上から入れると下の段に届かずムラになる）",
+        "頭皮から少し離して根元から引きながら、毛先だけをすっと外へ散らす。グリッと曲げず、引く程度で。冷める時に形がつくので、冷める時にしっかり散らす",
         "上の段は中間で軽く曲げて散らすと、毛先がいろいろな方向に動いて空気感が出る。前髪は強く巻くと戻せないので、毛先だけ軽く外ハネに",
         "仕上げは{main}を少量とり、毛先を中心に散らすようになじませる。つけすぎると重くなるので、少量から足していく"
       ],
@@ -1773,7 +1776,7 @@
       videoId: "tiXqv6Kuzec",
       videoUrl: "https://youtu.be/tiXqv6Kuzec",
       steps: [
-        "ドライヤーで土台を作った状態から始める。まず前髪のくせを、力を入れず軽くスッと伸ばす（くせが強い人はここをしっかり伸ばす）",
+        "{base}をなじませ、ドライヤーで土台を作った状態から始める。まず前髪のくせを、力を入れず軽くスッと伸ばす（くせが強い人はここをしっかり伸ばす）",
         "アイロンを横に持ち、ダッカールで下の段から取りながら、頭皮から少し離した根元から「内・外・内・外」と手首を回して毛先へ進む（横波打ち）。波の回数は長さに合わせて3〜5回、2段目は最後を「外」で終わらせる",
         "入れたカールは手でほぐしてしっかり散らす（散らさないと形が決まらない）。仕上げは{main}を後ろ→前の順に、握る・揉むように馴染ませ、出っ張る部分を潰して、ひし形のシルエットを意識して整える"
       ],
@@ -1792,7 +1795,7 @@
       videoId: "4j0_mfTThSw",
       videoUrl: "https://youtu.be/4j0_mfTThSw",
       steps: [
-        "ダッカールで分け取り、アイロンを縦に入れて、頭皮から少し離して根元を挟み、そのままスーッと倒す。力を入れすぎないのが大事（強く曲げると螺旋状に固まって扱いづらくなる）",
+        "{base}をなじませ、完全に乾かしてから始める。ダッカールで分け取り、アイロンを縦に入れて、頭皮から少し離して根元を挟み、そのままスーッと倒す。力を入れすぎないのが大事（強く曲げると螺旋状に固まって扱いづらくなる）",
         "手首を返しながら毛先に向かって抜いていく。次の束は逆方向に倒し、前・後ろへ交互に倒していく（左右交互の動き）。スパイラルは1回通せば完結するので、緩く入れることを意識する",
         "前髪は根元から入れると上がりすぎるので、中間・毛先あたりから入れる。仕上げは{main}（マット系ワックス）を揉み込んでカールを立たせ、スプレーもマット系で仕上げる（ツヤ系はワンカールが消えやすい）"
       ],
@@ -1807,14 +1810,14 @@
       diff: "★☆☆",
       time: "3 MIN",
       desc: "前髪を立ち上げておでこを見せることで、誠実さ・男らしさ・清潔感を高めるショートスタイル。オンオフ問わず取り入れやすい印象です。",
-      ironTitle: "崩れない「前髪90度立ち上げ」",
+      ironTitle: "崩れにくい「前髪90度立ち上げ」",
       videoId: "vIMsB3HS8fo",
       videoUrl: "https://youtu.be/vIMsB3HS8fo",
       steps: [
         "根元から濡らし、眉頭の延長線を目安に分け目（6:4が目安）を作る。ドライヤー前に{base}を中間・毛先につける",
         "分け目だけ先に乾かして固定する。次に4本指（グッドの手）で前髪を包んで90度上に持ち上げ、ドライヤーを当てて冷めるまで待つ",
         "アイロンを縦に入れ、頭皮から少し離して前髪の根元に熱を当て、冷ます。2段目も同じようにすると、上の段の重みで潰れにくくなる",
-        "ワックスは分け目から、根元にグッと押し込むようにつける。仕上げのスプレーは直接かけず、手になじませてから根元だけにつける（直接かけると頭皮の負担になるため）"
+        "仕上げの{main}は分け目から、根元にグッと押し込むようにつける。仕上げのスプレーは直接かけず、手になじませてから根元だけにつける（直接かけると頭皮の負担になるため）"
       ],
       mainWax: { name: "コンクリ", desc: "シリーズ最強のセット力のクレイワックス。立ち上げた前髪をしっかりキープします。", url: "https://kantanseries.com/concre/" },
       subWax: { name: "かちっと", desc: "仕上げに吹くキープスプレー。作った質感をそのまま活かしてキープします。", url: "https://kantanseries.com/kachitto/" },
@@ -1900,7 +1903,7 @@
       key: "damage",
       grid: false,
       options: [
-        { label: "ブリーチあり", desc: "ブリーチをしたことがある（現在の髪に残っている）", value: "bleach" },
+        { label: "ブリーチあり", desc: "ブリーチをしたことがある（現在の髪に残っている）。パーマ・縮毛矯正との併用もこちら", value: "bleach" },
         { label: "カラーのみ", desc: "ブリーチ・パーマ・縮毛矯正はなし。カラーはしている", value: "color" },
         { label: "パーマ・縮毛矯正", desc: "パーマや縮毛矯正をしている（カラーとの併用はこちら）", value: "perm" },
         { label: "なし", desc: "カラー・ブリーチ・パーマなどはしていない", value: "none" }
@@ -1936,6 +1939,10 @@
     document.getElementById("step-counter").textContent = `QUESTION 0${currentStep + 1} / 0${questions.length}`;
     document.getElementById("q-cat").textContent = q.cat;
     document.getElementById("q-title").textContent = q.title;
+    document.querySelector(".quiz-intro").style.display = currentStep === 0 ? "" : "none";
+    const qTitleEl = document.getElementById("q-title");
+    qTitleEl.setAttribute("tabindex", "-1");
+    qTitleEl.focus({ preventScroll: true });
 
     const segWrap = document.getElementById("segments");
     segWrap.innerHTML = questions.map((_, i) => `<span class="seg${i <= currentStep ? " active" : ""}"></span>`).join("");
@@ -1950,6 +1957,7 @@
       const btn = document.createElement("button");
       btn.className = "opt-card";
       if (touchedSteps.has(q.key) && answers[q.key] && answers[q.key].value === opt.value) btn.classList.add("selected");
+      btn.setAttribute("aria-pressed", btn.classList.contains("selected") ? "true" : "false");
       btn.innerHTML = `
         ${opt.svg || ""}
         <div>
@@ -1957,6 +1965,7 @@
           <div class="opt-desc">${opt.desc}</div>
         </div>
       `;
+      btn.querySelectorAll("svg").forEach(svg => svg.setAttribute("aria-hidden", "true"));
       btn.onclick = () => {
         touchedSteps.add(q.key);
         answers[q.key] = opt;
@@ -2115,12 +2124,15 @@ let lastStyleName = "";
     document.getElementById("res-en").textContent = res.en;
     document.getElementById("res-name").textContent = res.name;
     document.getElementById("spec-diff").textContent = res.diff;
+    document.getElementById("spec-diff").setAttribute("aria-label", "難易度：" + (res.diff === "★☆☆" ? "低め" : res.diff === "★★☆" ? "中くらい" : "高め"));
     document.getElementById("spec-temp").textContent = personal? tempInfo.temp: "—";
     document.getElementById("spec-time").textContent = res.time;
     document.getElementById("res-desc").textContent = res.desc;
 
     // ビジュアル（SVG図解＆YouTube埋め込み）
     document.getElementById("svg-stage").innerHTML = styleSVGs[styleKey];
+    const stageSvg = document.querySelector("#svg-stage svg");
+    if (stageSvg) { stageSvg.setAttribute("role", "img"); stageSvg.setAttribute("aria-label", res.name + "のアイロン軌道図"); }
     const ytThumb = document.getElementById("yt-thumb");
     ytThumb.style.visibility = "";
     ytThumb.onerror = () => { if (!ytThumb.src.includes("hqdefault")) ytThumb.src = `https://i.ytimg.com/vi/${res.videoId}/hqdefault.jpg`; else ytThumb.style.visibility = "hidden"; };
@@ -2170,9 +2182,11 @@ let lastStyleName = "";
             : `温度について：${tempInfo.capReason}が、あなたの髪質の基本温度（${tempInfo.base}°C）の方が低いため、そちらを採用しています。必要以上に温度を上げないでください。`);
         }
       }
+      notes.push("温度は目安です。10°C刻みのアイロンでは、最も近い温度に合わせてください（SAIGEN SERIESのアイロンは5°C刻みで設定できます）。");
       const needsCare = answers.damage.value!== "none" || answers.curl.value === "strong";
+      const careWhy = answers.damage.value!== "none" && answers.curl.value === "strong" ? "ダメージ歴・くせに合わせて" : answers.damage.value!== "none" ? "ダメージ歴に合わせて" : "くせに合わせて";
       notes.push(needsCare
-        ? "下地は、ダメージ歴・くせに合わせて「さらけあ（ヘアミルク）」を選びました。"
+        ? `下地は、${careWhy}「さらけあ（ヘアミルク）」を選びました。`
         : "下地は、軽い仕上がりの「さらつや（ヘアオイル）」を選びました。");
       if (answers.curl.value === "slight" && answers.damage.value === "none") {
         notes.push("少しうねりのある髪質なので、下地でうねりを整えてからアイロンを入れると、形が安定します。");
@@ -2183,7 +2197,7 @@ let lastStyleName = "";
           : "直毛は跡がつきにくいので、各カールは冷めるまで形をキープしてから離すと、持ちがよくなります。");
       }
       if (answers.thickness.value === "soft" && res.mainWax.name!== "コンクリ") {
-        notes.push("軟毛でボリュームが出にくい場合は、メインの代わりに「コンクリ」（軟毛でも束感・ボリュームが出せるクレイワックス）も選択肢になります。");
+        notes.push("軟毛でボリュームが出にくい場合は、メインの代わりに「コンクリ」（KANTAN seriesのクレイワックス。軟毛でも束感・ボリュームが出せます）も選択肢になります。");
       }
     }
     if (notes.length) {
@@ -2275,6 +2289,8 @@ let lastStyleName = "";
   function switchVisualTab(mode) {
     document.getElementById("tab-video").setAttribute("aria-selected", String(mode === "video"));
     document.getElementById("tab-diagram").setAttribute("aria-selected", String(mode === "diagram"));
+    document.getElementById("tab-video").tabIndex = mode === "video" ? 0 : -1;
+    document.getElementById("tab-diagram").tabIndex = mode === "diagram" ? 0 : -1;
     const isDiagram = (mode === 'diagram');
     document.getElementById("tab-diagram").classList.toggle("active", isDiagram);
     document.getElementById("tab-video").classList.toggle("active", !isDiagram);
@@ -2284,7 +2300,7 @@ let lastStyleName = "";
     if (isDiagram) {
       const f = document.getElementById("yt-iframe");
       if (f && f.contentWindow) {
-        try { f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', "*"); } catch (e) {}
+        try { f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', "https://www.youtube-nocookie.com"); } catch (e) {}
       }
     }
   }
@@ -2293,14 +2309,13 @@ let lastStyleName = "";
     if (currentStep > 0) {
       currentStep--;
       renderQuestion();
-      window.scrollTo({ top: 0, behavior: "smooth" });
     }
   }
 
   function shareResult() {
     const url = location.href;
     const b = document.getElementById("share-btn");
-    const feedback = (msg) => { b.textContent = msg; setTimeout(() => { b.textContent = "SHARE RESULT ↗"; }, 2000); };
+    const feedback = (msg) => { b.textContent = msg; setTimeout(() => { b.textContent = "結果をシェア ↗"; }, 2000); };
     if (navigator.share) {
       navigator.share({ title: document.title, text: `私の診断結果は「${lastStyleName}」でした`, url }).catch((err) => {
         if (err && err.name === "AbortError") return;
@@ -2389,10 +2404,28 @@ let lastStyleName = "";
     } else if (!wasHidden && window._lastFocus && window._lastFocus.focus) {
       window._lastFocus.focus();
     }
+    try {
+      const bgEls = [document.querySelector("main"), document.querySelector("header"), document.querySelector("footer")];
+      bgEls.forEach(el => { if (el) el.inert = show; });
+    } catch (e) {}
+    if (show) {
+      modal._trapHandler = (e) => {
+        if (e.key !== "Tab") return;
+        const f = Array.from(modal.querySelectorAll("button, a[href]"));
+        if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      };
+      document.addEventListener("keydown", modal._trapHandler);
+    } else if (modal._trapHandler) {
+      document.removeEventListener("keydown", modal._trapHandler);
+      modal._trapHandler = null;
+    }
     document.body.style.overflow = show ? "hidden" : "";
     if (show) {
       const ifr2 = document.getElementById("yt-iframe");
-      try { if (ifr2 && ifr2.contentWindow && ifr2.src) ifr2.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', "*"); } catch (e) {}
+      try { if (ifr2 && ifr2.contentWindow && ifr2.src) ifr2.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', "https://www.youtube-nocookie.com"); } catch (e) {}
     }
     if (show) {
       const list = document.getElementById("catalog-list");
@@ -2405,7 +2438,7 @@ let lastStyleName = "";
               <span class="mono" style="font-size:10px; color:var(--heat); font-weight:700;">${s.code} / ${s.diff}</span>
               <div style="font-size:15px; font-weight:900; margin:2px 0 4px;">${s.name}</div>
               <p style="font-size:11px; color:var(--ink-sub); line-height:1.4;">優先操作：${s.ironTitle}</p>
-              <button class="cat-select-btn" onclick="toggleCatalog(false); renderResultByKey('${key}', true);">このスタイルを見る →</button>
+              <button type="button" class="cat-select-btn" onclick="toggleCatalog(false); renderResultByKey('${key}', true);">このスタイルを見る →</button>
             </div>
           </div>
         `;
