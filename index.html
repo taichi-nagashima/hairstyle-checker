@@ -211,6 +211,7 @@
       padding: 10px 8px 10px 4px;
       margin-left: -4px;
     }
+    .brand-logo-img { height: 19px; width: auto; display: block; }
     .brand-dot {
       width: 6px;
       height: 6px;
@@ -1121,17 +1122,17 @@
     }
 
     /* START SCREEN — 診断のタイトル画面 */
-    .start-frame { margin-top: 64px; text-align: center; animation: fadeIn .7s var(--ease-out); }
+    .start-frame { margin-top: 36px; text-align: center; animation: fadeIn .7s var(--ease-out); }
     .start-title {
       font-family: var(--f-display); font-weight: 200;
       font-size: clamp(36px, 10vw, 54px); letter-spacing: .14em;
-      margin: 0 0 18px;
+      margin: 0 0 12px;
       background: var(--gold-grad);
       -webkit-background-clip: text; background-clip: text;
       color: transparent;
     }
-    .start-lead { font-size: 13.5px; line-height: 2; color: var(--w-72); margin: 0 0 28px; }
-    .start-stage { position: relative; height: 400px; margin: 6px calc(-1 * var(--gutter)) 0; overflow: hidden; }
+    .start-lead { font-size: 13.5px; line-height: 1.9; color: var(--w-72); margin: 0 0 20px; }
+    .start-stage { position: relative; height: min(400px, 47svh); margin: 0 calc(-1 * var(--gutter)) 0; overflow: hidden; }
     .start-stage::before { content: ""; position: absolute; left: 40%; top: 50%; width: 340px; height: 340px; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(142, 166, 204, 0.26), transparent 72%); pointer-events: none; }
     .orbit { position: absolute; width: 78%; aspect-ratio: 1 / 1; left: -49%; top: 50%; margin-top: -39%; z-index: 1; transition: transform 0.9s cubic-bezier(.65, 0, .35, 1); }
     .orbit-dot { position: absolute; width: 84px; height: 84px; margin: -42px 0 0 -42px; }
@@ -1141,11 +1142,11 @@
     .stage-cross { position: absolute; left: 47.5%; top: 50%; transform: translate(-50%, -50%); font-family: var(--f-label); font-size: 40px; font-weight: 500; line-height: 1; background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; z-index: 3; }
     .start-iron { position: absolute; right: 1%; top: 50%; width: 45%; max-width: 250px; height: auto; transform: translateY(-50%); filter: drop-shadow(0 22px 26px rgba(0, 0, 0, 0.50)); animation: ironFloat 6s ease-in-out infinite alternate; z-index: 2; }
     @keyframes ironFloat { from { margin-top: 0; } to { margin-top: -7px; } }
-    .start-stage-caption { color: var(--w-72); font-size: 11.5px; line-height: 1.6; text-align: center; margin: 10px 0 24px; }
+    .start-stage-caption { color: var(--w-72); font-size: 11.5px; line-height: 1.6; text-align: center; margin: 8px 0 18px; }
     @media (prefers-reduced-motion: reduce) {
       .orbit, .orbit-dot-in, .start-iron { animation: none; transition: none; }
     }
-    .start-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 28px; }
+    .start-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 22px; }
     .start-chip { font-size: 11px; color: var(--w-72); border: 1px solid var(--w-line); border-radius: var(--pill); padding: 7px 14px; white-space: nowrap; }
     .start-cta {
       display: block; width: 100%; max-width: 320px; margin: 0 auto; min-height: 54px;
@@ -1542,7 +1543,7 @@
 <header class="topbar">
   <div class="topbar-inner">
     <button type="button" class="brand-logo en" onclick="goHome()" aria-label="トップ（スタート画面）に戻る">
-      <span class="brand-dot"></span>
+      <img class="brand-logo-img" src="saigen-logo-mark.png" alt="">
       SAIGEN SERIES
     </button>
     <button class="catalog-trigger mono" onclick="toggleCatalog(true)">ALL 6 STYLES（全6種）↗︎</button>
