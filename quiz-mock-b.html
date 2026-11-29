@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#050914">
+  <title>診断画面モック B案｜SAIGEN SERIES（Architectural Spec）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================================
+       SAIGEN SERIES — Quiz Screen Redesign Proposal B
+       Concept: "Architectural Spec Plate"
+       ・saigenseries.com/shop/pages/product (saigen.css) 直系の設計語彙
+       ・漆黒＋コバルト光 / 角丸0の構造体×ピル型行動ボタン / Features 01式金帯
+       ・スレート金属プレート × 選択時の純白高コントラスト反転
+       ========================================================= */
+    :root {
+      /* index.html 共通変数 */
+      --navy: #0A1430;
+      --navy-2: #0F1E48;
+      --navy-3: #17295E;
+      --night: #050914;
+      --black: #000000;
+      --metal: #8EA6CC;           /* 製品のメタリックブルー（SAIGEN --c-blue-light） */
+      --cobalt: #0B3A8F;          /* SAIGEN 公式 --c-blue（ホバー・インタラクション） */
+
+      --gold: #C6A15B;
+      --gold-grad: linear-gradient(170deg, #FBE7A6 0%, #E9C36F 38%, #C3943F 62%, #F1D58B 100%);
+      --gold-flat: linear-gradient(90deg, #B88A37 0%, #F3DC93 50%, #C39443 100%);
+      --gold-soft: #DCC08A;
+      --gold-deep: #7C5E27;       /* 白地の上の金（可読性確保） */
+
+      --white: #FFFFFF;
+      --w-90: rgba(255, 255, 255, 0.90);
+      --w-72: rgba(255, 255, 255, 0.72);
+      --w-56: rgba(255, 255, 255, 0.56);
+      --w-40: rgba(255, 255, 255, 0.58);
+      --w-line: rgba(255, 255, 255, 0.11);
+      --w-line-strong: rgba(255, 255, 255, 0.28);
+
+      --ink: #191919;
+      --ink-2: #3F3F3F;
+      --ink-3: #5F5F5F;
+
+      --f-sans: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic UI", "Yu Gothic", YuGothic, Meiryo, sans-serif;
+      --f-label: "Jost", "Futura PT", Futura, "Avenir Next", "Helvetica Neue", var(--f-sans);
+      --f-display: "Jost", "Futura PT", Futura, "Avenir Next", "Helvetica Neue", var(--f-sans);
+
+      --gutter: 20px;
+      --pill: 999px;
+      --ease: cubic-bezier(.22, 1, .36, 1);
+      --ease-out: cubic-bezier(.16, 1, .3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      background: var(--black);
+      overflow-x: clip;
+    }
+
+    body {
+      position: relative;
+      min-height: 100svh;
+      font-family: var(--f-sans);
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--white);
+      background: transparent;
+      line-height: 1.85;
+      letter-spacing: 0.05em;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      -webkit-tap-highlight-color: transparent;
+      padding-bottom: calc(80px + env(safe-area-inset-bottom));
+      line-break: strict;
+      overflow-wrap: break-word;
+      text-wrap: pretty;
+    }
+
+    /* 背景：SAIGEN公式 .bg-fixed 準拠の「純黒 × コバルト濃紺の深光」（紫・ピンクなし） */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(80% 48% at 92% -4%, rgba(44, 74, 134, 0.42) 0%, rgba(10, 22, 70, 0.22) 44%, transparent 72%),
+        radial-gradient(75% 46% at 0% 98%, rgba(11, 58, 143, 0.24) 0%, rgba(10, 20, 48, 0.12) 48%, transparent 72%),
+        linear-gradient(180deg, #070E22 0%, #03060F 44%, var(--black) 100%);
+    }
+
+    .q-heading, .opt-title, .opt-desc {
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    @supports (word-break: auto-phrase) {
+      .q-heading, .opt-title, .opt-desc {
+        word-break: auto-phrase;
+      }
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      -webkit-appearance: none;
+      appearance: none;
+      touch-action: manipulation;
+    }
+    :focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.9);
+    }
+
+    .mono {
+      font-family: var(--f-label);
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    /* ---------- Top bar (index.html 互換) ---------- */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.74);
+      backdrop-filter: saturate(1.1) blur(16px);
+      -webkit-backdrop-filter: saturate(1.1) blur(16px);
+      border-bottom: 1px solid var(--w-line);
+      padding-top: env(safe-area-inset-top);
+    }
+    .topbar-inner {
+      max-width: 560px;
+      margin: 0 auto;
+      height: 62px;
+      padding: 0 var(--gutter);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-family: var(--f-label);
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.34em;
+      color: var(--white);
+      white-space: nowrap;
+      text-transform: uppercase;
+    }
+    .brand-emblem {
+      width: 24px;
+      height: 15px;
+      display: block;
+      flex-shrink: 0;
+    }
+    .catalog-trigger {
+      background: transparent;
+      border: 1px solid var(--w-line-strong);
+      border-radius: var(--pill);
+      color: var(--w-90);
+      font-family: var(--f-label);
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      padding: 8px 14px 7px;
+      white-space: nowrap;
+      cursor: default;
+      opacity: 0.85;
+    }
+
+    /* ---------- Main Wrapper ---------- */
+    .wrapper {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+    }
+
+    /* モック説明バー */
+    .mock-note {
+      margin-top: 24px;
+      padding: 12px 14px;
+      border-left: 2px solid var(--gold);
+      background: rgba(255, 255, 255, 0.03);
+      border-top: 1px solid var(--w-line);
+      border-right: 1px solid var(--w-line);
+      border-bottom: 1px solid var(--w-line);
+      font-size: 11.5px;
+      line-height: 1.75;
+      color: var(--w-72);
+    }
+    .mock-note strong {
+      font-family: var(--f-label);
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--gold-soft);
+      margin-right: 8px;
+    }
+
+    /* 2問間のプレビュー区切り（本番では1問ずつ表示） */
+    .mock-divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 68px 0 0;
+      font-family: var(--f-label);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      color: var(--w-56);
+      text-transform: uppercase;
+    }
+    .mock-divider::before,
+    .mock-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--w-line);
+    }
+
+    /* ---------- Quiz Frame (Plan B) ---------- */
+    .quiz-frame {
+      margin-top: 44px;
+    }
+
+    /* 上部メタ：Features 01 直系の角丸0メタリック金帯 ＋ 近接分母 ＋ 右寄せカテゴリ */
+    .quiz-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+    }
+    .quiz-step-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+    .q-num-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px 3px;
+      border-radius: 0;                /* SAIGEN .feature__label 準拠：角丸0 */
+      background: var(--gold-flat);    /* 90度メタリックゴールド帯 */
+      color: var(--ink);
+      font-family: var(--f-label);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      line-height: 1.3;
+    }
+    .q-total {
+      font-family: var(--f-label);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      color: var(--w-56);
+    }
+    .q-category {
+      font-family: var(--f-label);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--metal);             /* SAIGEN 製品のメタリックブルー */
+      white-space: nowrap;
+    }
+
+    /* 進捗インジケーター：全幅7分割・角丸0の精密ゲージ */
+    .step-segments {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      margin-top: 14px;
+    }
+    .seg {
+      height: 2px;
+      border-radius: 0;
+      background: rgba(255, 255, 255, 0.14);
+      transition: background-color 0.35s var(--ease), opacity 0.35s var(--ease);
+    }
+    .seg.done {
+      background: var(--gold-flat);
+      opacity: 0.52;
+    }
+    .seg.active {
+      background: var(--gold-flat);
+      opacity: 1;
+    }
+
+    /* 質問見出し */
+    .quiz-body {
+      padding: 36px 0 4px;
+    }
+    .q-heading {
+      font-size: clamp(21px, 5.8vw, 26px);
+      font-weight: 500;
+      line-height: 1.58;
+      letter-spacing: 0.06em;
+      font-feature-settings: "palt";
+      text-wrap: balance;
+      color: var(--white);
+      margin-bottom: 28px;
+    }
+
+    /* ---------- Options Common: Machined Slate Plate ---------- */
+    .opt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .opt-list.grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .opt-card {
+      position: relative;
+      width: 100%;
+      border-radius: 0;                /* 構造体は完全な直角 */
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: linear-gradient(
+        108deg,
+        rgba(24, 38, 76, 0.72) 0%,
+        rgba(11, 16, 30, 0.88) 54%,
+        rgba(6, 8, 14, 0.96) 100%
+      );
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      color: var(--white);
+      text-align: left;
+      cursor: pointer;
+      -webkit-user-select: none;
+      user-select: none;
+      transition:
+        background-color 0.24s var(--ease),
+        border-color 0.24s var(--ease),
+        color 0.24s var(--ease),
+        transform 0.16s var(--ease);
+    }
+    /* 選択時のメタリックゴールド帯（リスト：左端4px、グリッド：上端3px。枠線とツライチ） */
+    .opt-card::before {
+      content: "";
+      position: absolute;
+      left: -1px;
+      top: -1px;
+      bottom: -1px;
+      width: 4px;
+      background: var(--gold-grad);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s var(--ease);
+    }
+
+    /* List Layout */
+    .opt-list:not(.grid-2) .opt-card {
+      display: grid;
+      grid-template-columns: 44px 1fr 28px;
+      align-items: center;
+      gap: 14px;
+      min-height: 78px;
+      padding: 18px 18px 18px 16px;
+    }
+    .opt-list:not(.grid-2) .opt-num {
+      align-self: stretch;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-right: 10px;
+      border-right: 1px solid rgba(255, 255, 255, 0.10);
+      font-family: var(--f-label);
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--metal);
+      transition: color 0.24s var(--ease), border-color 0.24s var(--ease);
+    }
+
+    .opt-body {
+      min-width: 0;
+    }
+    .opt-title {
+      display: block;
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.5;
+      letter-spacing: 0.04em;
+      color: var(--white);
+      transition: color 0.24s var(--ease);
+    }
+    .opt-desc {
+      display: block;
+      margin-top: 4px;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.7;
+      letter-spacing: 0.03em;
+      color: rgba(255, 255, 255, 0.62);
+      transition: color 0.24s var(--ease);
+    }
+
+    /* 右端：SAIGEN .btn__arrow 由来の正円アクションアイコン */
+    .opt-arrow {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      display: grid;
+      place-items: center;
+      color: var(--w-72);
+      flex-shrink: 0;
+      transition:
+        background-color 0.24s var(--ease),
+        border-color 0.24s var(--ease),
+        color 0.24s var(--ease),
+        transform 0.24s var(--ease);
+    }
+    .opt-arrow svg,
+    .opt-status svg {
+      width: 12px;
+      height: 12px;
+      display: block;
+    }
+    .opt-arrow .ico-check,
+    .opt-status .ico-check {
+      display: none;
+    }
+
+    /* Hover (未選択時)：SAIGEN公式のコバルトブルー点灯 */
+    @media (hover: hover) {
+      .opt-card:not(.selected):hover {
+        border-color: rgba(142, 166, 204, 0.48);
+        background: linear-gradient(
+          108deg,
+          rgba(32, 54, 108, 0.80) 0%,
+          rgba(14, 22, 46, 0.92) 56%,
+          rgba(7, 10, 20, 0.96) 100%
+        );
+      }
+      .opt-card:not(.selected):hover .opt-num {
+        color: var(--white);
+      }
+      .opt-card:not(.selected):hover .opt-arrow {
+        background: var(--cobalt);
+        border-color: var(--cobalt);
+        color: var(--white);
+        transform: translateX(2px);
+      }
+      .opt-card:not(.selected):hover .opt-status {
+        border-color: var(--metal);
+      }
+    }
+    .opt-card:active {
+      transform: scale(0.992);
+    }
+
+    /* ---------- Selected State: SAIGEN 純白高コントラスト反転 ---------- */
+    .opt-card.selected {
+      background: var(--white);
+      border-color: var(--white);
+      color: var(--ink);
+      box-shadow: 0 18px 36px -22px rgba(0, 0, 0, 0.92);
+    }
+    .opt-card.selected::before {
+      opacity: 1;
+    }
+    .opt-list:not(.grid-2) .opt-card.selected .opt-num {
+      color: var(--gold-deep);
+      font-weight: 600;
+      border-right-color: rgba(25, 25, 25, 0.12);
+    }
+    .opt-card.selected .opt-title {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .opt-card.selected .opt-desc {
+      color: var(--ink-2);
+    }
+    .opt-card.selected .opt-arrow {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--white);
+    }
+    .opt-card.selected .opt-arrow .ico-arrow {
+      display: none;
+    }
+    .opt-card.selected .opt-arrow .ico-check {
+      display: block;
+    }
+
+    /* ---------- Grid Variant (Q1: FACE ARCHITECTURE) ---------- */
+    .grid-2 .opt-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 184px;
+      padding: 14px 16px 18px;
+      background: linear-gradient(
+        142deg,
+        rgba(24, 38, 76, 0.72) 0%,
+        rgba(11, 16, 30, 0.88) 54%,
+        rgba(6, 8, 14, 0.96) 100%
+      );
+    }
+    .grid-2 .opt-card::before {
+      /* グリッドタイルは上端に3pxの水平メタリック金帯（枠線とツライチ） */
+      left: -1px;
+      right: -1px;
+      top: -1px;
+      bottom: auto;
+      width: auto;
+      height: 3px;
+      background: var(--gold-flat);
+    }
+    .grid-2 .opt-card.selected {
+      background: var(--white);
+    }
+
+    .grid-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      transition: border-color 0.24s var(--ease);
+    }
+    .grid-2 .opt-num {
+      font-family: var(--f-label);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: var(--metal);
+      transition: color 0.24s var(--ease);
+    }
+    .opt-status {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      display: grid;
+      place-items: center;
+      color: transparent;
+      transition: background-color 0.24s var(--ease), border-color 0.24s var(--ease), color 0.24s var(--ease);
+    }
+    .grid-2 .opt-card.selected .grid-head {
+      border-bottom-color: rgba(25, 25, 25, 0.10);
+    }
+    .grid-2 .opt-card.selected .opt-num {
+      color: var(--gold-deep);
+      font-weight: 600;
+    }
+    .grid-2 .opt-card.selected .opt-status {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--white);
+    }
+    .grid-2 .opt-card.selected .opt-status .ico-check {
+      display: block;
+    }
+
+    /* 建築図面ステージ（SAIGEN ABOUT の角度図・結果の SILHOUETTE MAP に呼応） */
+    .opt-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 0 16px;
+    }
+    .opt-visual::before,
+    .opt-visual::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      background: rgba(142, 166, 204, 0.14);
+      transition: background-color 0.24s var(--ease);
+    }
+    .opt-visual::before {
+      width: 68px;
+      height: 1px;
+    }
+    .opt-visual::after {
+      width: 1px;
+      height: 62px;
+    }
+    .grid-2 .opt-card.selected .opt-visual::before,
+    .grid-2 .opt-card.selected .opt-visual::after {
+      background: rgba(124, 94, 39, 0.18);
+    }
+
+    .opt-icon {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: 48px;
+      height: 48px;
+      color: var(--w-90);
+      transition: color 0.24s var(--ease);
+    }
+    .opt-icon * {
+      stroke: currentColor;
+      stroke-width: 1.3;
+      fill: rgba(142, 166, 204, 0.05);
+      transition: stroke 0.24s var(--ease), fill 0.24s var(--ease);
+    }
+    .grid-2 .opt-card.selected .opt-icon {
+      color: var(--navy);
+    }
+    .grid-2 .opt-card.selected .opt-icon * {
+      stroke-width: 1.5;
+      fill: rgba(10, 20, 48, 0.06);
+    }
+
+    .grid-2 .opt-title {
+      font-size: 14.5px;
+    }
+    .grid-2 .opt-desc {
+      font-size: 11.5px;
+      line-height: 1.6;
+      margin-top: 3px;
+    }
+
+    /* ---------- Back Button: SAIGEN .btn 式ピル（44pxタップ保証） ---------- */
+    .q-back-btn {
+      margin-top: 28px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 44px;
+      padding: 6px 22px 6px 7px;
+      border-radius: var(--pill);      /* 行動ボタンのみピル型を使用 */
+      border: 1px solid var(--w-line-strong);
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--w-72);
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition:
+        border-color 0.24s var(--ease),
+        color 0.24s var(--ease),
+        background-color 0.24s var(--ease);
+    }
+    .back-ico {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.10);
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      transition: background-color 0.24s var(--ease), color 0.24s var(--ease), transform 0.24s var(--ease);
+    }
+    .back-ico svg {
+      width: 13px;
+      height: 13px;
+      display: block;
+    }
+    @media (hover: hover) {
+      .q-back-btn:hover {
+        border-color: var(--white);
+        color: var(--white);
+        background: rgba(255, 255, 255, 0.06);
+      }
+      .q-back-btn:hover .back-ico {
+        background: var(--white);
+        color: var(--navy);
+        transform: translateX(-2px);
+      }
+    }
+    .q-back-btn:active {
+      border-color: var(--gold);
+      color: var(--white);
+    }
+
+    /* ---------- Responsive Tweaks ---------- */
+    @media (max-width: 380px) {
+      .opt-list:not(.grid-2) .opt-card {
+        grid-template-columns: 36px 1fr 26px;
+        gap: 11px;
+        padding: 16px 14px 16px 12px;
+      }
+      .opt-arrow {
+        width: 26px;
+        height: 26px;
+      }
+      .grid-2 .opt-card {
+        padding: 12px 13px 16px;
+        min-height: 172px;
+      }
+      .q-category {
+        font-size: 9.5px;
+        letter-spacing: 0.18em;
+      }
+    }
+    @media (min-width: 600px) {
+      :root { --gutter: 28px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body ontouchstart="">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-logo" aria-label="SAIGEN SERIES">
+      <!-- 単体ファイル完結用の幾何マーク（SAIGENの曲線モチーフ） -->
+      <svg class="brand-emblem" viewBox="0 0 36 22" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="sg-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FBE7A6"/>
+            <stop offset="45%" stop-color="#E9C36F"/>
+            <stop offset="75%" stop-color="#C3943F"/>
+            <stop offset="100%" stop-color="#F1D58B"/>
+          </linearGradient>
+        </defs>
+        <path d="M14.5 4.2A7.5 7.5 0 1 0 18 11a7.5 7.5 0 1 1 3.5 6.8" stroke="url(#sg-gold)" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span>SAIGEN SERIES</span>
+    </div>
+    <span class="catalog-trigger" aria-hidden="true">ALL 6 STYLES ↗</span>
+  </div>
+</header>
+
+<main class="wrapper">
+  <p class="mock-note">
+    <strong>MOCK PLAN B</strong>診断画面リデザインB案（SAIGEN Architectural Spec）の単体モックです。上が Q1（顔型・2×2グリッド）、下が Q2（雰囲気・リスト）です。初期状態で Q1の「01 丸顔」と Q2の「02 ナチュラル・ゆるめトレンド」が選択済みになっています。各プレートをクリック／タップして選択状態の切り替えも確認できます。
+  </p>
+
+  <!-- ==================== Q1: Grid (FACE ARCHITECTURE) ==================== -->
+  <section class="quiz-frame" aria-labelledby="q1-title">
+    <div class="quiz-meta">
+      <div class="quiz-step-group">
+        <span class="q-num-tag mono" aria-live="polite">Question 01</span>
+        <span class="q-total mono">/ 07</span>
+      </div>
+      <span class="q-category mono">FACE ARCHITECTURE</span>
+    </div>
+    <div class="step-segments" role="progressbar" aria-label="診断の進み具合" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1">
+      <span class="seg active"></span>
+      <span class="seg"></span>
+      <span class="seg"></span>
+      <span class="seg"></span>
+      <span class="seg"></span>
+      <span class="seg"></span>
+      <span class="seg"></span>
+    </div>
+
+    <div class="quiz-body">
+      <h2 id="q1-title" class="q-heading">あなたの「骨格・顔型」に最も近いものは？</h2>
+      <div class="opt-list grid-2" data-quiz-group="q1">
+        <button type="button" class="opt-card selected" aria-pressed="true">
+          <div class="grid-head">
+            <span class="opt-num mono">01</span>
+            <span class="opt-status" aria-hidden="true">
+              <svg class="ico-check" viewBox="0 0 14 14" fill="none"><path d="M2.8 7.3L5.6 10.1L11.3 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
+            </span>
+          </div>
+          <div class="opt-visual" aria-hidden="true">
+            <svg class="opt-icon" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="14"/></svg>
+          </div>
+          <div class="opt-body">
+            <span class="opt-title">丸顔</span>
+            <span class="opt-desc">輪郭に丸みがある</span>
+          </div>
+        </button>
+
+        <button type="button" class="opt-card" aria-pressed="false">
+          <div class="grid-head">
+            <span class="opt-num mono">02</span>
+            <span class="opt-status" aria-hidden="true">
+              <svg class="ico-check" viewBox="0 0 14 14" fill="none"><path d="M2.8 7.3L5.6 10.1L11.3 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
+            </span>
+          </div>
+          <div class="opt-visual" aria-hidden="true">
+            <svg class="opt-icon" viewBox="0 0 40 40" fill="none"><ellipse cx="20" cy="20" rx="10" ry="16"/></svg>
+          </div>
+          <div class="opt-body">
+            <span class="opt-title">面長</span>
+            <span class="opt-desc">縦ラインがすっきり</span>
+          </div>
+        </button>
+
+        <button type="button" class="opt-card" aria-pressed="false">
+          <div class="grid-head">
+            <span class="opt-num mono">03</span>
+            <span class="opt-status" aria-hidden="true">
+              <svg class="ico-check" viewBox="0 0 14 14" fill="none"><path d="M2.8 7.3L5.6 10.1L11.3 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
+            </span>
+          </div>
+          <div class="opt-visual" aria-hidden="true">
+            <svg class="opt-icon" viewBox="0 0 40 40" fill="none"><path d="M9 12 H31 V25 L20 35 L9 25 Z"/></svg>
+          </div>
+          <div class="opt-body">
+            <span class="opt-title">ベース型</span>
+            <span class="opt-desc">エラ・ハチがしっかり</span>
+          </div>
+        </button>
+
+        <button type="button" class="opt-card" aria-pressed="false">
+          <div class="grid-head">
+            <span class="opt-num mono">04</span>
+            <span class="opt-status" aria-hidden="true">
+              <svg class="ico-check" viewBox="0 0 14 14" fill="none"><path d="M2.8 7.3L5.6 10.1L11.3 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
+            </span>
+          </div>
+          <div class="opt-visual" aria-hidden="true">
+            <svg class="opt-icon" viewBox="0 0 40 40" fill="none"><path d="M10 14 C10 7, 30 7, 30 14 C30 24, 24 34, 20 35 C16 34, 10 24, 10 14 Z"/></svg>
+          </div>
+          <div class="opt-body">
+            <span class="opt-title">卵型・逆三角</span>
+            <span class="opt-desc">シャープ・バランス型</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <div class="mock-divider" aria-hidden="true">Q2 LIST VARIANT PREVIEW</div>
+
+  <!-- ==================== Q2: List (FASHION & VIBE) ==================== -->
+  <section class="quiz-frame" aria-labelledby="q2-title">
+    <div class="quiz-meta">
+      <div class="quiz-step-group">
+        <span class="q-num-tag mono" aria-live="polite">Question 02</span>
+        <span class="q-total mono">/ 07</span>
+      </div>
+      <span class="q-category mono">FASHION &amp; VIBE</span>
+    </div>
+    <div class="step-segments" role="progressbar" aria-label="診断の進み具合" aria-valuemin="1" aria-valuemax="7" aria-valuenow="2">
+      <span class="seg done"></span>
+      <span class="seg active"></span>
+      <span class="seg"></span>
+      <span class="seg"></span>
+      <span class="seg"></span>
+      <span class="seg"></span>
+      <span class="seg"></span>
+    </div>
+
+    <div class="quiz-body">
+      <h2 id="q2-title" class="q-heading">普段のファッションや目指したい雰囲気は？</h2>
+      <div class="opt-list" data-quiz-group="q2">
+        <button type="button" class="opt-card" aria-pressed="false">
+          <span class="opt-num mono">01</span>
+          <div class="opt-body">
+            <span class="opt-title">キレイめ・韓国・大人モード</span>
+            <span class="opt-desc">シャツやスラックスに合う、色気と清潔感のある毛流れ</span>
+          </div>
+          <span class="opt-arrow" aria-hidden="true">
+            <svg class="ico-arrow" viewBox="0 0 14 14" fill="none"><path d="M2.5 7H11.5M8 3.5L11.5 7L8 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>
+            <svg class="ico-check" viewBox="0 0 14 14" fill="none"><path d="M2.8 7.3L5.6 10.1L11.3 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
+          </span>
+        </button>
+
+        <button type="button" class="opt-card selected" aria-pressed="true">
+          <span class="opt-num mono">02</span>
+          <div class="opt-body">
+            <span class="opt-title">ナチュラル・ゆるめトレンド</span>
+            <span class="opt-desc">作り込みすぎない、ふわっと空気感のある無造作ヘア</span>
+          </div>
+          <span class="opt-arrow" aria-hidden="true">
+            <svg class="ico-arrow" viewBox="0 0 14 14" fill="none"><path d="M2.5 7H11.5M8 3.5L11.5 7L8 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>
+            <svg class="ico-check" viewBox="0 0 14 14" fill="none"><path d="M2.8 7.3L5.6 10.1L11.3 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
+          </span>
+        </button>
+
+        <button type="button" class="opt-card" aria-pressed="false">
+          <span class="opt-num mono">03</span>
+          <div class="opt-body">
+            <span class="opt-title">王道モテ・束感マッシュ</span>
+            <span class="opt-desc">立体的なウェーブと束感でシルエットを綺麗に見せたい</span>
+          </div>
+          <span class="opt-arrow" aria-hidden="true">
+            <svg class="ico-arrow" viewBox="0 0 14 14" fill="none"><path d="M2.5 7H11.5M8 3.5L11.5 7L8 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>
+            <svg class="ico-check" viewBox="0 0 14 14" fill="none"><path d="M2.8 7.3L5.6 10.1L11.3 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
+          </span>
+        </button>
+
+        <button type="button" class="opt-card" aria-pressed="false">
+          <span class="opt-num mono">04</span>
+          <div class="opt-body">
+            <span class="opt-title">ストリート・古着・パーマ風</span>
+            <span class="opt-desc">縦落ちのスパイラルカールで圧倒的なこなれ感を出したい</span>
+          </div>
+          <span class="opt-arrow" aria-hidden="true">
+            <svg class="ico-arrow" viewBox="0 0 14 14" fill="none"><path d="M2.5 7H11.5M8 3.5L11.5 7L8 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>
+            <svg class="ico-check" viewBox="0 0 14 14" fill="none"><path d="M2.8 7.3L5.6 10.1L11.3 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
+          </span>
+        </button>
+
+        <button type="button" class="opt-card" aria-pressed="false">
+          <span class="opt-num mono">05</span>
+          <div class="opt-body">
+            <span class="opt-title">爽やか短髪・ビジネス・誠実</span>
+            <span class="opt-desc">おでこを出して男らしく清潔感全開に決めたい</span>
+          </div>
+          <span class="opt-arrow" aria-hidden="true">
+            <svg class="ico-arrow" viewBox="0 0 14 14" fill="none"><path d="M2.5 7H11.5M8 3.5L11.5 7L8 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>
+            <svg class="ico-check" viewBox="0 0 14 14" fill="none"><path d="M2.8 7.3L5.6 10.1L11.3 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
+          </span>
+        </button>
+      </div>
+
+      <button type="button" class="q-back-btn">
+        <span class="back-ico" aria-hidden="true">
+          <svg viewBox="0 0 14 14" fill="none"><path d="M11.5 7H2.5M6 3.5L2.5 7L6 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>
+        </span>
+        <span>前の質問に戻る</span>
+      </button>
+    </div>
+  </section>
+</main>
+
+<script>
+  // モック確認用：各設問内で選択状態の切り替えをプレビュー可能にする
+  document.querySelectorAll('[data-quiz-group]').forEach((group) => {
+    const cards = Array.from(group.querySelectorAll('.opt-card'));
+    cards.forEach((card) => {
+      card.addEventListener('click', () => {
+        cards.forEach((c) => {
+          const isTarget = c === card;
+          c.classList.toggle('selected', isTarget);
+          c.setAttribute('aria-pressed', isTarget ? 'true' : 'false');
+        });
+      });
+    });
+  });
+</script>
+</body>
+</html>
