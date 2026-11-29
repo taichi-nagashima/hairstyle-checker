@@ -1223,9 +1223,9 @@
       -webkit-tap-highlight-color: transparent;
       transition: background-color .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease), transform .18s var(--ease);
     }
-    .reset-btn { margin-top: 12px; }
+    #share-btn ~ .reset-btn { margin-top: 12px; }
     .modal-close, .cat-select-btn, .karte-copy-btn { min-height: 44px; }
-    .foot-links a { display: inline-block; padding: 10px 8px; }
+    footer .foot-links a { display: inline-block; padding: 10px 8px; }
     #share-btn { background: var(--white); color: var(--navy); border-color: var(--white); font-weight: 500; }
     @media (hover: hover) {
       .reset-btn:hover { background: var(--white); color: var(--navy); border-color: var(--white); }
@@ -1414,7 +1414,7 @@
       <p class="intro-kicker mono">Personal Diagnosis</p>
       <p class="intro-title">Personal Iron<br>&amp; Styling</p>
     </div>
-    <p class="quiz-legal-note" style="margin:0 0 18px; font-size:11.5px; line-height:1.7; color:var(--ink-3);">この診断の結果には製品紹介（PR）が含まれます。ご利用にあたっては<a href="legal.html#terms" style="color:var(--gold-deep);">利用規約</a>・<a href="legal.html#privacy" style="color:var(--gold-deep);">プライバシーポリシー</a>をご確認ください。</p>
+    <p class="quiz-legal-note" style="margin:0 0 18px; font-size:11.5px; line-height:1.7; color:var(--w-72);">この診断の結果には製品紹介（PR）が含まれます。ご利用にあたっては<a href="legal.html#terms" style="color:var(--gold);">利用規約</a>・<a href="legal.html#privacy" style="color:var(--gold);">プライバシーポリシー</a>をご確認ください。</p>
     <div class="quiz-meta">
       <span id="step-counter" class="mono" aria-live="polite">QUESTION 01 / 07</span>
       <div class="step-segments" id="segments" role="progressbar" aria-label="診断の進み具合" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1">
@@ -1513,7 +1513,7 @@
             <li>煙が出る・焦げ臭いなどの異常を感じたら、すぐに使用を中止してください。</li>
             <li>根元を挟むときは、頭皮・耳・首にプレートが触れないよう注意してください（やけど防止）。</li>
             <li>ブリーチ・パーマ・縮毛矯正などで傷んだ髪は、低めの温度から試してください。</li>
-            <li>スプレーはアイロンから離れた場所で使い、つけた部分にアイロンを当て直さないでください。</li>
+            <li>スプレーはアイロンから離れた場所で使ってください。スプレーやワックスをつけた部分には、アイロンを当て直さないでください。</li>
             <li>使用後は電源を切り、プラグを抜いてください。高温のプレートが冷めてから保管し、燃えやすいもののそばには置かないでください。</li>
             <li>濡れた手で触ったり、水回りで使ったりしないでください（感電防止）。</li>
             <li>お使いの機器の取扱説明書の注意事項も、あわせて確認してください。</li>
@@ -1650,7 +1650,7 @@
         <!-- アイロン軌道1：横から内巻き -->
         <path d="M94 64 C102 46, 120 37, 140 41" stroke="#d95338" stroke-width="2.5" fill="none"/>
         <polygon points="146,42 136,36 137,47" fill="#d95338"/>
-        <text x="112" y="26" fill="#d95338" font-size="10" font-weight="bold">① 太めの束を横から内巻き</text>
+        <text x="94" y="26" fill="#d95338" font-size="10" font-weight="bold">① 太めの束を横から内巻き</text>
         <!-- アイロン軌道2：S字リバース毛流れ -->
         <path d="M88 85 C65 95, 52 115, 42 130" stroke="#d95338" stroke-width="2.5"/>
         <polygon points="39,134 41,124 49,129" fill="#d95338"/>
@@ -1688,7 +1688,7 @@
         <polygon points="109,136 112,127 119,133" fill="#d95338"/>
         <path d="M158 52 C144 65, 170 80, 152 95 C138 108, 162 120, 148 132" stroke="#d95338" stroke-width="2.5" fill="none"/>
         <polygon points="145,136 148,127 155,133" fill="#d95338"/>
-        <text x="58" y="25" fill="#d95338" font-size="10" font-weight="bold">「内・外・内・外」の交互ウェーブ軌道</text>
+        <text x="48" y="25" fill="#d95338" font-size="10" font-weight="bold">「内・外・内・外」の交互ウェーブ軌道</text>
       </svg>`,
 
     spiralMash: `
@@ -1942,7 +1942,7 @@
     document.querySelector(".quiz-intro").style.display = currentStep === 0 ? "" : "none";
     const qTitleEl = document.getElementById("q-title");
     qTitleEl.setAttribute("tabindex", "-1");
-    qTitleEl.focus({ preventScroll: true });
+    if (currentStep > 0) qTitleEl.focus({ preventScroll: true });
 
     const segWrap = document.getElementById("segments");
     segWrap.innerHTML = questions.map((_, i) => `<span class="seg${i <= currentStep ? " active" : ""}"></span>`).join("");
@@ -2182,7 +2182,8 @@ let lastStyleName = "";
             : `温度について：${tempInfo.capReason}が、あなたの髪質の基本温度（${tempInfo.base}°C）の方が低いため、そちらを採用しています。必要以上に温度を上げないでください。`);
         }
       }
-      notes.push("温度は目安です。10°C刻みのアイロンでは、最も近い温度に合わせてください（SAIGEN SERIESのアイロンは5°C刻みで設定できます）。");
+      const tempNum = parseInt(tempInfo.temp, 10);
+      if (!isNaN(tempNum) && tempNum % 10 !== 0) notes.push(`${tempNum}°Cは目安です。10°C刻みのアイロンでは、髪を守るため${tempNum - 5}°C側に合わせてください（SAIGEN SERIESのアイロンは5°C刻みで、そのまま設定できます）。`);
       const needsCare = answers.damage.value!== "none" || answers.curl.value === "strong";
       const careWhy = answers.damage.value!== "none" && answers.curl.value === "strong" ? "ダメージ歴・くせに合わせて" : answers.damage.value!== "none" ? "ダメージ歴に合わせて" : "くせに合わせて";
       notes.push(needsCare
