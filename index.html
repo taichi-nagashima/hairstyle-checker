@@ -779,7 +779,7 @@
       -webkit-text-fill-color: transparent;
     }
 
-    .safety-box { margin: 16px 0 4px; padding: 14px 16px; border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: 12px; background: rgba(255,255,255,.03); }
+    .safety-box { margin: 16px 0 4px; padding: 14px 16px; border: 1px solid rgba(255,255,255,.18); border-left: 3px solid var(--gold); border-radius: 12px; background: rgba(255,255,255,.03); }
 .safety-box-title { font-size: 12px; font-weight: 700; letter-spacing: .08em; color: var(--w-90); margin-bottom: 8px; }
 .safety-box ul { list-style: disc; padding-left: 18px; }
 .safety-box li { font-size: 12.5px; line-height: 1.8; color: var(--w-72); }
@@ -1441,7 +1441,7 @@
 
       <div class="ed-header">
         <span id="res-en" class="style-en-sub en">FEATHER CENTER PART</span>
-        <h1 id="res-name" class="style-main-title"></h1>
+        <div id="res-name" class="style-main-title"></div>
       </div>
 
       <div class="spec-grid mono">
@@ -1603,6 +1603,8 @@
   </div>
 </div>
 
+</main>
+
 <footer class="site-foot site-foot-main">
   <p class="foot-pr">このページには、SAIGEN SERIES および KANTAN series の製品・サービスの紹介（プロモーション）が含まれます。</p>
   <nav class="foot-links">
@@ -1618,7 +1620,6 @@
 </footer>
 
 <!-- 全5スタイル図鑑モーダル -->
-</main>
 <div id="catalog-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="スタイル図鑑" onclick="if(event.target===this) toggleCatalog(false)">
   <div class="modal-sheet">
     <div class="modal-head">
@@ -1894,8 +1895,8 @@
       grid: false,
       options: [
         { label: "ブリーチあり", desc: "ブリーチをしたことがある（現在の髪に残っている）", value: "bleach" },
-        { label: "カラーのみ", desc: "ブリーチはなし。カラーはしている", value: "color" },
-        { label: "パーマ・縮毛矯正", desc: "ブリーチ・カラーはなし。パーマや縮毛矯正をしている", value: "perm" },
+        { label: "カラーのみ", desc: "ブリーチ・パーマ・縮毛矯正はなし。カラーはしている", value: "color" },
+        { label: "パーマ・縮毛矯正", desc: "パーマや縮毛矯正をしている（カラーとの併用はこちら）", value: "perm" },
         { label: "なし", desc: "カラーもブリーチもしていない", value: "none" }
       ]
     },
@@ -1921,6 +1922,7 @@
     damage: { value: "none", label: "なし" },
     experience: { value: "experienced", label: "慣れている" }
   };
+  const touchedSteps = new Set();
 
   function renderQuestion() {
     window.scrollTo(0, 0);
@@ -1941,7 +1943,7 @@
     q.options.forEach(opt => {
       const btn = document.createElement("button");
       btn.className = "opt-card";
-      if (answers[q.key] && answers[q.key].value === opt.value) btn.classList.add("selected");
+      if (touchedSteps.has(q.key) && answers[q.key] && answers[q.key].value === opt.value) btn.classList.add("selected");
       btn.innerHTML = `
         ${opt.svg || ""}
         <div>
@@ -1950,6 +1952,7 @@
         </div>
       `;
       btn.onclick = () => {
+        touchedSteps.add(q.key);
         answers[q.key] = opt;
         if (currentStep < questions.length - 1) {
           currentStep++;
@@ -2077,6 +2080,7 @@ let lastStyleName = "";
     }
 
     try { history.replaceState(null, "", "#r=" + questions.map(q => answers[q.key].value).join(",")); } catch (e) {}
+    try { sessionStorage.setItem("hs_hash", questions.map(q => answers[q.key].value).join(",")); } catch (e) {}
     lastDiagnosisAnswers = JSON.parse(JSON.stringify(answers));
     renderResultByKey(chosen, false, notes);
   }
@@ -2087,7 +2091,7 @@ let lastStyleName = "";
 
     const res = stylesDB[styleKey];
     lastStyleName = res.name;
-    if (fromCatalog) history.replaceState(null, "", location.pathname + location.search);
+    if (fromCatalog) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }
     document.getElementById("back-diag-btn").classList.toggle("hidden", !(fromCatalog && lastDiagnosisAnswers));
     const personal =!fromCatalog;
     document.getElementById("share-btn").classList.toggle("hidden", !personal);
@@ -2179,6 +2183,7 @@ let lastStyleName = "";
     const baseImg = document.getElementById("wax-base-img");
     if (personal) {
       baseImg.src = base.img; baseImg.alt = base.name; baseImg.classList.remove("hidden");
+baseImg.onerror = () => baseImg.classList.add("hidden");
       document.getElementById("wax-base-name").textContent = base.name;
       document.getElementById("wax-base-desc").textContent = base.desc;
       baseLink.href = base.url;
@@ -2196,6 +2201,7 @@ let lastStyleName = "";
     const mainImg = document.getElementById("wax-main-img");
     mainImg.src = waxImages[res.mainWax.name] || "";
     mainImg.alt = res.mainWax.name;
+mainImg.onerror = () => mainImg.classList.add("hidden");
     document.getElementById("wax-main-name").textContent = res.mainWax.name;
     document.getElementById("wax-main-desc").textContent = res.mainWax.desc;
     document.getElementById("wax-main-url").href = res.mainWax.url;
@@ -2213,7 +2219,7 @@ let lastStyleName = "";
 
     document.getElementById("acc-sub-wax").innerHTML = `
       <img class="acc-prod-img" src="${waxImages[res.subWax.name] || ""}" alt="${res.subWax.name}">
-      <p style="margin:0 0 6px; font-size:11px;">PR　KANTAN series 製品の紹介です。</p>
+      <div style="margin:0 0 6px; font-size:11px;">PR　KANTAN series 製品の紹介です。</div>
       <strong style="color:var(--ink);">KANTAN series：${res.subWax.name}</strong>
       <p style="margin:4px 0 8px;">${res.subWax.desc}</p>
       <a href="${res.subWax.url}" target="_blank" rel="noopener" style="color:var(--ink); font-weight:700;">公式ページで見る ↗</a>
@@ -2301,6 +2307,12 @@ let lastStyleName = "";
 
   function restartQuiz() {
     currentStep = 0;
+    touchedSteps.clear();
+    try { sessionStorage.removeItem("hs_hash"); } catch (e) {}
+    const ifrR = document.getElementById("yt-iframe");
+    if (ifrR) { ifrR.src = ""; ifrR.classList.add("hidden"); }
+    const facR = document.getElementById("yt-facade");
+    if (facR) facR.classList.remove("hidden");
     try { history.replaceState(null, "", location.pathname); } catch (e) {}
     document.getElementById("result-screen").classList.add("hidden");
     document.getElementById("quiz-screen").classList.remove("hidden");
@@ -2340,6 +2352,7 @@ let lastStyleName = "";
   }
 
   (function initFromHash() {
+    if (!location.hash) { try { const sv = sessionStorage.getItem("hs_hash"); if (sv) history.replaceState(null, "", "#r=" + sv); } catch (e) {} }
     const m = location.hash.match(/^#r=([a-z,]+)$/);
     if (m) {
       const vals = m[1].split(",");
