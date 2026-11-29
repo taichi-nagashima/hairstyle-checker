@@ -1106,6 +1106,30 @@
       #intro-loader { display: none; }
     }
 
+    /* START SCREEN — 診断のタイトル画面 */
+    .start-frame { margin-top: 64px; text-align: center; animation: fadeIn .7s var(--ease-out); }
+    .start-title {
+      font-family: var(--f-display); font-weight: 200;
+      font-size: clamp(36px, 10vw, 54px); letter-spacing: .14em;
+      color: var(--white); margin: 0 0 18px;
+    }
+    .start-lead { font-size: 13.5px; line-height: 2; color: var(--w-72); margin: 0 0 28px; }
+    .start-hero { border: 1px solid var(--w-line); border-radius: 18px; overflow: hidden; margin-bottom: 24px; }
+    .start-hero img { display: block; width: 100%; height: auto; }
+    .start-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 28px; }
+    .start-chip { font-size: 11px; color: var(--w-72); border: 1px solid var(--w-line); border-radius: var(--pill); padding: 7px 14px; white-space: nowrap; }
+    .start-cta {
+      display: block; width: 100%; max-width: 320px; margin: 0 auto; min-height: 54px;
+      border: none; border-radius: var(--pill); background: var(--gold); color: #14100A;
+      font-size: 15px; font-weight: 700; letter-spacing: .12em; cursor: pointer;
+    }
+    .start-frame .quiz-legal-note { margin: 16px 0 44px; }
+    .start-styles-cap { font-size: 12px; color: var(--w-56); margin: 0 0 14px; }
+    .start-thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .start-thumb { margin: 0; }
+    .start-thumb img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; display: block; background: var(--w-line); }
+    .start-thumb figcaption { font-size: 10px; color: var(--w-72); margin-top: 6px; line-height: 1.5; }
+
     /* 4. NOTES — ライトグレーのセクション */
     .notes {
       counter-reset: note;
@@ -1498,13 +1522,27 @@
 <main>
 
 <div class="wrapper">
-  <!-- 診断画面 -->
-  <div id="quiz-screen" class="quiz-frame">
-    <div class="quiz-intro" aria-hidden="true">
-      <p class="intro-kicker mono">Personal Diagnosis</p>
-      <p class="intro-title">Personal Iron<br>&amp; Styling</p>
+  <!-- スタート画面 -->
+  <div id="start-screen" class="start-frame">
+    <p class="intro-kicker mono">KANTAN SERIES × SAIGEN SERIES</p>
+    <p class="start-title">ヘアセット診断</p>
+    <p class="start-lead">ヘアセットの先生・みかみ監修。<br>7つの質問に答えるだけで、あなたに合うスタイルと<br>アイロンの温度、おすすめワックスを提案します。</p>
+    <div class="start-hero"><img src="iron-main.jpg" alt="SAIGEN SERIES スタイリングアイロン SS-S01" width="1200" height="553"></div>
+    <div class="start-chips">
+      <span class="start-chip">全7問</span>
+      <span class="start-chip">約1分</span>
+      <span class="start-chip">結果：スタイル／温度／ワックス</span>
     </div>
-    <p class="quiz-legal-note" style="margin:0 0 18px; font-size:11.5px; line-height:1.7; color:var(--w-72);">この診断の結果には製品紹介（PR）が含まれます。ご利用にあたっては<a href="legal.html#terms" style="color:var(--gold);">利用規約</a>・<a href="legal.html#privacy" style="color:var(--gold);">プライバシーポリシー</a>をご確認ください。</p>
+    <button class="start-cta" onclick="startQuiz()">診断をはじめる</button>
+    <p class="quiz-legal-note" style="font-size:11.5px; line-height:1.7; color:var(--w-72);">この診断の結果には製品紹介（PR）が含まれます。ご利用にあたっては<a href="legal.html#terms" style="color:var(--gold);">利用規約</a>・<a href="legal.html#privacy" style="color:var(--gold);">プライバシーポリシー</a>をご確認ください。</p>
+    <div class="start-styles">
+      <p class="start-styles-cap">この6スタイルの中から、あなたに合う1つを提案します</p>
+      <div id="start-thumbs" class="start-thumbs"></div>
+    </div>
+  </div>
+
+  <!-- 診断画面 -->
+  <div id="quiz-screen" class="quiz-frame hidden">
     <div class="quiz-meta">
       <span id="step-counter" class="mono" aria-live="polite">QUESTION 01 / 07</span>
       <div class="step-segments" id="segments" role="progressbar" aria-label="診断の進み具合" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1">
@@ -2092,7 +2130,6 @@
     document.getElementById("step-counter").textContent = `QUESTION 0${currentStep + 1} / 0${questions.length}`;
     document.getElementById("q-cat").textContent = q.cat;
     document.getElementById("q-title").textContent = q.title;
-    document.querySelector(".quiz-intro").style.display = currentStep === 0 ? "" : "none";
     const qTitleEl = document.getElementById("q-title");
     qTitleEl.setAttribute("tabindex", "-1");
     if (currentStep > 0) qTitleEl.focus({ preventScroll: true });
@@ -2266,6 +2303,7 @@ let lastStyleName = "";
 
   function renderResultByKey(styleKey, fromCatalog, fitNotes) {
     document.getElementById("quiz-screen").classList.add("hidden");
+    document.getElementById("start-screen").classList.add("hidden");
     document.getElementById("result-screen").classList.remove("hidden");
 
     const res = stylesDB[styleKey];
@@ -2617,7 +2655,22 @@ let lastStyleName = "";
     }
   }
 
+  function startQuiz() {
+    document.getElementById("start-screen").classList.add("hidden");
+    document.getElementById("quiz-screen").classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    const qt = document.getElementById("q-title");
+    if (qt) qt.focus({ preventScroll: true });
+  }
+
+  function renderStartThumbs() {
+    const box = document.getElementById("start-thumbs");
+    if (!box) return;
+    box.innerHTML = Object.values(stylesDB).map(s => `<figure class="start-thumb"><img src="https://i.ytimg.com/vi/${s.videoId}/maxresdefault.jpg" onload="if(this.naturalWidth>0&&this.naturalWidth<=120&&!this.src.includes('hqdefault'))this.src='https://i.ytimg.com/vi/${s.videoId}/hqdefault.jpg';" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${s.videoId}/hqdefault.jpg';" alt="${s.name}の完成形イメージ" loading="lazy"><figcaption>${s.name}</figcaption></figure>`).join("");
+  }
+
   (function initFromHash() {
+    renderStartThumbs();
     if (!location.hash) { try { const sv = sessionStorage.getItem("hs_hash"); if (sv) history.replaceState(null, "", "#r=" + sv); } catch (e) {} }
     const m = location.hash.match(/^#r=([a-z,]+)$/);
     if (m) {
