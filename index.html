@@ -1657,7 +1657,7 @@
       <img class="brand-logo-img" src="saigen-logo-mark.png" alt="">
       SAIGEN SERIES
     </button>
-    <button class="catalog-trigger mono" onclick="toggleCatalog(true)">ALL 6 STYLES（全6種）↗︎</button>
+    <button class="catalog-trigger mono" onclick="toggleCatalog(true)">ALL 5 STYLES（全5種）↗︎</button>
   </div>
 </header>
 <main>
@@ -1683,7 +1683,7 @@
     <button class="start-cta" onclick="startQuiz()">診断をはじめる</button>
     <p class="quiz-legal-note" style="font-size:11.5px; line-height:1.7; color:var(--w-72);">この診断の結果には製品紹介（PR）が含まれます。ご利用にあたっては<a href="legal.html#terms" style="color:var(--gold);">利用規約</a>・<a href="legal.html#privacy" style="color:var(--gold);">プライバシーポリシー</a>をご確認ください。</p>
     <div class="start-styles">
-      <p class="start-styles-cap">この6スタイルの中から、あなたに合う1つを提案します</p>
+      <p class="start-styles-cap">この5スタイルの中から、あなたに合う1つを提案します</p>
       <div id="start-thumbs" class="start-thumbs"></div>
     </div>
   </div>
@@ -1919,7 +1919,7 @@
   </div>
 </footer>
 
-<!-- 全6スタイル図鑑モーダル -->
+<!-- 全5スタイル図鑑モーダル -->
 <div id="catalog-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="スタイル図鑑" onclick="if(event.target===this) toggleCatalog(false)">
   <div class="modal-sheet">
     <div class="modal-head">
@@ -2018,28 +2018,10 @@
         <text x="52" y="135" fill="#d95338" font-size="10" font-weight="bold">根元を90°に立ち上げて熱固定</text>
       </svg>`,
 
-    mashWolf: `
-      <svg viewBox="0 0 240 220" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M82 115 C82 162, 100 190, 120 195 C140 190, 158 162, 158 115" stroke="#555" stroke-width="1.5" stroke-dasharray="3 3"/>
-        <!-- マッシュウルフシルエット（サイド長め＋襟足） -->
-        <path d="M120 34 C74 34, 47 66, 44 108 C43 128, 46 148, 52 160 L58 178 C62 182, 68 180, 68 172 L70 148 C84 158, 102 162, 120 160 C138 162, 156 158, 170 148 L172 172 C172 180, 178 182, 182 178 L188 160 C194 148, 197 128, 196 108 C193 66, 166 34, 120 34 Z" fill="#232326" stroke="#fff" stroke-width="2"/>
-        <!-- 波打ち軌道（サイド） -->
-        <path d="M78 58 C66 70, 88 82, 72 96 C62 106, 80 116, 70 128" stroke="#d95338" stroke-width="2.5" fill="none"/>
-        <polygon points="67,132 70,123 77,129" fill="#d95338"/>
-        <path d="M162 58 C174 70, 152 82, 168 96 C178 106, 160 116, 170 128" stroke="#d95338" stroke-width="2.5" fill="none"/>
-        <polygon points="173,132 170,123 163,129" fill="#d95338"/>
-        <!-- 襟足は落とす -->
-        <path d="M60 156 L60 172" stroke="#d95338" stroke-width="2.2"/>
-        <polygon points="60,178 56,169 64,169" fill="#d95338"/>
-        <path d="M180 156 L180 172" stroke="#d95338" stroke-width="2.2"/>
-        <polygon points="180,178 176,169 184,169" fill="#d95338"/>
-        <text x="40" y="24" fill="#d95338" font-size="10" font-weight="bold">① サイドから波打ち（毛先は内巻き）</text>
-        <text x="42" y="208" fill="#d95338" font-size="10" font-weight="bold">② 襟足は外ハネにせず、そのまま落とす</text>
-      </svg>`
   };
 
-  // 全6パターンのヘアスタイル・アイロン・ワックス・美容師データ
-  const HERO_IMG = { "JJ8gOOEsL3I": "assets/hero-centerPart.jpg", "CnCOdVvWx_c": "assets/hero-shadowMash.jpg", "tiXqv6Kuzec": "assets/hero-waveMash.jpg", "4j0_mfTThSw": "assets/hero-spiralMash.jpg", "vIMsB3HS8fo": "assets/hero-upBang.jpg", "n6OWG3ZcC7s": "assets/hero-mashWolf.jpg" };
+  // 全5パターンのヘアスタイル・アイロン・ワックス・美容師データ
+  const HERO_IMG = { "JJ8gOOEsL3I": "assets/hero-centerPart.jpg", "CnCOdVvWx_c": "assets/hero-shadowMash.jpg", "tiXqv6Kuzec": "assets/hero-waveMash.jpg", "4j0_mfTThSw": "assets/hero-spiralMash.jpg", "vIMsB3HS8fo": "assets/hero-upBang.jpg" };
   const heroSrc = (videoId) => HERO_IMG[videoId] || `https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`;
   const stylesDB = {
     centerPart: {
@@ -2144,27 +2126,6 @@
       subWax: { name: "うるつや", desc: "動画でも使われているツヤ系ワックス。ツヤのある仕上がりに変えたい日に。", url: "https://kantanseries.com/urutsuya/" },
       karteCut: "前髪が立ち上がりやすいショートレイヤーベース。サイドはツーブロックでタイトに。"
     },
-    mashWolf: {
-      code: "STYLE #06",
-      en: "MASH WOLF",
-      name: "こなれマッシュウルフ",
-      diff: "★★☆",
-      time: "6 MIN",
-      desc: "マッシュベースに襟足を残し、波打ちの動きを入れる個性派スタイル。トップは膨らませすぎず、丸いシルエットと襟足の長さで「こなれ感」を出します。ストリートや韓国系のファッションと相性が良いスタイルです。",
-      ironTitle: "「波打ちで作る丸み」＆「襟足は落として残す」",
-      videoId: "n6OWG3ZcC7s",
-      videoUrl: "https://youtu.be/n6OWG3ZcC7s",
-      steps: [
-        "{base}をなじませ、完全に乾かしてから始める。サイドから波打ちを入れていく。スライスは薄めに取るとカールがつきやすく失敗しにくい。毛先は内巻きで締める",
-        "トップはボリュームを出しすぎないよう意識し、前髪は内巻きに。全体を大まかに巻いたら、足りない所に波打ちを足していく。後ろも同じ要領で入れる",
-        "襟足は外ハネにすると丸くなりすぎるので、あえて外ハネにせず、そのまま落として長さを出す。耳の横の毛は少し前に持ってきて、耳に触れるくらいにするとウルフらしさが出る",
-        "仕上げは{main}を枝豆1個分ほど手に伸ばし、後ろからつける（襟足からつけるとムラになりやすい）。前へ進みながらくしゃくしゃと馴染ませ、根元にもつける。トップを立てすぎず横を膨らませ、丸いシルエットに整える"
-      ],
-      mainWax: { name: "ふわもち", desc: "公式の位置づけは「無造作マッシュ」。セット力5/5のマットワックスで、波打ちの動きと丸いシルエットを仕上げます。", url: "https://kantanseries.com/fuwamochi/" },
-      keepWax: { name: "コンクリ", desc: "シリーズ最強のセット力のクレイワックス。襟足の形をしっかり残して、長く持たせたい日に。", url: "https://kantanseries.com/concre/" },
-      subWax: { name: "ゆるたば", desc: "セット力4/5・ツヤ2/5。作り込みすぎない、ラフで緩めのウルフに仕上げたい日に。", url: "https://kantanseries.com/yurutaba/" },
-      karteCut: "襟足を残したマッシュウルフベース。トップは長めに残し、サイドは耳に触れる長さで、襟足はシャープに。"
-    }
   };
 
   // 設問データ（7問）
@@ -2332,26 +2293,23 @@
   // ===== 診断ロジック =====
   // 雰囲気→スタイルの近さ（希望が軸。顔型の補正と関門で順位が変わる）
   const fashionAffinity = {
-    clean: { centerPart: 100, mashWolf: 75, waveMash: 60, upBang: 55, shadowMash: 50, spiralMash: 35},
-    casual: { shadowMash: 100, waveMash: 70, centerPart: 55, mashWolf: 55, spiralMash: 50, upBang: 40},
-    wave: { waveMash: 100, shadowMash: 65, spiralMash: 60, mashWolf: 60, centerPart: 55, upBang: 35},
-    street: { spiralMash: 100, mashWolf: 95, shadowMash: 60, waveMash: 55, upBang: 40, centerPart: 30},
-    biz: { upBang: 100, centerPart: 65, shadowMash: 45, waveMash: 40, spiralMash: 25, mashWolf: 15}
+    clean: { centerPart: 100, waveMash: 60, upBang: 55, shadowMash: 50, spiralMash: 35},
+    casual: { shadowMash: 100, waveMash: 70, centerPart: 55, spiralMash: 50, upBang: 40},
+    wave: { waveMash: 100, shadowMash: 65, spiralMash: 60, centerPart: 55, upBang: 35},
+    street: { spiralMash: 100, shadowMash: 60, waveMash: 55, upBang: 40, centerPart: 30},
+    biz: { upBang: 100, centerPart: 65, shadowMash: 45, waveMash: 40, spiralMash: 25}
   };
   const prefStyleByFashion = { clean: "centerPart", casual: "shadowMash", wave: "waveMash", street: "spiralMash", biz: "upBang"};
   // 顔型×スタイルの相性補正（美容業界の共通理論に基づく調査より。マイナスが大きいほど似合わせに工夫が要る）
   const faceFitDelta = {
     round: { spiralMash: -15, shadowMash: -20, waveMash: -20},
-    long: { centerPart: -20, spiralMash: -35, upBang: -60, mashWolf: -30},
-    base: { waveMash: -5, spiralMash: -5, upBang: -10, shadowMash: -45, mashWolf: -25},
-    oval: { mashWolf: 10}
+    long: { centerPart: -20, spiralMash: -35, upBang: -60},
+    base: { waveMash: -5, spiralMash: -5, upBang: -10, shadowMash: -45}
   };
   // 顔型の理由（降格時の説明文に使う、理由の句）と、似合わせのコツ（採用時にも出す助言文）を分離する
   const faceFitReasons = {
     "long:upBang": "前髪を真上に立てると縦長が強調されやすい",
-    "base:shadowMash": "エラの位置で跳ねる外ハネは、エラを強調して見えやすい",
-    "long:mashWolf": "ウルフは縦長に見せる力がある",
-    "base:mashWolf": "襟足のボリュームが耳の後ろに溜まると、顔が大きく見えやすい"
+    "base:shadowMash": "エラの位置で跳ねる外ハネは、エラを強調して見えやすい"
   };
   const faceFitTips = {
     "round:shadowMash": "外ハネはサイドに広がりやすいので、トップに高さを出して縦のラインを作ると締まって見えます",
@@ -2362,9 +2320,6 @@
     "long:upBang": "立てすぎず、少し前へ倒し気味にすると収まります",
     "base:shadowMash": "跳ねさせる位置をエラより上にずらすと収まります",
     "base:upBang": "ハチ周りを抑えてトップで縦を作ると、骨格が綺麗にカバーできます",
-    "long:mashWolf": "襟足はコンパクトにまとめ、横にボリュームを出すと縦長が強調されにくくなります。前髪を下ろすのも有効です（みかみ本人の似合わせ解説より）",
-    "base:mashWolf": "顔回りの毛を長めに残して顔を閉めるようにすると、顔が締まって見えます（みかみ本人の似合わせ解説より）",
-    "oval:mashWolf": "高さと襟足をしっかり見せると輪郭が強調され、可愛い印象が引き締まります（みかみ本人の似合わせ解説より）"
   };
   // 下地アイテム（公式情報に基づく。ダメージ・くせで切り替える）
   const baseProducts = {
@@ -2396,7 +2351,7 @@ let lastStyleName = "";
   function determineAndShowResult() {
     const fashion = answers.fashion.value;
     const prefKey = prefStyleByFashion[fashion];
-    const mashStyles = ["shadowMash", "waveMash", "spiralMash", "mashWolf"];
+    const mashStyles = ["shadowMash", "waveMash", "spiralMash"];
     const notes = [];
 
     const styleOrder = Object.keys(stylesDB);
@@ -2442,14 +2397,12 @@ let lastStyleName = "";
     if (prefFitTip && !pref.excluded) notes.push(`なお「${stylesDB[prefKey].name}」に寄せる場合は：${prefFitTip}`);
     // 必要な長さの案内（長さは診断の入力ではなく、結果側で提示する情報）
     if (mashStyles.includes(chosen)) {
-      notes.push(chosen === "mashWolf"
-        ? "このスタイルは、前髪と襟足に長さがあると再現しやすいです。今より短い場合は、伸びてからの挑戦がおすすめです。"
-        : "このスタイルは、前髪が目にかかるくらいの長さがあると再現しやすいです。今より短い場合は、伸びてからの挑戦がおすすめです。");
+      notes.push("このスタイルは、前髪が目にかかるくらいの長さがあると再現しやすいです。今より短い場合は、伸びてからの挑戦がおすすめです。");
     } else if (chosen === "centerPart") {
       notes.push("前髪が目にかかる長さまで伸びると、動画の完成形に近づきます。短めでも分け目は作れますが、毛流れの再現には長さがある方が仕上がりが安定します。");
     }
     // 1-5: 初心者に waveMash が出た場合の注記
-    if ((chosen === "waveMash" || chosen === "mashWolf") && answers.experience.value === "beginner") {
+    if ((chosen === "waveMash") && answers.experience.value === "beginner") {
       notes.push("このスタイルは難易度★★☆で、少し練習が要ります。まず休日に試してみるのがおすすめです。");
     }
 
@@ -2750,7 +2703,7 @@ let lastStyleName = "";
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  // 全6スタイル図鑑モーダルの描画と開閉
+  // 全5スタイル図鑑モーダルの描画と開閉
   document.querySelectorAll("button:not([type])").forEach(b => b.setAttribute("type", "button"));
   document.querySelector(".visual-tabs").addEventListener("keydown", (e) => {
     if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
