@@ -17,7 +17,7 @@
   <title>SAIGEN SERIES｜PERSONAL IRON &amp; STYLING</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet">
   <style>
     /* =========================================================
        SAIGEN SERIES — Design System
@@ -235,6 +235,10 @@
     }
     .catalog-trigger:active { background: var(--white); color: var(--navy); }
     @media (hover: hover) { .catalog-trigger:hover { background: var(--white); color: var(--navy); border-color: var(--white); } }
+    @media (max-width: 480px) {
+      .brand-logo { font-size: 11px; letter-spacing: 0.22em; gap: 8px; }
+      .catalog-trigger { font-size: 9px; letter-spacing: 0.12em; padding: 8px 10px 7px 12px; }
+    }
 
     .wrapper {
       max-width: 560px;
@@ -310,7 +314,7 @@
     /* 進捗：全幅7分割・角丸0の精密ゲージ */
     .step-segments {
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       gap: 4px;
       margin-top: 10px;
     }
@@ -1131,7 +1135,7 @@
     .pm-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
     .pm-item {
       padding: 30px 24px 24px;
-      background: var(--card);
+      background: var(--mist);
       border: 0;
       border-radius: var(--radius-card);
       display: flex;
@@ -1187,7 +1191,7 @@
     .pm-cands-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 16px; }
     .pm-cands-title { font-size: 16px; font-weight: 700; color: var(--ink); letter-spacing: 0.04em; }
     .pm-cand-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
-    .pm-cand { padding: 20px; background: var(--card); border-radius: var(--radius-card); }
+    .pm-cand { padding: 20px; background: var(--mist); border-radius: var(--radius-card); }
     .pm-cand-img { width: 64px; height: 64px; object-fit: contain; display: block; margin-bottom: 8px; }
     .pm-cand-name { font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
     .pm-cand-link { display: inline-block; margin-top: 10px; font-size: 12px; font-weight: 700; color: var(--ink); }
@@ -1266,8 +1270,9 @@
     }
     .start-frame .quiz-legal-note { margin: 16px 0 44px; }
     .start-styles-cap { font-size: 12px; color: var(--w-56); margin: 0 0 14px; }
-    .start-thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .start-thumb { margin: 0; }
+    .start-thumbs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+    .start-thumb { margin: 0; grid-column: span 2; }
+    .start-thumb:nth-child(4), .start-thumb:nth-child(5) { grid-column: span 3; }
     .start-thumb img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; display: block; background: var(--w-line); }
     .start-thumb figcaption { font-size: 10px; color: var(--w-72); margin-top: 6px; line-height: 1.5; }
 
@@ -1923,7 +1928,7 @@
 <div id="catalog-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="スタイル図鑑" onclick="if(event.target===this) toggleCatalog(false)">
   <div class="modal-sheet">
     <div class="modal-head">
-      <span class="modal-title en">ALL 6 STYLE PATTERNS</span>
+      <span class="modal-title en">ALL 5 STYLE PATTERNS</span>
       <button class="modal-close mono" onclick="toggleCatalog(false)">CLOSE ×</button>
     </div>
     <div id="catalog-list"></div>
@@ -2040,7 +2045,7 @@
         "冷める時に後ろへ流れるよう手で整える。仕上げは{main}を少量。つけすぎると清潔感が下がるので少量で"
       ],
       mainWax: { name: "ニュアンス", desc: "センターパート専用に作られたバーム。ジェルのような質感で、毛流れのニュアンスを出しやすい仕上がりに。", url: "https://kantanseries.com/nuance/" },
-      keepWax: { name: "うるたば", desc: "公式の位置づけは「タイトセンターパート」。セット力4/5・ツヤ3/5で、タイトに決めて長く持たせたい日に。", url: "https://kantanseries.com/urutaba/" },
+      keepWax: { name: "うるたば", desc: "公式の位置づけは「タイトセンターパート」。セット力4/5・ツヤ3/5のマット系ワックスで、タイトに決めて長く持たせたい日に。", url: "https://kantanseries.com/urutaba/" },
       subWax: { name: "うるつや", desc: "動きをつけたい時に表面へ足すワックス。ウェットなツヤと束感が出ます。", url: "https://kantanseries.com/urutsuya/" },
       karteCut: "前髪目〜鼻下のセンターパートベース。耳裏が膨らまないようツーブロック＆毛量調整。"
     },
@@ -2102,7 +2107,7 @@
       ],
       mainWax: { name: "ふわもち", desc: "クレイ質感のマットワックス。アイロンのカールを残しやすい質感で、動画の仕上げでも使用。", url: "https://kantanseries.com/fuwamochi/" },
       keepWax: { name: "コンクリ", desc: "シリーズ最強のセット力のクレイワックス。カールをしっかり残して、長く持たせたい日に。", url: "https://kantanseries.com/concre/" },
-      subWax: { name: "うるたば", desc: "セット力4/5のマットワックス。カールと束感をもう少しホールドしたい日に。", url: "https://kantanseries.com/urutaba/" },
+      subWax: { name: "うるたば", desc: "セット力4/5・ツヤ3/5のマット系ワックス。カールと束感をもう少しホールドしたい日に。", url: "https://kantanseries.com/urutaba/" },
       karteCut: "重めマッシュベース。スパイラルで巻いた時に目元へ落ちる長さを計算してカット。"
     },
     upBang: {
@@ -2122,13 +2127,13 @@
         "仕上げの{main}は分け目から、根元にグッと押し込むようにつける。仕上げのスプレーは直接かけず、手になじませてから根元だけにつける（直接かけると頭皮の負担になるため）"
       ],
       mainWax: { name: "コンクリ", desc: "シリーズ最強のセット力のクレイワックス。立ち上げた前髪をしっかりキープします。", url: "https://kantanseries.com/concre/" },
-      keepWax: { name: "ふわもち", desc: "セット力5/5・ツヤ1/5のマットワックス。本命より軽く、ナチュラルに立ち上げたい日に。", url: "https://kantanseries.com/fuwamochi/" },
+      keepWax: { name: "ふわもち", desc: "セット力5/5・ツヤ1/5のマットワックス。コンクリより軽い付け心地で、立ち上げをしっかりキープしたい日に。", url: "https://kantanseries.com/fuwamochi/" },
       subWax: { name: "うるつや", desc: "動画でも使われているツヤ系ワックス。ツヤのある仕上がりに変えたい日に。", url: "https://kantanseries.com/urutsuya/" },
       karteCut: "前髪が立ち上がりやすいショートレイヤーベース。サイドはツーブロックでタイトに。"
     },
   };
 
-  // 設問データ（7問）
+  // 設問データ（6問）
   const questions = [
     {
       cat: "01 / FACE ARCHITECTURE",
@@ -2477,7 +2482,7 @@ let lastStyleName = "";
     const notesEl = document.getElementById("res-fit-notes");
     let notes = [];
     if (!personal) {
-      notes = ["これは図鑑からの表示です（未診断）。温度と処方は、診断を受けるとあなたの髪質・長さ・ダメージ歴に合わせて算出されます。"];
+      notes = ["これは図鑑からの表示です（未診断）。温度と処方は、診断を受けるとあなたの髪質・ダメージ歴に合わせて算出されます。"];
     } else {
       notes = (fitNotes || []).slice();
       if (tempInfo.capApplied) {
