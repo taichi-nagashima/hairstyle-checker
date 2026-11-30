@@ -1,0 +1,2745 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0A1430">
+  <title>DESIGN MOCK — 統一デザイン言語案｜SAIGEN SERIES</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500;600&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================================
+       SAIGEN SERIES — Unified Design Language Mock
+       Rule 1 (Light)  : 深紺 #0A1430 ベース＋コバルト深グローのみ
+                         (--grad-cinema / 紫・ピンク / 強青発光シャドウ廃止)
+       Rule 2 (Radius) : 0 (機械加工) / 16px (カード) / 999px (ピル・円) の3種のみ
+       Rule 3 (Weight) : 見出し 200/300, 本文 400, 強調最大 500 (700不使用)
+       Rule 4 (Font)   : 和文 Noto Sans JP (300/400/500), 欧文 Jost (200-600)
+       Rule 5 (Gold)   : グラデ金は大面積ディスプレイ3箇所のみ / 他はフラット金
+       Rule 6 (Motion) : 設問180ms白反転＋金帯遷移 / CTA active scale(.985) / アイロン translateY
+       Rule 7 (Index)  : スタート画面スタイル一覧は編集的テキストインデックス
+       Rule 8 (Signs)  : 外部リンク ↗︎ / 画面内誘導 円形矢印 / PR 統一バッジ
+       ========================================================= */
+    :root {
+      /* Color — 深紺ベース＋コバルト深光 */
+      --navy: #0A1430;
+      --navy-2: #0F1E48;
+      --navy-3: #17295E;
+      --night: #050914;
+      --black: #000000;
+      --metal: #8EA6CC;
+      --cobalt: #0B3A8F;
+
+      /* Gold — グラデーションは大面積ディスプレイ3箇所のみ */
+      --gold: #C6A15B;            /* 暗地フラット金 */
+      --gold-soft: #DCC08A;       /* 暗地ホバー用フラット金 */
+      --gold-pressed: #B58F49;    /* 暗地アクティブ用フラット金 */
+      --gold-deep: #7C5E27;       /* 明地フラット金 */
+      --gold-grad: linear-gradient(170deg, #FBE7A6 0%, #E9C36F 38%, #C3943F 62%, #F1D58B 100%);
+
+      /* Neutrals */
+      --white: #FFFFFF;
+      --w-90: rgba(255, 255, 255, 0.90);
+      --w-72: rgba(255, 255, 255, 0.72);
+      --w-56: rgba(255, 255, 255, 0.56);
+      --w-40: rgba(255, 255, 255, 0.48);
+      --w-line: rgba(255, 255, 255, 0.11);
+      --w-line-strong: rgba(255, 255, 255, 0.28);
+      --glass: rgba(255, 255, 255, 0.045);
+
+      --mist: #EDEFF3;
+      --card: #FFFFFF;
+      --ink: #191919;
+      --ink-2: #3F3F3F;
+      --ink-3: #5F5F5F;
+      --line: rgba(25, 25, 25, 0.12);
+      --line-strong: rgba(25, 25, 25, 0.28);
+      --rose: #E8576A;
+
+      /* Rule 1: 全画面共通の深紺 #0A1430 ＋ コバルト深グロー (.quiz-frame::before と同じ質) */
+      --bg-cobalt-deep:
+        radial-gradient(80% 48% at 92% -4%, rgba(44, 74, 134, 0.42) 0%, rgba(10, 22, 70, 0.22) 44%, transparent 72%),
+        radial-gradient(75% 46% at 0% 98%, rgba(11, 58, 143, 0.24) 0%, rgba(10, 20, 48, 0.12) 48%, transparent 72%),
+        linear-gradient(180deg, #0A1430 0%, #070E22 46%, #03060F 100%);
+
+      --bg-cobalt-section:
+        radial-gradient(78% 42% at 92% 4%, rgba(44, 74, 134, 0.36) 0%, rgba(10, 22, 70, 0.18) 46%, transparent 72%),
+        radial-gradient(72% 40% at 4% 90%, rgba(11, 58, 143, 0.22) 0%, rgba(10, 20, 48, 0.10) 48%, transparent 72%),
+        linear-gradient(180deg, #0A1430 0%, #060C1E 54%, #03060F 100%);
+
+      /* Rule 1: 紺系の柔らかい影（強青発光シャドウなし） */
+      --shadow-frame: 0 32px 72px -28px rgba(2, 6, 20, 0.88);
+      --shadow-navy: 0 24px 52px -24px rgba(3, 8, 24, 0.78);
+      --shadow-navy-sm: 0 12px 26px -14px rgba(3, 8, 24, 0.65);
+
+      /* Rule 2: 角丸は3種のみ（0 / 16px / pill） */
+      --r-machined: 0;
+      --r-card: 16px;
+      --r-pill: 999px;
+
+      /* Rule 4: 和文 Noto Sans JP (300/400/500), 欧文 Jost (200-600) */
+      --f-sans: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      --f-label: "Jost", "Noto Sans JP", sans-serif;
+      --f-display: "Jost", "Noto Sans JP", sans-serif;
+
+      --gutter: 20px;
+      --ease: cubic-bezier(.22, 1, .36, 1);
+      --ease-out: cubic-bezier(.16, 1, .3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      background: #040814;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--f-sans);
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--white);
+      line-height: 1.9;
+      letter-spacing: 0.05em;
+      background:
+        radial-gradient(60% 30% at 50% 0%, rgba(11, 58, 143, 0.16) 0%, transparent 70%),
+        #040814;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      -webkit-tap-highlight-color: transparent;
+      line-break: strict;
+      overflow-wrap: break-word;
+      text-wrap: pretty;
+      padding: 0 16px 88px;
+    }
+
+    button { font: inherit; color: inherit; -webkit-appearance: none; appearance: none; touch-action: manipulation; }
+    a { color: inherit; touch-action: manipulation; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; box-shadow: 0 0 0 4px rgba(10, 20, 48, 0.9); }
+
+    .en { font-family: var(--f-label); font-weight: 300; letter-spacing: 0.24em; text-transform: uppercase; }
+    .mono {
+      font-family: var(--f-label);
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      font-variant-numeric: tabular-nums lining-nums;
+      text-transform: uppercase;
+    }
+    .hidden { display: none !important; }
+
+    /* 短文の改行品質 */
+    .start-title, .q-heading, .style-main-title, .im-title, .gear-headline,
+    .pm-title, .pm-name, .pm-cand-name, .opt-title, .opt-desc, .v-tab-label,
+    .temp-label, .cta-primary, .yt-direct-btn > span:first-child, .style-index-ja {
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    @supports (word-break: auto-phrase) {
+      .start-title, .q-heading, .style-main-title, .im-title, .gear-headline,
+      .pm-title, .pm-name, .pm-cand-name, .opt-title, .opt-desc, .v-tab-label,
+      .temp-label, .cta-primary, .yt-direct-btn > span:first-child, .style-index-ja {
+        word-break: auto-phrase;
+      }
+    }
+
+    /* =========================================================
+       MOCK GALLERY SHELL (モック外枠)
+       ========================================================= */
+    .mock-banner {
+      max-width: 390px;
+      margin: 0 auto;
+      padding: 28px 0 24px;
+      border-bottom: 1px solid var(--w-line);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .mock-banner-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .mock-label {
+      font-family: var(--f-label);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+    }
+    .mock-loader-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px 4px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--w-line-strong);
+      background: transparent;
+      color: var(--w-72);
+      font-family: var(--f-label);
+      font-size: 9.5px;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      cursor: pointer;
+      transition: background-color .22s var(--ease), color .22s var(--ease), border-color .22s var(--ease);
+    }
+    @media (hover: hover) {
+      .mock-loader-btn:hover { background: var(--white); color: var(--navy); border-color: var(--white); }
+    }
+    .mock-loader-btn:active { transform: scale(0.985); }
+
+    .mock-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .mock-nav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px 4px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--w-line);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--w-72);
+      text-decoration: none;
+      font-family: var(--f-label);
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      transition: border-color .22s var(--ease), color .22s var(--ease), background-color .22s var(--ease);
+    }
+    @media (hover: hover) {
+      .mock-nav a:hover { border-color: var(--gold); color: var(--white); background: rgba(198, 161, 91, 0.08); }
+    }
+
+    .mock-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 64px;
+      margin-top: 32px;
+    }
+
+    .mock-unit {
+      width: 390px;
+      max-width: 100%;
+    }
+    .mock-unit-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding: 0 2px;
+    }
+    .mock-unit-title {
+      font-family: var(--f-label);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      color: var(--metal);
+    }
+    .mock-unit-note {
+      font-size: 10.5px;
+      font-weight: 400;
+      color: var(--w-56);
+      letter-spacing: 0.04em;
+    }
+
+    /* 390px スマートフォン画面フレーム */
+    .phone-frame {
+      width: 390px;
+      max-width: 100%;
+      border-radius: var(--r-card);
+      border: 1px solid rgba(142, 166, 204, 0.22);
+      background: var(--bg-cobalt-deep);
+      box-shadow: var(--shadow-frame);
+      overflow: hidden;
+      position: relative;
+      isolation: isolate;
+    }
+    .phone-frame--quiz {
+      min-height: 760px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* =========================================================
+       SHARED COMPONENTS (全3画面共通デザイン言語)
+       ========================================================= */
+
+    /* Topbar */
+    .topbar {
+      position: relative;
+      z-index: 10;
+      background: rgba(10, 20, 48, 0.72);
+      backdrop-filter: saturate(1.2) blur(18px);
+      -webkit-backdrop-filter: saturate(1.2) blur(18px);
+      border-bottom: 1px solid var(--w-line);
+    }
+    .topbar-inner {
+      height: 58px;
+      padding: 0 var(--gutter);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand-logo {
+      font-family: var(--f-label);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.24em;
+      color: var(--white);
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      white-space: nowrap;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px 4px 8px 0;
+    }
+    .brand-logo-img { height: 17px; width: auto; display: block; }
+
+    /* Rule 8: 画面内誘導ボタン（円形矢印ボタン意匠） */
+    .catalog-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: 1px solid var(--w-line-strong);
+      border-radius: var(--r-pill);
+      color: var(--white);
+      font-family: var(--f-label);
+      font-size: 9.5px;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      padding: 5px 6px 5px 12px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color .24s var(--ease), color .24s var(--ease), border-color .24s var(--ease), transform .16s var(--ease);
+    }
+    .circle-arrow {
+      display: inline-grid;
+      place-items: center;
+      border-radius: var(--r-pill);
+      flex-shrink: 0;
+      transition: background-color .24s var(--ease), border-color .24s var(--ease), color .24s var(--ease), transform .24s var(--ease);
+    }
+    .circle-arrow svg { display: block; }
+    .circle-arrow--xs {
+      width: 20px;
+      height: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: var(--w-90);
+    }
+    .circle-arrow--xs svg { width: 10px; height: 10px; }
+    .circle-arrow--sm {
+      width: 24px;
+      height: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: var(--w-72);
+    }
+    .circle-arrow--sm svg { width: 11px; height: 11px; }
+    .circle-arrow--md {
+      width: 28px;
+      height: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: var(--w-72);
+    }
+    .circle-arrow--md svg { width: 12px; height: 12px; }
+
+    @media (hover: hover) {
+      .catalog-trigger:hover { background: var(--white); color: var(--navy); border-color: var(--white); }
+      .catalog-trigger:hover .circle-arrow { background: var(--navy); border-color: var(--navy); color: var(--white); transform: translateX(1px); }
+    }
+    .catalog-trigger:active { transform: scale(0.985); }
+
+    /* Rule 8: 全画面統一 PR バッジ様式 */
+    .pr-note {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 10.5px;
+      font-weight: 400;
+      line-height: 1.75;
+      letter-spacing: 0.03em;
+      color: var(--w-56);
+      text-align: left;
+    }
+    .pr-badge {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 9px 2px;
+      border-radius: var(--r-pill);
+      border: 1px solid rgba(198, 161, 91, 0.55);
+      background: rgba(198, 161, 91, 0.10);
+      color: var(--gold);
+      font-family: var(--f-label);
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      line-height: 1.2;
+      vertical-align: middle;
+    }
+    .pr-note--light {
+      color: var(--ink-2);
+    }
+    .pr-note--light .pr-badge {
+      border-color: rgba(124, 94, 39, 0.45);
+      background: rgba(124, 94, 39, 0.07);
+      color: var(--gold-deep);
+    }
+
+    /* Rule 8: 外部リンク統一矢印 ↗︎ */
+    .ext-arrow {
+      display: inline-block;
+      font-family: var(--f-label);
+      font-weight: 400;
+      line-height: 1;
+      transition: transform .22s var(--ease);
+    }
+
+    .frame-inner {
+      padding: 0 var(--gutter);
+    }
+
+    /* =========================================================
+       SCREEN 01 — START SCREEN (スタート画面)
+       ========================================================= */
+    .start-screen {
+      padding: 28px var(--gutter) 36px;
+      text-align: center;
+    }
+    .start-en {
+      font-family: var(--f-label);
+      font-size: 10.5px;
+      font-weight: 400;
+      letter-spacing: 0.34em;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    /* Rule 3 (見出し300) / Rule 4 (Noto Sans JP) / Rule 5 (許可されたグラデーション金ディスプレイ①) */
+    .start-title {
+      font-family: var(--f-sans);
+      font-size: 36px;
+      font-weight: 300;
+      line-height: 1.3;
+      letter-spacing: 0.12em;
+      margin-bottom: 8px;
+      background: var(--gold-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+
+    /* 現行確定デザイン：楕円軌道ステージ */
+    .start-stage {
+      position: relative;
+      height: 236px;
+      margin: 4px calc(-1 * var(--gutter)) 10px;
+      overflow: hidden;
+    }
+    .orbit {
+      position: absolute;
+      width: 74%;
+      aspect-ratio: 1 / 1;
+      left: -46%;
+      top: 50%;
+      margin-top: -37%;
+      z-index: 1;
+      transform: scaleY(0.6);
+      transition: transform 0.9s cubic-bezier(.65, 0, .35, 1);
+    }
+    .orbit-dot {
+      position: absolute;
+      width: 82px;
+      height: 82px;
+      margin: -41px 0 0 -41px;
+    }
+    .orbit-dot--tall {
+      width: 92px;
+      height: 112px;
+      margin: -56px 0 0 -46px;
+    }
+    .orbit-dot-in {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.9s cubic-bezier(.65, 0, .35, 1);
+    }
+    .orbit-dot-in img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 10px 14px rgba(3, 8, 24, 0.50));
+    }
+    /* Rule 5: 許可されたグラデーション金ディスプレイ②（軌道の×） */
+    .stage-cross {
+      position: absolute;
+      left: 47.5%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--f-display);
+      font-size: 40px;
+      font-weight: 300;
+      line-height: 1;
+      background: var(--gold-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      z-index: 3;
+    }
+    /* Rule 6: アイロンの浮遊は transform: translateY キーフレーム */
+    .start-iron {
+      position: absolute;
+      right: 1%;
+      top: 50%;
+      width: 46%;
+      max-width: 190px;
+      height: auto;
+      transform: translateY(-50%);
+      filter: drop-shadow(0 20px 24px rgba(3, 8, 24, 0.56));
+      animation: ironFloat 6s ease-in-out infinite alternate;
+      will-change: transform;
+      z-index: 2;
+    }
+    @keyframes ironFloat {
+      from { transform: translateY(-50%); }
+      to   { transform: translateY(calc(-50% - 7px)); }
+    }
+
+    .start-lead {
+      font-size: 13.5px;
+      font-weight: 400;
+      line-height: 1.9;
+      color: var(--w-72);
+      margin-bottom: 22px;
+    }
+
+    /* Rule 3 (500), Rule 5 (フラット金), Rule 6 (hover/active scale .985), Rule 8 (円形矢印) */
+    .start-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 310px;
+      min-height: 54px;
+      padding: 6px 8px 6px 26px;
+      margin: 0 auto;
+      border: none;
+      border-radius: var(--r-pill);
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 14.5px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+      box-shadow: var(--shadow-navy-sm);
+      transition: background-color .24s var(--ease), transform .16s var(--ease), box-shadow .24s var(--ease);
+    }
+    .start-cta-text {
+      flex: 1;
+      text-align: center;
+      padding-left: 14px;
+    }
+    .start-cta .circle-arrow {
+      width: 36px;
+      height: 36px;
+      background: var(--navy);
+      border: 1px solid var(--navy);
+      color: var(--gold);
+    }
+    .start-cta .circle-arrow svg { width: 13px; height: 13px; }
+    @media (hover: hover) {
+      .start-cta:hover {
+        background: var(--gold-soft);
+        transform: translateY(-1px);
+      }
+      .start-cta:hover .circle-arrow {
+        transform: translateX(2px);
+        color: var(--white);
+      }
+    }
+    .start-cta:active {
+      transform: scale(0.985);
+      background: var(--gold-pressed);
+    }
+
+    .start-pr {
+      margin: 18px auto 34px;
+      max-width: 336px;
+    }
+    .start-pr a {
+      color: var(--gold);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Rule 7: 編集的テキストインデックス（写真グリッドを廃止） */
+    .style-index-block {
+      text-align: left;
+      padding-top: 22px;
+      border-top: 1px solid var(--w-line);
+    }
+    .style-index-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .style-index-kicker {
+      font-family: var(--f-label);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      color: var(--gold);
+    }
+    .style-index-count {
+      font-family: var(--f-label);
+      font-size: 10px;
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      color: var(--w-56);
+    }
+    .style-index-cap {
+      font-size: 11.5px;
+      font-weight: 400;
+      color: var(--w-56);
+      margin-bottom: 14px;
+    }
+    .style-index {
+      list-style: none;
+      border-top: 1px solid var(--w-line);
+    }
+    .style-index-item {
+      border-bottom: 1px solid var(--w-line);
+    }
+    .style-index-row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 28px 1fr 24px;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 2px;
+      background: transparent;
+      border: 0;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color .22s var(--ease);
+    }
+    .style-index-num {
+      font-family: var(--f-display);
+      font-size: 12px;
+      font-weight: 300;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+    }
+    .style-index-names {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    /* Rule 7: 英名 Jost 小文字キャップス */
+    .style-index-en {
+      font-family: var(--f-label);
+      font-size: 11.5px;
+      font-weight: 400;
+      letter-spacing: 0.16em;
+      line-height: 1.35;
+      font-variant-caps: small-caps;
+      color: var(--metal);
+      transition: color .22s var(--ease);
+    }
+    .style-index-ja {
+      font-family: var(--f-sans);
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.45;
+      letter-spacing: 0.04em;
+      color: var(--white);
+    }
+    @media (hover: hover) {
+      .style-index-row:hover { background: rgba(255, 255, 255, 0.03); }
+      .style-index-row:hover .style-index-en { color: var(--gold-soft); }
+      .style-index-row:hover .circle-arrow { background: var(--cobalt); border-color: var(--cobalt); color: var(--white); transform: translateX(2px); }
+    }
+    .style-index-row:active { transform: scale(0.992); }
+
+    /* =========================================================
+       SCREEN 02 — QUIZ SCREEN (Plan B 様式＋統一ルール)
+       ========================================================= */
+    .quiz-screen {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 28px var(--gutter) 26px;
+    }
+    .quiz-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+    }
+    .quiz-step-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+    /* Rule 2 (角丸0) / Rule 3 (500) / Rule 5 (フラット金) */
+    .q-num-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px 3px;
+      border-radius: var(--r-machined);
+      background: var(--gold);
+      color: var(--ink);
+      font-family: var(--f-label);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      line-height: 1.3;
+    }
+    .q-total {
+      font-family: var(--f-label);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      color: var(--w-56);
+    }
+    .q-category {
+      font-family: var(--f-label);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--metal);
+      white-space: nowrap;
+    }
+
+    /* 6分割・角丸0・フラット金ゲージ */
+    .step-segments {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 4px;
+      margin-top: 10px;
+    }
+    .seg {
+      height: 2px;
+      border-radius: var(--r-machined);
+      background: rgba(255, 255, 255, 0.14);
+      transition: background-color .35s var(--ease), opacity .35s var(--ease);
+    }
+    .seg.done { background: var(--gold); opacity: 0.48; }
+    .seg.active { background: var(--gold); opacity: 1; }
+
+    .quiz-body {
+      padding: 22px 0 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    /* Rule 3 (見出し300) / Rule 4 (Noto Sans JP) */
+    .q-heading {
+      font-family: var(--f-sans);
+      font-size: 22px;
+      font-weight: 300;
+      line-height: 1.56;
+      letter-spacing: 0.05em;
+      font-feature-settings: "palt";
+      color: var(--white);
+      margin-bottom: 18px;
+    }
+
+    /* 機械加工スレートプレート (角丸0) */
+    .opt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .opt-list.grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 10px;
+    }
+    .opt-card {
+      position: relative;
+      width: 100%;
+      border-radius: var(--r-machined);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: linear-gradient(108deg, rgba(24, 38, 76, 0.72) 0%, rgba(11, 16, 30, 0.88) 54%, rgba(6, 8, 14, 0.96) 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      color: var(--white);
+      text-align: left;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: background-color .16s var(--ease), border-color .16s var(--ease), color .16s var(--ease), transform .14s var(--ease);
+    }
+    /* Rule 5: 選択時の金帯はフラット --gold */
+    .opt-card::before {
+      content: "";
+      position: absolute;
+      left: -1px;
+      top: -1px;
+      bottom: -1px;
+      width: 4px;
+      background: var(--gold);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .14s var(--ease);
+    }
+    .opt-list:not(.grid-2) .opt-card {
+      display: grid;
+      grid-template-columns: 40px 1fr 28px;
+      align-items: center;
+      gap: 12px;
+      min-height: 72px;
+      padding: 13px 14px 13px 14px;
+    }
+    .opt-list:not(.grid-2) .opt-num {
+      align-self: stretch;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-right: 10px;
+      border-right: 1px solid rgba(255, 255, 255, 0.10);
+      font-family: var(--f-label);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--metal);
+      transition: color .16s var(--ease), border-color .16s var(--ease);
+    }
+    .opt-body { min-width: 0; }
+    .opt-title {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 500;
+      line-height: 1.48;
+      letter-spacing: 0.04em;
+      color: var(--white);
+      transition: color .16s var(--ease);
+    }
+    .opt-desc {
+      display: block;
+      margin-top: 3px;
+      font-size: 11.5px;
+      font-weight: 400;
+      line-height: 1.62;
+      letter-spacing: 0.03em;
+      color: rgba(255, 255, 255, 0.62);
+      transition: color .16s var(--ease);
+    }
+    .opt-arrow .ico-check, .opt-status .ico-check { display: none; }
+    .opt-status svg { width: 11px; height: 11px; display: block; }
+
+    @media (hover: hover) {
+      .opt-card:not(.selected):hover {
+        border-color: rgba(142, 166, 204, 0.48);
+        background: linear-gradient(108deg, rgba(32, 54, 108, 0.80) 0%, rgba(14, 22, 46, 0.92) 56%, rgba(7, 10, 20, 0.96) 100%);
+      }
+      .opt-card:not(.selected):hover .opt-num { color: var(--white); }
+      .opt-card:not(.selected):hover .opt-arrow { background: var(--cobalt); border-color: var(--cobalt); color: var(--white); transform: translateX(2px); }
+      .opt-card:not(.selected):hover .opt-status { border-color: var(--metal); }
+    }
+    .opt-card:active { transform: scale(0.992); }
+
+    /* 選択済み：純白反転 × フラット金帯 × 濃紺チェック（180ms表示） */
+    .opt-card.selected {
+      background: var(--white);
+      border-color: var(--white);
+      color: var(--ink);
+      box-shadow: var(--shadow-navy-sm);
+    }
+    .opt-card.selected::before { opacity: 1; }
+    .opt-list:not(.grid-2) .opt-card.selected .opt-num {
+      color: var(--gold-deep);
+      font-weight: 500;
+      border-right-color: rgba(25, 25, 25, 0.12);
+    }
+    .opt-card.selected .opt-title { color: var(--ink); font-weight: 500; }
+    .opt-card.selected .opt-desc { color: var(--ink-2); }
+    .opt-card.selected .opt-arrow { background: var(--navy); border-color: var(--navy); color: var(--white); }
+    .opt-card.selected .opt-arrow .ico-arrow { display: none; }
+    .opt-card.selected .opt-arrow .ico-check { display: block; }
+
+    /* Grid variant (Q1) */
+    .grid-2 .opt-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 178px;
+      padding: 13px 14px 16px;
+      background: linear-gradient(142deg, rgba(24, 38, 76, 0.72) 0%, rgba(11, 16, 30, 0.88) 54%, rgba(6, 8, 14, 0.96) 100%);
+    }
+    .grid-2 .opt-card::before {
+      left: -1px;
+      right: -1px;
+      top: -1px;
+      bottom: auto;
+      width: auto;
+      height: 3px;
+      background: var(--gold);
+    }
+    .grid-2 .opt-card.selected { background: var(--white); }
+    .grid-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 9px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      transition: border-color .16s var(--ease);
+    }
+    .grid-2 .opt-num {
+      font-family: var(--f-label);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: var(--metal);
+      transition: color .16s var(--ease);
+    }
+    .opt-status {
+      width: 20px;
+      height: 20px;
+      border-radius: var(--r-pill);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      display: grid;
+      place-items: center;
+      color: transparent;
+      transition: background-color .16s var(--ease), border-color .16s var(--ease), color .16s var(--ease);
+    }
+    .grid-2 .opt-card.selected .grid-head { border-bottom-color: rgba(25, 25, 25, 0.10); }
+    .grid-2 .opt-card.selected .opt-num { color: var(--gold-deep); font-weight: 500; }
+    .grid-2 .opt-card.selected .opt-status { background: var(--navy); border-color: var(--navy); color: var(--white); }
+    .grid-2 .opt-card.selected .opt-status .ico-check { display: block; }
+    .opt-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 0 14px;
+    }
+    .opt-visual::before, .opt-visual::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      background: rgba(142, 166, 204, 0.14);
+      transition: background-color .16s var(--ease);
+    }
+    .opt-visual::before { width: 64px; height: 1px; }
+    .opt-visual::after { width: 1px; height: 58px; }
+    .grid-2 .opt-card.selected .opt-visual::before,
+    .grid-2 .opt-card.selected .opt-visual::after { background: rgba(124, 94, 39, 0.18); }
+    .opt-icon {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: 46px;
+      height: 46px;
+      color: var(--w-90);
+      transition: color .16s var(--ease);
+    }
+    .opt-icon * { stroke: currentColor; stroke-width: 1.3; fill: rgba(142, 166, 204, 0.05); }
+    .grid-2 .opt-card.selected .opt-icon { color: var(--navy); }
+    .grid-2 .opt-card.selected .opt-icon * { stroke-width: 1.5; fill: rgba(10, 20, 48, 0.06); }
+
+    /* 戻るボタン：既存円形矢印ボタン意匠 */
+    .quiz-footer-bar {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 44px;
+    }
+    .q-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      min-height: 44px;
+      padding: 6px 20px 6px 7px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--w-line-strong);
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--w-72);
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: border-color .22s var(--ease), color .22s var(--ease), background-color .22s var(--ease), transform .16s var(--ease);
+    }
+    .back-ico {
+      width: 30px;
+      height: 30px;
+      border-radius: var(--r-pill);
+      background: rgba(255, 255, 255, 0.10);
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      transition: background-color .22s var(--ease), color .22s var(--ease), transform .22s var(--ease);
+    }
+    .back-ico svg { width: 13px; height: 13px; display: block; }
+    @media (hover: hover) {
+      .q-back-btn:hover { border-color: var(--white); color: var(--white); background: rgba(255, 255, 255, 0.06); }
+      .q-back-btn:hover .back-ico { background: var(--white); color: var(--navy); transform: translateX(-2px); }
+    }
+    .q-back-btn:active { border-color: var(--gold); color: var(--white); transform: scale(0.985); }
+
+    .quiz-motion-hint {
+      font-family: var(--f-label);
+      font-size: 9.5px;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      color: var(--w-56);
+    }
+
+    @keyframes qPanelIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .quiz-step-anim {
+      animation: qPanelIn .32s var(--ease-out);
+    }
+
+    /* =========================================================
+       SCREEN 03 — RESULT SCREEN (明暗リズム：暗 → 白 → 霧 → 暗)
+       ========================================================= */
+
+    /* --- 1. HERO (暗：深紺＋コバルト深グロー、ピンク・紫なし) --- */
+    .res-hero {
+      padding: 28px var(--gutter) 44px;
+    }
+    .ed-eyebrow {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--w-line);
+      font-size: 10px;
+      color: var(--w-56);
+      white-space: nowrap;
+    }
+    .ed-eyebrow-tag {
+      color: var(--gold);
+      border: 1px solid rgba(198, 161, 91, 0.55);
+      border-radius: var(--r-pill);
+      padding: 5px 13px 4px;
+      letter-spacing: 0.18em;
+      font-weight: 500;
+    }
+    .ed-header {
+      padding: 36px 0 28px;
+    }
+    .style-en-sub {
+      display: block;
+      font-family: var(--f-label);
+      font-size: 10.5px;
+      font-weight: 400;
+      letter-spacing: 0.3em;
+      color: var(--metal);
+      margin-bottom: 12px;
+    }
+    /* Rule 3 (見出し300) / Rule 4 (Noto Sans JP) / Rule 5 (許可されたグラデーション金ディスプレイ③) */
+    .style-main-title {
+      font-family: var(--f-sans);
+      font-size: 28px;
+      font-weight: 300;
+      line-height: 1.4;
+      letter-spacing: 0.04em;
+      font-feature-settings: "palt";
+      background: var(--gold-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--w-line);
+      border-radius: var(--r-card);
+      background: var(--glass);
+      margin-bottom: 24px;
+    }
+    .spec-cell {
+      padding: 16px 6px 15px;
+      text-align: center;
+      position: relative;
+    }
+    .spec-cell + .spec-cell::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 16px;
+      bottom: 16px;
+      width: 1px;
+      background: var(--w-line);
+    }
+    .spec-label {
+      display: block;
+      font-family: var(--f-label);
+      font-size: 9.5px;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      color: var(--w-40);
+      white-space: nowrap;
+    }
+    .spec-val {
+      font-family: var(--f-display);
+      font-size: 19px;
+      font-weight: 300;
+      letter-spacing: 0.06em;
+      margin-top: 5px;
+      line-height: 1.3;
+      white-space: nowrap;
+      color: var(--white);
+    }
+    .spec-val--gold {
+      color: var(--gold);
+      letter-spacing: 0.12em;
+    }
+
+    .res-hero .pr-note {
+      margin-bottom: 14px;
+    }
+
+    /* Visual stage (フルブリード暗紺パネル・コバルト深光のみ) */
+    .visual-stage {
+      position: relative;
+      background:
+        radial-gradient(70% 50% at 50% 55%, rgba(44, 74, 134, 0.24) 0%, transparent 72%),
+        linear-gradient(180deg, #0D1A40 0%, #071026 60%, #03060F 100%);
+      color: var(--white);
+      overflow: hidden;
+      margin: 0 calc(-1 * var(--gutter));
+      border-top: 1px solid var(--w-line);
+      border-bottom: 1px solid var(--w-line);
+    }
+    .visual-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      margin: 16px var(--gutter) 0;
+      padding: 4px;
+      border: 1px solid var(--w-line);
+      border-radius: var(--r-pill);
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .v-tab {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: transparent;
+      border: 0;
+      border-radius: var(--r-pill);
+      color: var(--w-56);
+      padding: 9px 10px;
+      cursor: pointer;
+      transition: color .25s var(--ease), background-color .25s var(--ease);
+    }
+    .v-tab.active { color: var(--navy); background: var(--white); }
+    .v-tab-no {
+      font-family: var(--f-label);
+      font-size: 9.5px;
+      font-weight: 400;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+    }
+    .v-tab.active .v-tab-no { color: var(--gold-deep); }
+    .v-tab-label {
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.4;
+      letter-spacing: 0.03em;
+    }
+
+    .video-hero-caption {
+      margin-top: 14px;
+      padding: 0 var(--gutter);
+      font-size: 12.5px;
+      font-weight: 400;
+      line-height: 1.75;
+      color: var(--w-90);
+    }
+    .video-hero-caption strong {
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    .photo-pane {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      margin-top: 14px;
+      background: #02050E;
+    }
+    .photo-pane img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .yt-play {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 58px;
+      height: 58px;
+      border-radius: var(--r-pill);
+      background: rgba(10, 20, 48, 0.76);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.52);
+      display: grid;
+      place-items: center;
+      padding-left: 3px;
+      cursor: pointer;
+      box-shadow: var(--shadow-navy-sm);
+      transition: background-color .22s var(--ease), border-color .22s var(--ease), transform .18s var(--ease);
+    }
+    @media (hover: hover) {
+      .yt-play:hover { background: var(--cobalt); border-color: var(--white); transform: translate(-50%, -50%) scale(1.04); }
+    }
+    .yt-play:active { transform: translate(-50%, -50%) scale(0.96); }
+
+    .blueprint-pane {
+      padding: 20px var(--gutter) 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background-image:
+        linear-gradient(rgba(142, 166, 204, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(142, 166, 204, 0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+      background-position: center;
+    }
+    .diagram-svg-wrap {
+      width: 100%;
+      max-width: 280px;
+      height: 224px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .diagram-svg-wrap svg text {
+      font-family: var(--f-sans);
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+    .diagram-legend {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-top: 1px solid var(--w-line);
+      padding-top: 12px;
+      margin-top: 8px;
+    }
+    .legend-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10.5px;
+      color: var(--w-72);
+    }
+    .heat-dot {
+      width: 18px;
+      height: 3px;
+      border-radius: var(--r-pill);
+      background: var(--rose);
+      display: inline-block;
+    }
+    .diagram-cap {
+      font-family: var(--f-label);
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      color: var(--w-40);
+    }
+
+    .ed-body {
+      padding: 28px 0 22px;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 2;
+      color: var(--w-72);
+    }
+    /* Rule 2: 20px → 16px に統一 */
+    .fit-notes {
+      list-style: disc;
+      border: 1px solid var(--w-line);
+      border-radius: var(--r-card);
+      background: var(--glass);
+      padding: 15px 18px 15px 34px;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.8;
+      color: var(--w-72);
+    }
+    .fit-notes li + li { margin-top: 6px; }
+    .fit-notes li::marker { color: var(--gold); }
+
+    /* --- 2. IRON SKILL & PRODUCT (暗：--grad-cinema 廃止 → 深紺＋コバルト深グロー) --- */
+    .iron-master-module {
+      background: var(--bg-cobalt-section);
+      border-top: 1px solid var(--w-line);
+      padding: 52px var(--gutter) 56px;
+    }
+    .im-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--gold);
+      border: 1px solid rgba(198, 161, 91, 0.55);
+      border-radius: var(--r-pill);
+      font-family: var(--f-label);
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      padding: 6px 14px 5px 12px;
+      margin-bottom: 18px;
+    }
+    .im-tag::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: var(--r-pill);
+      background: currentColor;
+    }
+    /* Rule 3 (見出し300) */
+    .im-title {
+      font-family: var(--f-sans);
+      font-size: 24px;
+      font-weight: 300;
+      line-height: 1.5;
+      letter-spacing: 0.05em;
+      font-feature-settings: "palt";
+      color: var(--white);
+      margin-bottom: 24px;
+    }
+
+    .temp-display {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 22px 20px 20px;
+      margin-bottom: 14px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--w-line);
+      border-radius: var(--r-card);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+    .temp-label {
+      font-size: 11.5px;
+      font-weight: 400;
+      color: var(--w-72);
+      line-height: 1.6;
+    }
+    /* Rule 3 (数字ディスプレイ200) */
+    .temp-number {
+      font-family: var(--f-display);
+      font-size: 62px;
+      font-weight: 200;
+      line-height: 1;
+      letter-spacing: 0.01em;
+      background: linear-gradient(180deg, #FFFFFF 12%, var(--metal) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+
+    /* Rule 2 (12px → 16px) / Rule 3 (700 → 500) */
+    .safety-box {
+      position: relative;
+      margin: 0 0 22px;
+      padding: 14px 16px 14px 20px;
+      border: 1px solid var(--w-line);
+      border-radius: var(--r-card);
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .safety-box::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 14px;
+      bottom: 14px;
+      width: 2px;
+      border-radius: var(--r-pill);
+      background: var(--gold);
+    }
+    .safety-box-title {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--w-90);
+      margin-bottom: 6px;
+    }
+    .safety-box ul {
+      list-style: disc;
+      padding-left: 16px;
+    }
+    .safety-box li {
+      font-size: 11.5px;
+      font-weight: 400;
+      line-height: 1.75;
+      color: var(--w-72);
+    }
+    .safety-box li + li { margin-top: 3px; }
+
+    .motion-steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 20px;
+      border-top: 1px solid var(--w-line);
+    }
+    .motion-steps li {
+      display: grid;
+      grid-template-columns: 40px 1fr;
+      align-items: baseline;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--w-line);
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.85;
+      color: var(--w-90);
+    }
+    .motion-steps .step-idx {
+      font-family: var(--f-display);
+      font-size: 22px;
+      font-weight: 200;
+      line-height: 1;
+      color: var(--gold);
+    }
+
+    /* Rule 8: YouTube外部リンク → ↗︎ 統一 */
+    .yt-direct-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      min-height: 54px;
+      padding: 8px 8px 8px 20px;
+      margin-bottom: 34px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--w-line-strong);
+      border-radius: var(--r-pill);
+      color: var(--white);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 400;
+      line-height: 1.5;
+      transition: background-color .22s var(--ease), border-color .22s var(--ease), transform .16s var(--ease);
+    }
+    .yt-badge {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--f-label);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: var(--navy);
+      background: var(--gold);
+      border-radius: var(--r-pill);
+      padding: 9px 14px 8px;
+      white-space: nowrap;
+    }
+    @media (hover: hover) {
+      .yt-direct-btn:hover { border-color: var(--white); background: rgba(255, 255, 255, 0.07); }
+      .yt-direct-btn:hover .ext-arrow { transform: translate(1px, -1px); }
+    }
+    .yt-direct-btn:active { transform: scale(0.985); }
+
+    .iron-master-module > .pr-note {
+      margin-bottom: 14px;
+    }
+
+    /* Rule 1 (ピンクオーロラ廃止 / 強青発光シャドウ廃止 → 紺系柔らか影)
+       Rule 2 (20px → 16px, gear-img 14px → 16px) */
+    .iron-product-box {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: 20px 18px 22px;
+      background:
+        radial-gradient(88% 58% at 100% 0%, rgba(44, 74, 134, 0.34) 0%, transparent 62%),
+        radial-gradient(88% 68% at 0% 100%, rgba(11, 58, 143, 0.24) 0%, transparent 64%),
+        linear-gradient(165deg, #122352 0%, #0A1430 48%, #040814 100%);
+      border: 1px solid rgba(142, 166, 204, 0.22);
+      border-radius: var(--r-card);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), var(--shadow-navy);
+    }
+    .iron-product-box::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: linear-gradient(118deg, transparent 38%, rgba(255, 255, 255, 0.06) 48%, transparent 58%);
+    }
+    .gear-img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      border-radius: var(--r-card);
+      margin-bottom: 18px;
+    }
+    .gear-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--f-label);
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      line-height: 1.5;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+    .gear-eyebrow::before {
+      content: "";
+      flex-shrink: 0;
+      width: 16px;
+      height: 5px;
+      border-radius: var(--r-pill);
+      background: var(--gold);
+    }
+    /* Rule 3 (見出し300) */
+    .gear-headline {
+      font-family: var(--f-sans);
+      font-size: 22px;
+      font-weight: 300;
+      line-height: 1.48;
+      letter-spacing: 0.04em;
+      font-feature-settings: "palt";
+      color: var(--white);
+      margin-bottom: 14px;
+    }
+    .gear-solution-text {
+      font-size: 12.5px;
+      font-weight: 400;
+      line-height: 1.9;
+      color: var(--w-72);
+      margin-bottom: 18px;
+    }
+    .gear-spec {
+      border-top: 1px solid var(--w-line);
+      padding-top: 14px;
+      margin-bottom: 20px;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.8;
+      color: var(--w-90);
+    }
+    /* Rule 8: 外部リンクCTA → CSSシェブロン廃止、↗︎ に統一 */
+    .cta-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 54px;
+      padding: 12px 20px;
+      background: var(--white);
+      color: var(--navy);
+      border: 0;
+      border-radius: var(--r-pill);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.45;
+      letter-spacing: 0.06em;
+      box-shadow: var(--shadow-navy-sm);
+      transition: background-color .22s var(--ease), color .22s var(--ease), transform .16s var(--ease);
+    }
+    @media (hover: hover) {
+      .cta-primary:hover { background: var(--gold-soft); }
+      .cta-primary:hover .ext-arrow { transform: translate(1px, -1px); }
+    }
+    .cta-primary:active { transform: scale(0.985); background: var(--gold); }
+
+    /* --- 3. LINEUP / WAX (白セクション：暗→白の切替) --- */
+    .pairing-module {
+      background: var(--white);
+      color: var(--ink);
+      padding: 48px var(--gutter) 52px;
+    }
+    .pairing-module > .pr-note {
+      margin-bottom: 22px;
+    }
+    .pm-head {
+      padding-bottom: 24px;
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 8px;
+    }
+    .pm-kicker {
+      font-family: var(--f-label);
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      color: var(--ink-3);
+    }
+    /* Rule 3 (見出し300) */
+    .pm-title {
+      font-family: var(--f-sans);
+      font-size: 28px;
+      font-weight: 300;
+      line-height: 1.38;
+      letter-spacing: 0.05em;
+      font-feature-settings: "palt";
+      color: var(--ink);
+    }
+    .pm-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .pm-item {
+      padding: 24px 20px 20px;
+      background: var(--mist);
+      border-radius: var(--r-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .pm-role {
+      display: block;
+      font-family: var(--f-label);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      color: var(--gold-deep);
+      margin-bottom: 10px;
+    }
+    .pm-img {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+      display: block;
+      margin-bottom: 10px;
+    }
+    /* Rule 3: 主役 .pm-name (22px / 400) */
+    .pm-name {
+      font-family: var(--f-sans);
+      font-size: 22px;
+      font-weight: 400;
+      line-height: 1.45;
+      letter-spacing: 0.05em;
+      font-feature-settings: "palt";
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .pm-desc {
+      font-size: 12.5px;
+      font-weight: 400;
+      line-height: 1.85;
+      color: var(--ink-2);
+    }
+    .pm-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 46px;
+      padding: 0 20px;
+      border: 1px solid var(--ink);
+      border-radius: var(--r-pill);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      transition: background-color .22s var(--ease), color .22s var(--ease), transform .16s var(--ease);
+    }
+    @media (hover: hover) {
+      .pm-link:hover { background: var(--ink); color: var(--white); }
+      .pm-link:hover .ext-arrow { transform: translate(1px, -1px); }
+    }
+    .pm-link:active { background: var(--ink); color: var(--white); transform: scale(0.985); }
+
+    /* ワックス候補セクション（主役 vs 脇役ウェイト検証） */
+    .pm-cands {
+      margin-top: 26px;
+      border-top: 1px solid var(--line-strong);
+      padding-top: 22px;
+    }
+    .pm-cands-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    /* Rule 3: 700 → 400 */
+    .pm-cands-title {
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--ink);
+      letter-spacing: 0.04em;
+    }
+    .pm-cand-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .pm-cand {
+      padding: 18px 18px 16px;
+      background: var(--mist);
+      border-radius: var(--r-card);
+    }
+    .pm-cand-img {
+      width: 60px;
+      height: 60px;
+      object-fit: contain;
+      display: block;
+      margin-bottom: 8px;
+    }
+    /* Rule 3: 脇役 .pm-cand-name は 17px / 400（主役22px/400より重くしない） */
+    .pm-cand-name {
+      font-family: var(--f-sans);
+      font-size: 17px;
+      font-weight: 400;
+      line-height: 1.45;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    /* Rule 3 (700 → 500) / Rule 8 (↗︎ 統一) */
+    .pm-cand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      transition: color .2s var(--ease);
+    }
+    @media (hover: hover) {
+      .pm-cand-link:hover { color: var(--gold-deep); }
+    }
+    .pm-spray {
+      margin-top: 16px;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.8;
+      color: var(--ink-2);
+    }
+    .pm-spray a {
+      color: var(--ink);
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* --- 4. FURTHER NOTES (霧セクション：白→霧の切替) --- */
+    .notes {
+      counter-reset: note;
+      background: var(--mist);
+      color: var(--ink);
+      padding: 40px var(--gutter) 44px;
+    }
+    .notes-head {
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line-strong);
+      font-family: var(--f-display);
+      font-size: 22px;
+      font-weight: 200;
+      letter-spacing: 0.16em;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+    details.minimal-acc {
+      border-bottom: 1px solid var(--line);
+    }
+    details.minimal-acc summary {
+      position: relative;
+      display: block;
+      list-style: none;
+      padding: 20px 44px 20px 34px;
+      font-size: 13.5px;
+      font-weight: 400;
+      line-height: 1.65;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      cursor: pointer;
+      user-select: none;
+    }
+    details.minimal-acc summary::-webkit-details-marker { display: none; }
+    details.minimal-acc summary::before {
+      counter-increment: note;
+      content: counter(note, decimal-leading-zero);
+      position: absolute;
+      left: 0;
+      top: 22px;
+      font-family: var(--f-display);
+      font-size: 12px;
+      font-weight: 300;
+      letter-spacing: 0.06em;
+      color: var(--gold-deep);
+    }
+    details.minimal-acc summary::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 50%;
+      width: 30px;
+      height: 30px;
+      margin-top: -15px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--r-pill);
+      background:
+        linear-gradient(var(--ink), var(--ink)) center / 10px 1px no-repeat,
+        linear-gradient(var(--ink), var(--ink)) center / 1px 10px no-repeat;
+      transition: transform .3s var(--ease-out);
+    }
+    details[open].minimal-acc summary::after { transform: rotate(45deg); }
+    .acc-content {
+      padding: 0 0 22px 34px;
+      font-size: 12.5px;
+      font-weight: 400;
+      line-height: 1.9;
+      color: var(--ink-2);
+    }
+    /* Rule 2: オーダー表も 18px → 16px に統一 */
+    .karte-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      background: var(--navy);
+      color: var(--white);
+      border-radius: var(--r-card) var(--r-card) 0 0;
+      font-size: 11.5px;
+      font-weight: 500;
+    }
+    .karte-label .mono { font-size: 9.5px; color: var(--gold); }
+    .karte-mini {
+      list-style: none;
+      background: var(--white);
+      border: 1px solid var(--navy);
+      border-top: 0;
+      border-radius: 0 0 var(--r-card) var(--r-card);
+      padding: 4px 14px;
+    }
+    .karte-mini li {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      gap: 10px;
+      padding: 11px 0;
+      font-size: 12px;
+      color: var(--ink);
+    }
+    .karte-mini li + li { border-top: 1px dashed var(--line-strong); }
+    .karte-mini strong { font-size: 10px; font-weight: 500; color: var(--ink-3); }
+
+    /* --- 5. RESULT FOOTER (暗セクション：霧→暗の着地) --- */
+    .res-bottom-dark {
+      background: var(--bg-cobalt-deep);
+      padding: 32px var(--gutter) 28px;
+      border-top: 1px solid var(--w-line);
+    }
+    .res-again-btn {
+      width: 100%;
+      min-height: 52px;
+      padding: 6px 20px 6px 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid var(--w-line-strong);
+      border-radius: var(--r-pill);
+      background: transparent;
+      color: var(--white);
+      font-family: var(--f-label);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.24em;
+      cursor: pointer;
+      transition: background-color .22s var(--ease), color .22s var(--ease), border-color .22s var(--ease), transform .16s var(--ease);
+    }
+    .res-again-btn .back-ico {
+      width: 34px;
+      height: 34px;
+    }
+    .res-again-label {
+      flex: 1;
+      text-align: center;
+      padding-right: 26px;
+    }
+    @media (hover: hover) {
+      .res-again-btn:hover { background: var(--white); color: var(--navy); border-color: var(--white); }
+      .res-again-btn:hover .back-ico { background: var(--navy); color: var(--white); transform: translateX(-2px); }
+    }
+    .res-again-btn:active { transform: scale(0.985); }
+
+    .foot-brand {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--w-line);
+      font-family: var(--f-label);
+      font-size: 9px;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      color: var(--w-40);
+    }
+    .foot-brand span:first-child { color: var(--w-72); letter-spacing: 0.28em; }
+
+    /* =========================================================
+       LOADER PREVIEW OVERLAY (現行確定ローダーの世界観を保持)
+       ========================================================= */
+    .loader-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: #000000;
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .7s ease, visibility .7s;
+      cursor: pointer;
+    }
+    .loader-overlay.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .loader-inner { text-align: center; padding: 0 24px; }
+    .intro-logo-draw { width: 120px; height: auto; display: block; margin: 0 auto 22px; }
+    .intro-draw-path {
+      fill: none;
+      stroke: #FFFFFF;
+      stroke-width: 46;
+      stroke-linecap: butt;
+      stroke-linejoin: round;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+    }
+    .intro-draw-hand { stroke-width: 36; }
+    .loader-overlay.is-play .intro-draw-path {
+      transition: stroke-dashoffset 1.6s cubic-bezier(.65, 0, .35, 1) .15s;
+      stroke-dashoffset: 0;
+    }
+    .loader-overlay.is-play .intro-draw-hand {
+      transition: stroke-dashoffset .5s ease-out 1.7s;
+      stroke-dashoffset: 0;
+    }
+    .intro-draw-full { opacity: 0; }
+    .loader-overlay.is-play .intro-draw-full { opacity: 1; transition: opacity .4s ease 2.15s; }
+    .intro-collab {
+      font-family: var(--f-label);
+      font-size: 11.5px;
+      font-weight: 300;
+      letter-spacing: 0.22em;
+      text-indent: 0.22em;
+      color: var(--white);
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity .9s ease 1.85s, transform .9s ease 1.85s;
+    }
+    .intro-collab .intro-x { color: var(--gold); }
+    .loader-overlay.is-play .intro-collab { opacity: 1; transform: none; }
+    .loader-close-hint {
+      margin-top: 28px;
+      font-family: var(--f-label);
+      font-size: 9.5px;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      color: var(--w-40);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      .orbit, .orbit-dot-in, .start-iron { animation: none; transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- モック上部表記 -->
+  <header class="mock-banner">
+    <div class="mock-banner-top">
+      <p class="mock-label">DESIGN MOCK — 統一デザイン言語案</p>
+      <button type="button" class="mock-loader-btn" id="preview-loader-btn">LOADER PREVIEW</button>
+    </div>
+    <nav class="mock-nav" aria-label="モック画面インデックス">
+      <a href="#screen-start">01 START</a>
+      <a href="#screen-quiz">02 QUIZ (Q1)</a>
+      <a href="#screen-result">03 RESULT</a>
+    </nav>
+  </header>
+
+  <main class="mock-stack">
+
+    <!-- =========================================================
+         ① スタート画面 (390px)
+         ========================================================= -->
+    <section class="mock-unit" id="screen-start" aria-label="モック1：スタート画面">
+      <div class="mock-unit-head">
+        <span class="mock-unit-title">01 / START SCREEN</span>
+        <span class="mock-unit-note">390px — 軌道＋テキストインデックス</span>
+      </div>
+
+      <div class="phone-frame">
+        <div class="topbar">
+          <div class="topbar-inner">
+            <button type="button" class="brand-logo" onclick="document.getElementById('screen-start').scrollIntoView({behavior:'smooth'})">
+              <img class="brand-logo-img" src="saigen-logo-mark.png" alt="">
+              <span>SAIGEN SERIES</span>
+            </button>
+            <button type="button" class="catalog-trigger" onclick="document.getElementById('start-style-index').scrollIntoView({behavior:'smooth', block:'center'})">
+              <span>ALL 5 STYLES</span>
+              <span class="circle-arrow circle-arrow--xs" aria-hidden="true">
+                <svg viewBox="0 0 14 14" fill="none"><path d="M2.5 7H11.5M8 3.5L11.5 7L8 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div class="start-screen">
+          <p class="start-en" aria-hidden="true">HAIR SET DIAGNOSIS</p>
+          <h1 class="start-title">ヘアセット診断</h1>
+
+          <div class="start-stage">
+            <div class="orbit" id="mock-orbit" aria-hidden="true">
+              <span class="orbit-dot" style="left:75.0%; top:6.7%;"><span class="orbit-dot-in"><img src="kantan-fuwamochi-trim.png" alt="ふわもち"></span></span>
+              <span class="orbit-dot" style="left:100.0%; top:50.0%;"><span class="orbit-dot-in"><img src="kantan-urutsuya-trim.png" alt="うるつや"></span></span>
+              <span class="orbit-dot orbit-dot--tall" style="left:75.0%; top:93.3%;"><span class="orbit-dot-in"><img src="kantan-nuance-trim.png" alt="ニュアンス"></span></span>
+              <span class="orbit-dot" style="left:25.0%; top:93.3%;"><span class="orbit-dot-in"><img src="kantan-urutaba-trim.png" alt="うるたば"></span></span>
+              <span class="orbit-dot" style="left:0.0%; top:50.0%;"><span class="orbit-dot-in"><img src="kantan-yurutaba-trim.png" alt="ゆるたば"></span></span>
+              <span class="orbit-dot" style="left:25.0%; top:6.7%;"><span class="orbit-dot-in"><img src="kantan-concre-trim.png" alt="コンクリ"></span></span>
+            </div>
+            <div class="stage-cross" aria-hidden="true">&times;</div>
+            <img class="start-iron" src="iron-float.png" alt="SAIGEN SERIES スタイリングアイロン SS-S01" width="531" height="482">
+          </div>
+
+          <p class="start-lead">みかみ監修。<br>6つの質問で、似合うスタイル・温度・ワックスが分かります。</p>
+
+          <button type="button" class="start-cta" onclick="document.getElementById('screen-quiz').scrollIntoView({behavior:'smooth'})">
+            <span class="start-cta-text">診断をはじめる</span>
+            <span class="circle-arrow" aria-hidden="true">
+              <svg viewBox="0 0 14 14" fill="none"><path d="M2.5 7H11.5M8 3.5L11.5 7L8 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>
+            </span>
+          </button>
+
+          <p class="pr-note start-pr">
+            <span class="pr-badge">PR</span>
+            <span>この診断の結果には製品紹介が含まれます。ご利用にあたっては<a href="legal.html#terms">利用規約</a>・<a href="legal.html#privacy">プライバシーポリシー</a>をご確認ください。</span>
+          </p>
+
+          <!-- Rule 7: 編集的テキストインデックス（英名 Jost 小文字キャップス＋和名＋細いヘアライン罫） -->
+          <div class="style-index-block" id="start-style-index">
+            <div class="style-index-head">
+              <span class="style-index-kicker">STYLE INDEX</span>
+              <span class="style-index-count">05 PATTERNS</span>
+            </div>
+            <p class="style-index-cap">この5スタイルの中から、あなたに合う1つを提案します</p>
+            <ol class="style-index">
+              <li class="style-index-item">
+                <button type="button" class="style-index-row" onclick="document.getElementById('screen-result').scrollIntoView({behavior:'smooth'})">
+                  <span class="style-index-num">01</span>
+                  <span class="style-index-names">
+                    <span class="style-index-en">Feather Center Part</span>
+                    <span class="style-index-ja">毛流れセンターパート</span>
+                  </span>
+                  <span class="circle-arrow circle-arrow--sm" aria-hidden="true">
+                    <svg viewBox="0 0 14 14" fill="none"><path d="M2.5 7H11.5M8 3.5L11.5 7L8 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>
+                  </span>
+                </button>
+              </li>
+              <li class="style-index-item">
+                <button type="button" class="style-index-row" onclick="document.getElementById('screen-result').scrollIntoView({behavior:'smooth'})">
+                  <span class="style-index-num">02</span>
+                  <span class="style-index-names">
+                    <span class="style-index-en">Airy Shadow Mash</span>
+                    <span class="style-index-ja">無造作シャドウマッシュ</span>
+                  </span>
+                  <span class="circle-arrow circle-arrow--sm" aria-hidden="true">
+                    <svg viewBox="0 0 14 14" fill="none"><path d="M2.5 7H11.5M8 3.5L11.5 7L8 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>
+                  </span>
+                </button>
+              </li>
+              <li class="style-index-item">
+                <button type="button" class="style-index-row" onclick="document.getElementById('screen-result').scrollIntoView({behavior:'smooth'})">
+                  <span class="style-index-num">03</span>
+                  <span class="style-index-names">
+                    <span class="style-index-en">Wave Texture Mash</span>
+                    <span class="style-index-ja">王道束感・波打ちマッシュ</span>
+                  </span>
+                  <span class="circle-arrow circle-arrow--sm" aria-hidden="true">
+                    <svg viewBox="0 0 14 14" fill="none"><path d="M2.5 7H11.5M8 3.5L11.5 7L8 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>
+                  </span>
+                </button>
+              </li>
+              <li class="style-index-item">
+                <button type="button" class="style-index-row" onclick="document.getElementById('screen-result').scrollIntoView({behavior:'smooth'})">
+                  <span class="style-index-num">04</span>
+                  <span class="style-index-names">
+                    <span class="style-index-en">3D Spiral Perm Style</span>
+                    <span class="style-index-ja">立体色気・スパイラルマッシュ</span>
+                  </span>
+                  <span class="circle-arrow circle-arrow--sm" aria-hidden="true">
+                    <svg viewBox="0 0 14 14" fill="none"><path d="M2.5 7H11.5M8 3.5L11.5 7L8 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>
+                  </span>
+                </button>
+              </li>
+              <li class="style-index-item">
+                <button type="button" class="style-index-row" onclick="document.getElementById('screen-result').scrollIntoView({behavior:'smooth'})">
+                  <span class="style-index-num">05</span>
+                  <span class="style-index-names">
+                    <span class="style-index-en">Smart Up-Bang Short</span>
+                    <span class="style-index-ja">爽やかアップバングショート</span>
+                  </span>
+                  <span class="circle-arrow circle-arrow--sm" aria-hidden="true">
+                    <svg viewBox="0 0 14 14" fill="none"><path d="M2.5 7H11.5M8 3.5L11.5 7L8 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>
+                  </span>
+                </button>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ② 診断画面（Q1 初期表示 ＋ 180ms白反転遷移デモ, 390px）
+         ========================================================= -->
+    <section class="mock-unit" id="screen-quiz" aria-label="モック2：診断画面（Q1）">
+      <div class="mock-unit-head">
+        <span class="mock-unit-title">02 / QUIZ SCREEN (Q1)</span>
+        <span class="mock-unit-note">390px — タップで180ms白反転＋金帯後に遷移</span>
+      </div>
+
+      <div class="phone-frame phone-frame--quiz">
+        <div class="topbar">
+          <div class="topbar-inner">
+            <button type="button" class="brand-logo" onclick="document.getElementById('screen-start').scrollIntoView({behavior:'smooth'})">
+              <img class="brand-logo-img" src="saigen-logo-mark.png" alt="">
+              <span>SAIGEN SERIES</span>
+            </button>
+            <button type="button" class="catalog-trigger" onclick="document.getElementById('screen-result').scrollIntoView({behavior:'smooth'})">
+              <span>ALL 5 STYLES</span>
+              <span class="circle-arrow circle-arrow--xs" aria-hidden="true">
+                <svg viewBox="0 0 14 14" fill="none"><path d="M2.5 7H11.5M8 3.5L11.5 7L8 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div class="quiz-screen">
+          <div class="quiz-meta">
+            <div class="quiz-step-group">
+              <span id="mock-step-counter" class="q-num-tag" aria-live="polite">Question 01</span>
+              <span class="q-total">/ 06</span>
+            </div>
+            <span id="mock-q-cat" class="q-category">FACE ARCHITECTURE</span>
+          </div>
+
+          <div class="step-segments" id="mock-segments" role="progressbar" aria-label="診断の進み具合" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1">
+            <span class="seg active"></span>
+            <span class="seg"></span>
+            <span class="seg"></span>
+            <span class="seg"></span>
+            <span class="seg"></span>
+            <span class="seg"></span>
+          </div>
+
+          <div class="quiz-body" id="mock-quiz-body">
+            <h2 id="mock-q-title" class="q-heading">あなたの「骨格・顔型」に最も近いものは？</h2>
+            <div id="mock-q-options" class="opt-list grid-2"></div>
+
+            <div class="quiz-footer-bar">
+              <button type="button" id="mock-q-back" class="q-back-btn hidden">
+                <span class="back-ico" aria-hidden="true">
+                  <svg viewBox="0 0 14 14" fill="none"><path d="M11.5 7H2.5M6 3.5L2.5 7L6 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>
+                </span>
+                <span>前の質問に戻る</span>
+              </button>
+              <span class="quiz-motion-hint" id="mock-quiz-hint">TAP PLATE → 180ms HOLD</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ③ 結果画面（ヒーロー＋アイロン＋ワックス欄＋霧・暗リズム, 390px）
+         ========================================================= -->
+    <section class="mock-unit" id="screen-result" aria-label="モック3：結果画面">
+      <div class="mock-unit-head">
+        <span class="mock-unit-title">03 / RESULT SCREEN</span>
+        <span class="mock-unit-note">390px — 暗 → 白 → 霧 → 暗</span>
+      </div>
+
+      <div class="phone-frame">
+        <div class="topbar">
+          <div class="topbar-inner">
+            <button type="button" class="brand-logo" onclick="document.getElementById('screen-start').scrollIntoView({behavior:'smooth'})">
+              <img class="brand-logo-img" src="saigen-logo-mark.png" alt="">
+              <span>SAIGEN SERIES</span>
+            </button>
+            <button type="button" class="catalog-trigger" onclick="document.getElementById('start-style-index').scrollIntoView({behavior:'smooth'})">
+              <span>ALL 5 STYLES</span>
+              <span class="circle-arrow circle-arrow--xs" aria-hidden="true">
+                <svg viewBox="0 0 14 14" fill="none"><path d="M2.5 7H11.5M8 3.5L11.5 7L8 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 1. HERO (暗：深紺＋コバルト深グロー) -->
+        <div class="res-hero">
+          <div class="ed-eyebrow mono">
+            <span>DIAGNOSIS RESULT</span>
+            <span class="ed-eyebrow-tag">STYLE #01</span>
+          </div>
+
+          <div class="ed-header">
+            <span class="style-en-sub">FEATHER CENTER PART</span>
+            <h2 class="style-main-title">毛流れセンターパート</h2>
+          </div>
+
+          <div class="spec-grid">
+            <div class="spec-cell">
+              <span class="spec-label">DIFFICULTY</span>
+              <div class="spec-val spec-val--gold" aria-label="難易度：低め">★☆☆</div>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-label">IRON TEMP</span>
+              <div class="spec-val">160°C</div>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-label">STYLING TIME</span>
+              <div class="spec-val">4 MIN</div>
+            </div>
+          </div>
+
+          <p class="pr-note">
+            <span class="pr-badge">PR</span>
+            <span>この結果ページには、SAIGEN SERIES および KANTAN series の製品紹介が含まれます。</span>
+          </p>
+
+          <div class="visual-stage">
+            <div class="visual-tabs" role="tablist">
+              <button type="button" id="mock-tab-video" class="v-tab active" role="tab" aria-selected="true" aria-controls="mock-pane-video">
+                <span class="v-tab-no">01</span>
+                <span class="v-tab-label">完成形を<wbr>動画で見る</span>
+              </button>
+              <button type="button" id="mock-tab-diagram" class="v-tab" role="tab" aria-selected="false" aria-controls="mock-pane-diagram">
+                <span class="v-tab-no">02</span>
+                <span class="v-tab-label">作り方・<wbr>アイロン軌道図</span>
+              </button>
+            </div>
+
+            <p id="mock-video-caption" class="video-hero-caption">
+              <strong>完成形イメージ</strong>　みかみ本人の実演です。仕上がりの質感と動きを、まず動画で確認してください。
+            </p>
+
+            <!-- タブ1: 実演プレビュー -->
+            <div id="mock-pane-video" class="photo-pane" role="tabpanel" aria-labelledby="mock-tab-video">
+              <img src="assets/hero-centerPart.jpg" alt="毛流れセンターパートの完成形イメージ">
+              <button type="button" class="yt-play" aria-label="完成形の実演動画をプレビュー" onclick="document.getElementById('mock-tab-diagram').click()">
+                <svg width="18" height="20" viewBox="0 0 18 20" fill="none" aria-hidden="true"><path d="M2 1.8L16 10L2 18.2V1.8Z" fill="currentColor"/></svg>
+              </button>
+            </div>
+
+            <!-- タブ2: アイロン軌道図 -->
+            <div id="mock-pane-diagram" class="blueprint-pane hidden" role="tabpanel" aria-labelledby="mock-tab-diagram">
+              <div class="diagram-svg-wrap">
+                <svg viewBox="0 0 240 220" width="100%" height="100%" fill="none" role="img" aria-label="毛流れセンターパートのアイロン軌道図" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M80 110 C80 160, 100 190, 120 195 C140 190, 160 160, 160 110" stroke="rgba(198,161,91,0.62)" stroke-width="1" stroke-dasharray="3 3"/>
+                  <path d="M120 42 C85 38, 52 65, 50 112 C48 138, 62 152, 75 142 C72 115, 92 85, 120 72 C148 85, 168 115, 165 142 C178 152, 192 138, 190 112 C188 65, 155 38, 120 42 Z" fill="#16285C" stroke="#EEF2FA" stroke-width="1.3"/>
+                  <path d="M115 52 C90 68, 70 95, 58 128" stroke="rgba(142,166,204,0.55)" stroke-width="1"/>
+                  <path d="M125 52 C150 68, 170 95, 182 128" stroke="rgba(142,166,204,0.55)" stroke-width="1"/>
+                  <path d="M94 64 C102 46, 120 37, 140 41" stroke="#E8576A" stroke-width="2.2" fill="none"/>
+                  <polygon points="146,42 136,36 137,47" fill="#E8576A"/>
+                  <text x="90" y="26" fill="#E8576A" font-size="10" font-weight="500">① 太めの束を横から内巻き</text>
+                  <path d="M88 85 C65 95, 52 115, 42 130" stroke="#E8576A" stroke-width="2.2"/>
+                  <polygon points="39,134 41,124 49,129" fill="#E8576A"/>
+                  <path d="M152 85 C175 95, 188 115, 198 130" stroke="#E8576A" stroke-width="2.2"/>
+                  <polygon points="201,134 191,129 199,124" fill="#E8576A"/>
+                  <text x="18" y="154" fill="rgba(255,255,255,0.9)" font-size="10" font-weight="500">② 前に引いて後ろへ流す</text>
+                </svg>
+              </div>
+              <div class="diagram-legend">
+                <span class="legend-badge"><span class="heat-dot"></span><span>赤矢印＝アイロンを通す軌道と方向</span></span>
+                <span class="diagram-cap">SILHOUETTE MAP</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ed-body">
+            <p>おでこを見せつつ顔周りにS字の毛流れを作る、清潔感と色気を両立した王道スタイル。手首を返さない「内巻きスルー」だけで、後ろへ流れるような仕上がりを目指せます。</p>
+          </div>
+
+          <ul class="fit-notes">
+            <li>ご希望の雰囲気に最も近いスタイルです。</li>
+            <li>下地は、軽い仕上がりの「さらつや（ヘアオイル）」を選びました。</li>
+          </ul>
+        </div>
+
+        <!-- 2. IRON SKILL & PRODUCT (暗：--grad-cinema 廃止 / 深紺＋コバルト深グロー) -->
+        <div class="iron-master-module">
+          <span class="im-tag">PRIORITY IRON SKILL</span>
+          <h3 class="im-title">「内巻きで作る毛流れ」＆<wbr>「冷ます時に流す」</h3>
+
+          <div class="temp-display">
+            <span class="temp-label">あなたの髪質・ダメージ歴に合わせた目安温度</span>
+            <span class="temp-number">160°C</span>
+          </div>
+
+          <div class="safety-box">
+            <p class="safety-box-title">安全に使うために</p>
+            <ul>
+              <li>温度と手順は目安です。髪が完全に乾いた状態で使ってください。</li>
+              <li>同じ箇所に当て続けず、1箇所につき1〜3秒を目安に区切って進めてください。</li>
+              <li>根元を挟むときは、頭皮・耳・首にプレートが触れないよう注意してください。</li>
+            </ul>
+          </div>
+
+          <ul class="motion-steps">
+            <li>
+              <span class="step-idx">01</span>
+              <span>根元から濡らし、さらつや（ヘアオイル）をなじませて分け目を作り、毛先が後ろへ流れるよう乾かす。</span>
+            </li>
+            <li>
+              <span class="step-idx">02</span>
+              <span>太めの束を取り、横から内巻きで斜めに挟む。中間から前に引くと毛流れが後ろへ流れる。</span>
+            </li>
+            <li>
+              <span class="step-idx">03</span>
+              <span>冷める時に後ろへ流れるよう手で整え、仕上げはニュアンスを少量なじませる。</span>
+            </li>
+          </ul>
+
+          <a href="https://youtu.be/JJ8gOOEsL3I" target="_blank" rel="noopener" class="yt-direct-btn">
+            <span>YouTubeアプリで<wbr>解説動画をフル視聴する</span>
+            <span class="yt-badge">WATCH <span class="ext-arrow" aria-hidden="true">↗︎</span></span>
+          </a>
+
+          <p class="pr-note">
+            <span class="pr-badge">PR</span>
+            <span>以下では、SAIGEN SERIES の製品を紹介しています。</span>
+          </p>
+
+          <div class="iron-product-box">
+            <img class="gear-img" src="iron-card.jpg" width="730" height="553" alt="SAIGEN SERIES スタイリングアイロン SS-S01（メタリックブルー）">
+            <span class="gear-eyebrow">NEW ARRIVAL 12.16 / PRODUCED BY MIKAMI</span>
+            <h4 class="gear-headline">スタイリングアイロン<wbr>SS-S01、<wbr>2026年12月16日発売。</h4>
+            <p class="gear-solution-text">みかみプロデュースのスタイリングアイロン。この診断でご紹介した動きづくりに合わせた設計です。</p>
+            <p class="gear-spec">プレミアムチタンプレート採用で、150°Cでもくっきり跡がつく設計。プレート幅18mm・120〜200°C（5°C刻み）。¥15,400（税込）</p>
+            <a class="cta-primary" href="https://saigenseries.com/shop/pages/product" target="_blank" rel="noopener">
+              <span>製品ページを見る（2026年12月16日発売）</span>
+              <span class="ext-arrow" aria-hidden="true">↗︎</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 3. LINEUP / WAX (白セクション：主役22px/400 vs 脇役17px/400) -->
+        <div class="pairing-module">
+          <p class="pr-note pr-note--light">
+            <span class="pr-badge">PR</span>
+            <span>以下は KANTAN series 製品の紹介（プロモーション）です。</span>
+          </p>
+
+          <div class="pm-head">
+            <h3 class="pm-title">スタイリングの<wbr>2ステップ</h3>
+            <span class="pm-kicker">KANTAN SERIES</span>
+          </div>
+
+          <div class="pm-grid">
+            <div class="pm-item">
+              <div>
+                <span class="pm-role">01 / BEFORE IRON</span>
+                <img class="pm-img" src="kantan-saratsuya.png" width="80" height="80" alt="さらつや（ヘアオイル）">
+                <div class="pm-name">さらつや（ヘアオイル）</div>
+                <p class="pm-desc">アイロン前の下地オイル。軽くまとまって、スタイリングの土台を作ります。</p>
+              </div>
+              <a href="https://kantanseries.com/saratsuya/" target="_blank" rel="noopener" class="pm-link">
+                <span>詳細を見る</span>
+                <span class="ext-arrow" aria-hidden="true">↗︎</span>
+              </a>
+            </div>
+
+            <div class="pm-item">
+              <div>
+                <span class="pm-role">02 / FINISH STYLING</span>
+                <img class="pm-img" src="kantan-nuance.png" width="80" height="80" alt="ニュアンス">
+                <div class="pm-name">ニュアンス</div>
+                <p class="pm-desc">センターパート専用に作られたバーム。ジェルのような質感で、毛流れのニュアンスを出しやすい仕上がりに。</p>
+              </div>
+              <a href="https://kantanseries.com/nuance/" target="_blank" rel="noopener" class="pm-link">
+                <span>詳細を見る</span>
+                <span class="ext-arrow" aria-hidden="true">↗︎</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="pm-cands">
+            <div class="pm-cands-head">
+              <span class="pm-cands-title">目的で選べる、もう2つの候補</span>
+              <span class="pm-kicker">MORE OPTIONS</span>
+            </div>
+            <div class="pm-cand-grid">
+              <div class="pm-cand">
+                <span class="pm-role">KEEP / キープ重視</span>
+                <img class="pm-cand-img" src="kantan-urutaba.png" width="60" height="60" alt="うるたば">
+                <div class="pm-cand-name">うるたば</div>
+                <p class="pm-desc">タイトセンターパート向けのマット系ワックス。セット力4/5・ツヤ3/5で、タイトに決めて長く持たせたい日に。</p>
+                <a href="https://kantanseries.com/urutaba/" target="_blank" rel="noopener" class="pm-cand-link">公式ページで見る <span class="ext-arrow" aria-hidden="true">↗︎</span></a>
+              </div>
+              <div class="pm-cand">
+                <span class="pm-role">TEXTURE / 質感チェンジ</span>
+                <img class="pm-cand-img" src="kantan-urutsuya.png" width="60" height="60" alt="うるつや">
+                <div class="pm-cand-name">うるつや</div>
+                <p class="pm-desc">動きをつけたい時に表面へ足すワックス。ウェットなツヤと束感が出ます。</p>
+                <a href="https://kantanseries.com/urutsuya/" target="_blank" rel="noopener" class="pm-cand-link">公式ページで見る <span class="ext-arrow" aria-hidden="true">↗︎</span></a>
+              </div>
+            </div>
+            <p class="pm-spray">仕上げに長くキープしたい日は、<a href="https://kantanseries.com/kachitto/" target="_blank" rel="noopener">かちっと（ヘアスプレー）↗︎</a>を。作った質感をそのまま活かす、全スタイル対応の仕上げスプレーです。</p>
+          </div>
+        </div>
+
+        <!-- 4. FURTHER NOTES (霧セクション：白→霧) -->
+        <div class="notes">
+          <div class="notes-head">FURTHER NOTES</div>
+          <details class="minimal-acc">
+            <summary>あなたの骨格に合わせた<wbr>似合わせのコツ</summary>
+            <div class="acc-content">
+              トップに高さを出し、サイドのボリュームを抑えて縦のひし形を意識すると、輪郭がシャープに引き締まって見えます。
+            </div>
+          </details>
+          <details class="minimal-acc">
+            <summary>ベースカットの相談<wbr>（オーダー表）</summary>
+            <div class="acc-content">
+              <div class="karte-label"><span>美容師に見せるだけオーダーメモ</span><span class="mono">ORDER SHEET</span></div>
+              <ul class="karte-mini">
+                <li><strong>希望スタイル</strong><span>毛流れセンターパート</span></li>
+                <li><strong>カット仕様</strong><span>前髪目〜鼻下のセンターパートベース。耳裏が膨らまないようツーブロック＆毛量調整。</span></li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <!-- 5. RESULT FOOTER (暗セクション：霧→暗) -->
+        <div class="res-bottom-dark">
+          <button type="button" class="res-again-btn" onclick="document.getElementById('screen-quiz').scrollIntoView({behavior:'smooth'})">
+            <span class="back-ico" aria-hidden="true">
+              <svg viewBox="0 0 14 14" fill="none"><path d="M11.5 7H2.5M6 3.5L2.5 7L6 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>
+            </span>
+            <span class="res-again-label">DIAGNOSE AGAIN</span>
+          </button>
+          <div class="foot-brand">
+            <span>SAIGEN SERIES</span>
+            <span>Personal Iron &amp; Styling</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 現行確定イントロローダーのプレビューオーバーレイ（任意再生） -->
+  <div id="loader-overlay" class="loader-overlay" aria-hidden="true" role="dialog" aria-label="イントロローダープレビュー">
+    <div class="loader-inner">
+      <svg class="intro-logo-draw" viewBox="0 0 354 207" role="img" aria-label="SAIGEN SERIES">
+        <defs>
+          <mask id="mock-logo-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="354" height="207">
+            <path class="intro-draw-path" pathLength="1" d="M57.3 39.6 A78 78 0 1 0 180 103.5 L175 103 A78 78 0 0 1 331 103 A78 78 0 0 1 185.5 142"/>
+            <path class="intro-draw-path intro-draw-hand" pathLength="1" d="M103 100 L100 10 L160 60"/>
+          </mask>
+        </defs>
+        <image href="saigen-logo-mark.png" width="354" height="207" mask="url(#mock-logo-mask)"/>
+        <image class="intro-draw-full" href="saigen-logo-mark.png" width="354" height="207"/>
+      </svg>
+      <p class="intro-collab">KANTAN SERIES <span class="intro-x">×</span> SAIGEN SERIES</p>
+      <p class="loader-close-hint">TAP ANYWHERE TO CLOSE</p>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================
+       1. スタート画面：楕円軌道ステップ回転（現行確定挙動を維持）
+       ========================================================= */
+    (function initOrbit() {
+      const orbit = document.getElementById("mock-orbit");
+      if (!orbit) return;
+      const dots = Array.from(orbit.querySelectorAll(".orbit-dot"));
+      const inners = dots.map(d => d.querySelector(".orbit-dot-in"));
+      if (dots.length < 2) return;
+      let step = 0;
+      const apply = () => {
+        orbit.style.transform = "scaleY(0.6) rotate(" + (60 * step) + "deg)";
+        const featured = (((1 - step) % dots.length) + dots.length) % dots.length;
+        inners.forEach((el, i) => {
+          el.style.transform = "rotate(" + (-60 * step) + "deg) scaleY(1.6667) scale(" + (i === featured ? 1.15 : 0.78) + ")";
+        });
+      };
+      apply();
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      setInterval(() => {
+        step++;
+        apply();
+      }, 3400);
+    })();
+
+    /* =========================================================
+       2. 診断画面：タップで180ms白反転＋金帯を見せてから次へ遷移（Rule 6）
+       ========================================================= */
+    (function initQuizDemo() {
+      const demoQuestions = [
+        {
+          num: "Question 01",
+          cat: "FACE ARCHITECTURE",
+          title: "あなたの「骨格・顔型」に最も近いものは？",
+          grid: true,
+          options: [
+            {
+              label: "丸顔",
+              desc: "輪郭に丸みがある",
+              value: "round",
+              svg: `<svg class="opt-icon" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="14"/></svg>`
+            },
+            {
+              label: "面長",
+              desc: "縦ラインがすっきり",
+              value: "long",
+              svg: `<svg class="opt-icon" viewBox="0 0 40 40" fill="none"><ellipse cx="20" cy="20" rx="10" ry="16"/></svg>`
+            },
+            {
+              label: "ベース型",
+              desc: "エラ・ハチがしっかり",
+              value: "base",
+              svg: `<svg class="opt-icon" viewBox="0 0 40 40" fill="none"><path d="M9 12 H31 V25 L20 35 L9 25 Z"/></svg>`
+            },
+            {
+              label: "卵型・逆三角",
+              desc: "シャープ・バランス型",
+              value: "oval",
+              svg: `<svg class="opt-icon" viewBox="0 0 40 40" fill="none"><path d="M10 14 C10 7, 30 7, 30 14 C30 24, 24 34, 20 35 C16 34, 10 24, 10 14 Z"/></svg>`
+            }
+          ]
+        },
+        {
+          num: "Question 02",
+          cat: "FASHION & VIBE",
+          title: "普段のファッションや目指したい雰囲気は？",
+          grid: false,
+          options: [
+            { label: "キレイめ・韓国・大人モード", desc: "シャツやスラックスに合う、色気と清潔感のある毛流れ", value: "clean" },
+            { label: "ナチュラル・ゆるめトレンド", desc: "作り込みすぎない、ふわっと空気感のある無造作ヘア", value: "casual" },
+            { label: "王道モテ・束感マッシュ", desc: "立体的なウェーブと束感でシルエットを綺麗に見せたい", value: "wave" },
+            { label: "ストリート・古着・パーマ風", desc: "縦落ちのスパイラルカールでこなれ感を出したい", value: "street" },
+            { label: "爽やか短髪・ビジネス・誠実", desc: "おでこを出して清潔感全開に決めたい", value: "biz" }
+          ]
+        }
+      ];
+
+      let step = 0;
+      let locked = false;
+      const selectedValues = {};
+
+      const counterEl = document.getElementById("mock-step-counter");
+      const catEl = document.getElementById("mock-q-cat");
+      const segWrap = document.getElementById("mock-segments");
+      const titleEl = document.getElementById("mock-q-title");
+      const optionsEl = document.getElementById("mock-q-options");
+      const backBtn = document.getElementById("mock-q-back");
+      const hintEl = document.getElementById("mock-quiz-hint");
+
+      const checkSvg = `<svg class="ico-check" viewBox="0 0 14 14" fill="none"><path d="M2.8 7.3L5.6 10.1L11.3 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>`;
+      const arrowSvg = `<svg class="ico-arrow" viewBox="0 0 14 14" fill="none"><path d="M2.5 7H11.5M8 3.5L11.5 7L8 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>`;
+
+      function render(animate) {
+        const q = demoQuestions[step];
+        counterEl.textContent = q.num;
+        catEl.textContent = q.cat;
+        titleEl.textContent = q.title;
+        segWrap.setAttribute("aria-valuenow", String(step + 1));
+        segWrap.innerHTML = Array.from({ length: 6 }, (_, i) => {
+          const cls = i < step ? "seg done" : i === step ? "seg active" : "seg";
+          return `<span class="${cls}"></span>`;
+        }).join("");
+
+        backBtn.classList.toggle("hidden", step === 0);
+        hintEl.textContent = step === 0 ? "TAP PLATE → 180ms HOLD" : "Q2 LIST PLATE — 180ms DEMO";
+
+        optionsEl.className = q.grid ? "opt-list grid-2" : "opt-list";
+        if (animate) {
+          optionsEl.classList.remove("quiz-step-anim");
+          void optionsEl.offsetWidth;
+          optionsEl.classList.add("quiz-step-anim");
+        }
+        optionsEl.innerHTML = "";
+
+        q.options.forEach((opt, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-card";
+          if (selectedValues[step] === opt.value) btn.classList.add("selected");
+          btn.setAttribute("aria-pressed", btn.classList.contains("selected") ? "true" : "false");
+          const num = String(idx + 1).padStart(2, "0");
+
+          if (q.grid) {
+            btn.innerHTML = `
+              <div class="grid-head">
+                <span class="opt-num">${num}</span>
+                <span class="opt-status" aria-hidden="true">${checkSvg}</span>
+              </div>
+              <div class="opt-visual">${opt.svg}</div>
+              <div class="opt-body">
+                <span class="opt-title">${opt.label}</span>
+                <span class="opt-desc">${opt.desc}</span>
+              </div>
+            `;
+          } else {
+            btn.innerHTML = `
+              <span class="opt-num">${num}</span>
+              <div class="opt-body">
+                <span class="opt-title">${opt.label}</span>
+                <span class="opt-desc">${opt.desc}</span>
+              </div>
+              <span class="circle-arrow circle-arrow--md opt-arrow" aria-hidden="true">
+                ${arrowSvg}${checkSvg}
+              </span>
+            `;
+          }
+
+          btn.addEventListener("click", () => {
+            if (locked) return;
+            locked = true;
+            selectedValues[step] = opt.value;
+
+            /* 即座に白反転＋フラット金帯を表示 */
+            optionsEl.querySelectorAll(".opt-card").forEach(c => {
+              c.classList.remove("selected");
+              c.setAttribute("aria-pressed", "false");
+            });
+            btn.classList.add("selected");
+            btn.setAttribute("aria-pressed", "true");
+
+            /* 180ms 見せてから次ステップへ遷移 */
+            setTimeout(() => {
+              if (step < demoQuestions.length - 1) {
+                step++;
+                render(true);
+              } else {
+                step = 0;
+                render(true);
+                hintEl.textContent = "RETURNED TO Q1 (LOOP DEMO)";
+              }
+              locked = false;
+            }, 180);
+          });
+
+          optionsEl.appendChild(btn);
+        });
+      }
+
+      backBtn.addEventListener("click", () => {
+        if (locked || step === 0) return;
+        step--;
+        render(true);
+      });
+
+      render(false);
+    })();
+
+    /* =========================================================
+       3. 結果画面：動画 ⇄ アイロン軌道図タブ切替
+       ========================================================= */
+    (function initResultTabs() {
+      const tabVideo = document.getElementById("mock-tab-video");
+      const tabDiagram = document.getElementById("mock-tab-diagram");
+      const paneVideo = document.getElementById("mock-pane-video");
+      const paneDiagram = document.getElementById("mock-pane-diagram");
+      const caption = document.getElementById("mock-video-caption");
+      if (!tabVideo || !tabDiagram) return;
+
+      function switchTab(mode) {
+        const isDiagram = mode === "diagram";
+        tabVideo.classList.toggle("active", !isDiagram);
+        tabDiagram.classList.toggle("active", isDiagram);
+        tabVideo.setAttribute("aria-selected", String(!isDiagram));
+        tabDiagram.setAttribute("aria-selected", String(isDiagram));
+        paneVideo.classList.toggle("hidden", isDiagram);
+        paneDiagram.classList.toggle("hidden", !isDiagram);
+        caption.classList.toggle("hidden", isDiagram);
+      }
+
+      tabVideo.addEventListener("click", () => switchTab("video"));
+      tabDiagram.addEventListener("click", () => switchTab("diagram"));
+    })();
+
+    /* =========================================================
+       4. 現行確定イントロローダー・プレビュー再生
+       ========================================================= */
+    (function initLoaderPreview() {
+      const btn = document.getElementById("preview-loader-btn");
+      const overlay = document.getElementById("loader-overlay");
+      if (!btn || !overlay) return;
+      let timer = null;
+
+      function close() {
+        clearTimeout(timer);
+        overlay.classList.remove("is-open", "is-play");
+        overlay.setAttribute("aria-hidden", "true");
+      }
+
+      btn.addEventListener("click", () => {
+        clearTimeout(timer);
+        overlay.classList.remove("is-play");
+        overlay.classList.add("is-open");
+        overlay.setAttribute("aria-hidden", "false");
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            overlay.classList.add("is-play");
+          });
+        });
+        timer = setTimeout(close, 3600);
+      });
+
+      overlay.addEventListener("click", close);
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape" && overlay.classList.contains("is-open")) close();
+      });
+    })();
+  </script>
+</body>
+</html>
