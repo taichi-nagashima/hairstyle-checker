@@ -284,6 +284,8 @@
       cursor: pointer;
       transition: background-color .24s var(--ease), color .24s var(--ease), border-color .24s var(--ease), transform .16s var(--ease);
     }
+    .catalog-trigger { position: relative; }
+    .catalog-trigger::after { content: ""; position: absolute; inset: -7px -2px; }
     .catalog-trigger:active { transform: scale(0.985); background: var(--white); color: var(--navy); border-color: var(--white); }
     .catalog-trigger:active .circle-arrow { background: var(--navy); border-color: var(--navy); color: var(--white); }
     @media (hover: hover) {
@@ -421,7 +423,7 @@
       pointer-events: none;
       transition: opacity .25s var(--ease);
     }
-    .opt-card:not(.selected):hover::after { opacity: 1; }
+    @media (hover: hover) and (pointer: fine) { .opt-card:not(.selected):hover::after { opacity: 1; } }
     .opt-card > * { position: relative; z-index: 1; }
     .opt-card::before { z-index: 2; }
     .opt-list:not(.grid-2) .opt-card {
@@ -908,7 +910,8 @@
       line-height: 1.85;
       color: var(--w-72);
     }
-    .fit-notes-more { display: inline-flex; align-items: center; min-height: 44px; margin-top: 2px; padding: 6px 2px; background: none; border: 0; color: var(--gold); font-size: 12px; letter-spacing: .06em; cursor: pointer; }
+    .fit-notes-more-row { list-style: none; margin-top: 8px; }
+    .fit-notes-more { display: inline-flex; align-items: center; min-height: 44px; margin-top: 0; padding: 6px 2px; background: none; border: 0; color: var(--gold); font-size: 12px; letter-spacing: .06em; cursor: pointer; }
     .fit-notes li + li { margin-top: 6px; }
     .fit-notes li::marker { color: var(--gold); }
 
@@ -1989,7 +1992,7 @@
   } catch (e) {}
   if (skip) { el.style.display = 'none'; return; }
   var played = false, removed = false;
-  var removeEl = function () { if (!removed && el.parentNode) { removed = true; el.parentNode.removeChild(el); } };
+  var removeEl = function () { window.removeEventListener('keydown', onKey); if (!removed && el.parentNode) { removed = true; el.parentNode.removeChild(el); } };
   var finish = function () { el.classList.add('intro-done'); setTimeout(removeEl, 950); };
   var play = function () {
     if (played) return; played = true;
@@ -1998,7 +2001,8 @@
     setTimeout(removeEl, 4300);
   };
   el.addEventListener('click', function () { if (played) finish(); });
-  window.addEventListener('keydown', function () { if (played) finish(); });
+  var onKey = function () { if (played) finish(); };
+  window.addEventListener('keydown', onKey);
   if (document.readyState !== 'loading') play();
   else {
     document.addEventListener('DOMContentLoaded', play, { once: true });
@@ -2283,7 +2287,7 @@
     </div>
 
     <button class="reset-btn" id="share-btn" aria-live="polite" onclick="shareResult()">結果をシェア ↗︎</button>
-    <button class="reset-btn reset-btn--nav hidden" id="back-diag-btn" onclick="backToDiagnosis()">
+    <button class="reset-btn reset-btn--nav hidden" id="back-diag-btn" onclick="backToDiagnosisNav()">
       <span class="back-ico" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M11.5 7H2.5M6 3.5L2.5 7L6 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span>
       <span class="reset-btn-label">自分の診断結果に戻る</span>
     </button>
@@ -2314,11 +2318,11 @@
 </footer>
 
 <!-- 全5スタイル図鑑モーダル -->
-<div id="catalog-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="スタイル図鑑" onclick="if(event.target===this) toggleCatalog(false)">
+<div id="catalog-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="スタイル図鑑" onclick="if(event.target===this) closeCatalogNav()">
   <div class="modal-sheet">
     <div class="modal-head">
       <span class="modal-title en">ALL 5 STYLE PATTERNS</span>
-      <button class="modal-close mono" onclick="toggleCatalog(false)">CLOSE ×</button>
+      <button class="modal-close mono" onclick="closeCatalogNav()">CLOSE ×</button>
     </div>
     <div id="catalog-list"></div>
   </div>
@@ -2493,7 +2497,7 @@
       ],
       mainWax: { name: "ふわもち", desc: "クレイ質感のマットワックス。アイロンのカールを残しやすい質感で、動画の仕上げでも使用。", url: "https://kantanseries.com/fuwamochi/" },
       keepWax: { name: "コンクリ", desc: "シリーズ最強のセット力のクレイワックス。カールをしっかり残して、長く持たせたい日に。", url: "https://kantanseries.com/concre/" },
-      subWax: { name: "うるたば", desc: "セット力4/5・ツヤ3/5のマット系ワックス。カールと束感をもう少しホールドしたい日に。", url: "https://kantanseries.com/urutaba/" },
+      subWax: { name: "うるたば", desc: "マット系（セット力4/5・ツヤ3/5）。ツヤを抑えて束感を際立たせ、質感を変えたい日に。", url: "https://kantanseries.com/urutaba/" },
       karteCut: "重めマッシュベース。スパイラルで巻いた時に目元へ落ちる長さを計算してカット。"
     },
     upBang: {
@@ -2744,6 +2748,10 @@
   // 製品画像（公式サイトから取得し同梱）
   const waxImages = { "ふわもち": "kantan-fuwamochi.png", "うるつや": "kantan-urutsuya.png", "ニュアンス": "kantan-nuance.png", "うるたば": "kantan-urutaba.png", "ゆるたば": "kantan-yurutaba.png", "コンクリ": "kantan-concre.jpg", "かちっと": "kantan-kachitto.png" };
 let lastDiagnosisAnswers = null;
+let viewingStylePage = false;
+let navStyleReturn = "start";
+let suppressNavPush = false;
+let navReady = false;
 let lastStyleName = "";
 
   // 温度: 太さ・硬さの基本温度を、ダメージ歴の上限でキャップする
@@ -2827,6 +2835,7 @@ let lastStyleName = "";
     try { sessionStorage.setItem("hs_hash", questions.map(q => answers[q.key].value).join(",")); } catch (e) {}
     lastDiagnosisAnswers = JSON.parse(JSON.stringify(answers));
     renderResultByKey(chosen, false, notes);
+    if (navReady && !suppressNavPush) { try { history.pushState({ hs: "result" }, ""); } catch (e) {} }
   }
 
   function renderResultByKey(styleKey, fromCatalog, fitNotes) {
@@ -2840,9 +2849,9 @@ let lastStyleName = "";
     document.getElementById("back-diag-btn").classList.toggle("hidden", !(fromCatalog && lastDiagnosisAnswers));
     const dagLabel = document.getElementById("diag-again-label");
     if (dagLabel) dagLabel.textContent = lastDiagnosisAnswers ? "DIAGNOSE AGAIN" : "START DIAGNOSIS";
+    viewingStylePage = !!fromCatalog;
     const rn = document.getElementById("res-name");
     if (rn) rn.focus({ preventScroll: true });
-    try { history.pushState({ hs: fromCatalog ? "style" : "result" }, ""); } catch (e) {}
     document.querySelectorAll("details.minimal-acc").forEach(dEl => dEl.removeAttribute("open"));
     const personal =!fromCatalog;
     document.getElementById("share-btn").classList.toggle("hidden", !personal);
@@ -2933,29 +2942,29 @@ let lastStyleName = "";
       }
     }
     if (notes.length) {
-      const collapseNotes = notes.length > 4;
-      notesEl.innerHTML = notes.map((n, ni) => `<li${collapseNotes && ni >= 3 ? ' class="fit-note-extra hidden"' : ""}>${n}</li>`).join("");
+      const isCriticalNote = (n) => n.indexOf("温度について：") === 0 || n.includes("°Cは目安です");
+      let extraCount = 0;
+      const lis = notes.map((n, ni) => {
+        const extra = ni >= 3 && !isCriticalNote(n);
+        if (extra) extraCount++;
+        return `<li${extra ? ' class="fit-note-extra hidden"' : ""}>${n}</li>`;
+      });
+      if (extraCount > 0) {
+        lis.push('<li class="fit-notes-more-row"><button type="button" id="fit-notes-more" class="fit-notes-more">理由をすべて見る</button></li>');
+      }
+      notesEl.innerHTML = lis.join("");
       notesEl.classList.remove("hidden");
-      let moreBtn = document.getElementById("fit-notes-more");
-      if (collapseNotes) {
-        if (!moreBtn) {
-          moreBtn = document.createElement("button");
-          moreBtn.id = "fit-notes-more";
-          moreBtn.type = "button";
-          moreBtn.className = "fit-notes-more";
-          moreBtn.textContent = "理由をすべて見る";
-          moreBtn.addEventListener("click", () => {
-            notesEl.querySelectorAll(".fit-note-extra").forEach(li => li.classList.remove("hidden"));
-            moreBtn.remove();
-          });
-          notesEl.after(moreBtn);
-        }
-      } else if (moreBtn) { moreBtn.remove(); }
+      const moreBtn = document.getElementById("fit-notes-more");
+      if (moreBtn) {
+        moreBtn.addEventListener("click", () => {
+          notesEl.querySelectorAll(".fit-note-extra").forEach(li => li.classList.remove("hidden"));
+          const row = moreBtn.closest(".fit-notes-more-row");
+          if (row) row.remove();
+        });
+      }
     } else {
       notesEl.innerHTML = "";
       notesEl.classList.add("hidden");
-      const mb0 = document.getElementById("fit-notes-more");
-      if (mb0) mb0.remove();
     }
 
     // KANTAN series 2ステップ処方
@@ -3065,7 +3074,7 @@ let lastStyleName = "";
     }
   }
 
-  function goBack() {
+  function stepBack() {
     if (stepTransitioning) return;
     if (currentStep > 0) {
       currentStep--;
@@ -3073,6 +3082,28 @@ let lastStyleName = "";
       const qt = document.getElementById("q-title");
       if (qt) qt.focus({ preventScroll: true });
     }
+  }
+
+  function goBack() {
+    if (history.state && history.state.hs === "quiz") { history.back(); return; }
+    stepBack();
+  }
+
+  function backToDiagnosisNav() {
+    if (history.state && history.state.hs === "style") { history.back(); return; }
+    backToDiagnosis();
+  }
+
+  function closeCatalogNav() {
+    if (history.state && history.state.hs === "catalog") { history.back(); return; }
+    toggleCatalog(false);
+  }
+
+  function openStylePage(key) {
+    navStyleReturn = lastDiagnosisAnswers ? "diagnosis" : "start";
+    toggleCatalog(false);
+    try { history.pushState({ hs: "style" }, ""); } catch (e) {}
+    renderResultByKey(key, true);
   }
 
   function shareResult() {
@@ -3145,6 +3176,8 @@ let lastStyleName = "";
     document.getElementById("result-screen").classList.add("hidden");
     document.getElementById("quiz-screen").classList.remove("hidden");
     renderQuestion();
+    const qtR = document.getElementById("q-title");
+    if (qtR) qtR.focus({ preventScroll: true });
     try { history.pushState({ hs: "quiz", step: 0 }, ""); } catch (e) {}
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -3157,7 +3190,7 @@ let lastStyleName = "";
     switchVisualTab(toVideo? "video": "diagram");
     document.getElementById(toVideo? "tab-video": "tab-diagram").focus();
   });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !document.getElementById("catalog-modal").classList.contains("hidden")) toggleCatalog(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !document.getElementById("catalog-modal").classList.contains("hidden")) closeCatalogNav(); });
 
   function toggleCatalog(show) {
     const modal = document.getElementById("catalog-modal");
@@ -3205,7 +3238,7 @@ let lastStyleName = "";
               <span class="cat-code mono">${s.code} / ${s.diff}</span>
               <div class="cat-name">${s.name}</div>
               <p class="cat-iron">優先操作：${s.ironTitle}</p>
-              <button type="button" class="cat-select-btn" onclick="toggleCatalog(false); renderResultByKey('${key}', true);">
+              <button type="button" class="cat-select-btn" onclick="openStylePage('${key}');" >
                 <span>このスタイルを見る</span>
                 <span class="circle-arrow circle-arrow--xs" aria-hidden="true">
                   <svg viewBox="0 0 14 14" fill="none"><path d="M2.5 7H11.5M8 3.5L11.5 7L8 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>
@@ -3316,30 +3349,38 @@ let lastStyleName = "";
   })();
 
   window.addEventListener("popstate", () => {
-    const modal = document.getElementById("catalog-modal");
-    if (modal && !modal.classList.contains("hidden")) { toggleCatalog(false); return; }
-    const resultEl = document.getElementById("result-screen");
-    if (resultEl && !resultEl.classList.contains("hidden")) {
-      if (lastDiagnosisAnswers) {
-        resultEl.classList.add("hidden");
-        document.getElementById("quiz-screen").classList.remove("hidden");
-        const ifr = document.getElementById("yt-iframe");
-        if (ifr) { ifr.src = "about:blank"; ifr.classList.add("hidden"); }
-        const fac = document.getElementById("yt-facade");
-        if (fac) fac.classList.remove("hidden");
-        renderQuestion();
-        const qt2 = document.getElementById("q-title");
-        if (qt2) qt2.focus({ preventScroll: true });
-        window.scrollTo({ top: 0 });
-      } else {
-        goHome();
+    suppressNavPush = true;
+    try {
+      const modal = document.getElementById("catalog-modal");
+      if (modal && !modal.classList.contains("hidden")) { toggleCatalog(false); return; }
+      const resultEl = document.getElementById("result-screen");
+      if (resultEl && !resultEl.classList.contains("hidden")) {
+        if (viewingStylePage) {
+          if (navStyleReturn === "diagnosis" && lastDiagnosisAnswers) backToDiagnosis();
+          else goHome();
+        } else if (lastDiagnosisAnswers) {
+          resultEl.classList.add("hidden");
+          document.getElementById("quiz-screen").classList.remove("hidden");
+          const ifr = document.getElementById("yt-iframe");
+          if (ifr) { ifr.src = "about:blank"; ifr.classList.add("hidden"); }
+          const fac = document.getElementById("yt-facade");
+          if (fac) fac.classList.remove("hidden");
+          renderQuestion();
+          const qt2 = document.getElementById("q-title");
+          if (qt2) qt2.focus({ preventScroll: true });
+          window.scrollTo({ top: 0 });
+        } else {
+          goHome();
+        }
+        return;
       }
-      return;
-    }
-    const quizEl = document.getElementById("quiz-screen");
-    if (quizEl && !quizEl.classList.contains("hidden")) {
-      if (currentStep > 0) goBack();
-      else goHome();
+      const quizEl = document.getElementById("quiz-screen");
+      if (quizEl && !quizEl.classList.contains("hidden")) {
+        if (currentStep > 0) stepBack();
+        else goHome();
+      }
+    } finally {
+      suppressNavPush = false;
     }
   });
 
@@ -3356,9 +3397,10 @@ let lastStyleName = "";
           if (!opt) { ok = false; return; }
           answers[q.key] = opt;
         });
-        if (ok) { determineAndShowResult(); return; }
+        if (ok) { determineAndShowResult(); navReady = true; return; }
       }
     }
+    navReady = true;
     renderQuestion();
   })();
 </script>
