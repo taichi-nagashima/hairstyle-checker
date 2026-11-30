@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SVG軌道図モック（描き直し案）| ヘアセット診断</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{ --gold:#C6A15B; --rose:#F0765E; --ink:#EDEFF3; --sub:#9AA7BC; }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#05080F;color:var(--ink);font-family:"Noto Sans JP",sans-serif;font-weight:300;-webkit-font-smoothing:antialiased}
+  .frame{max-width:430px;margin:0 auto;padding:20px 20px 56px}
+  .tag{font-family:"Jost",sans-serif;font-size:10px;letter-spacing:.24em;color:var(--gold);border:1px solid rgba(198,161,91,.35);display:inline-block;padding:5px 10px;border-radius:999px}
+  h1{font-size:19px;font-weight:500;margin:16px 0 6px}
+  .lead{font-size:13px;line-height:1.8;color:var(--sub)}
+  h2{font-family:"Jost",sans-serif;font-size:11px;letter-spacing:.26em;color:var(--gold);margin:30px 0 12px}
+  .panel{background:#0B1220;border:1px solid rgba(154,167,188,.18);border-radius:0;padding:16px 14px 10px;margin-bottom:14px;
+    background-image:linear-gradient(rgba(154,167,188,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(154,167,188,.07) 1px,transparent 1px);background-size:24px 24px}
+  .panel .name{font-size:14px;font-weight:500;margin-bottom:6px}
+  .panel .name small{color:var(--sub);font-size:11px;margin-left:8px;font-weight:300}
+  .panel svg{width:100%;height:auto;display:block}
+  .panel svg [stroke="#d95338"]{stroke:var(--rose)}
+  .panel svg [fill="#d95338"]{fill:var(--rose)}
+  .note{font-size:12px;color:var(--sub);line-height:1.75;margin-top:8px}
+  .old .panel{opacity:.75}
+  .old svg{max-width:220px;margin:0 auto}
+  .foot{font-size:11px;color:#5F6B80;line-height:1.7;margin-top:26px;text-align:center}
+</style>
+</head>
+<body>
+<div class="frame">
+  <span class="tag">MOCK — SVG REDRAW / BRIEF APPROVED</span>
+  <h1>アイロン軌道図の描き直し案</h1>
+  <p class="lead">実機サイズ（横幅いっぱい）で表示しています。ポイントは「波打ち＝横の1本線」「スパイラル＝縦のコイル」で、並べて見て取り違えないこと。センターパートは現行のまま（線質のみ統一対象）です。</p>
+
+  <h2>NEW — 描き直し案</h2>
+
+  <div class="panel">
+    <div class="name">毛流れセンターパート<small>現行から変更なし</small></div>
+    <svg viewBox="0 0 240 220" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M80 110 C80 160, 100 190, 120 195 C140 190, 160 160, 160 110" stroke="#555" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <path d="M120 42 C85 38, 52 65, 50 112 C48 138, 62 152, 75 142 C72 115, 92 85, 120 72 C148 85, 168 115, 165 142 C178 152, 192 138, 190 112 C188 65, 155 38, 120 42 Z" fill="#232326" stroke="#fff" stroke-width="2"/>
+      <path d="M115 52 C90 68, 70 95, 58 128" stroke="#777" stroke-width="1.5"/>
+      <path d="M125 52 C150 68, 170 95, 182 128" stroke="#777" stroke-width="1.5"/>
+      <path d="M94 64 C102 46, 120 37, 140 41" stroke="#d95338" stroke-width="2.5" fill="none"/>
+      <polygon points="146,42 136,36 137,47" fill="#d95338"/>
+      <text x="88" y="16" fill="#d95338" font-size="10" font-weight="500">① 太めの束を横から内巻き</text>
+      <path d="M88 85 C65 95, 52 115, 42 130" stroke="#d95338" stroke-width="2.5"/>
+      <polygon points="39,134 41,124 49,129" fill="#d95338"/>
+      <path d="M152 85 C175 95, 188 115, 198 130" stroke="#d95338" stroke-width="2.5"/>
+      <polygon points="201,134 191,129 199,124" fill="#d95338"/>
+      <text x="62" y="210" fill="#e4e4e7" font-size="10" font-weight="500">② 前に引いて後ろへ流す</text>
+    </svg>
+  </div>
+
+  <div class="panel">
+    <div class="name">無造作シャドウマッシュ<small>裾を散らし気味に＋矢印を外へ</small></div>
+    <svg viewBox="0 0 240 220" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M82 115 C82 162, 100 190, 120 195 C140 190, 158 162, 158 115" stroke="#555" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <path d="M120 36 C75 36, 48 68, 42 105 C55 108, 63 128, 76 124 C88 136, 104 133, 120 122 C136 133, 152 136, 164 124 C177 128, 185 108, 198 105 C192 68, 165 36, 120 36 Z" fill="#232326" stroke="#fff" stroke-width="2"/>
+      <path d="M75 75 Q52 95 36 88" stroke="#d95338" stroke-width="2.5" fill="none"/>
+      <polygon points="32,86 41,84 38,93" fill="#d95338"/>
+      <path d="M165 75 Q188 95 204 88" stroke="#d95338" stroke-width="2.5" fill="none"/>
+      <polygon points="208,86 202,93 199,84" fill="#d95338"/>
+      <path d="M106 62 Q94 92 76 100" stroke="#d95338" stroke-width="2.2" fill="none"/>
+      <polygon points="72,101 81,95 82,105" fill="#d95338"/>
+      <path d="M134 62 Q146 92 164 100" stroke="#d95338" stroke-width="2.2" fill="none"/>
+      <polygon points="168,101 159,105 158,95" fill="#d95338"/>
+      <text x="120" y="25" text-anchor="middle" fill="#d95338" font-size="10" font-weight="500">中間から軽く「外ハネ」＋散らす</text>
+    </svg>
+  </div>
+
+  <div class="panel">
+    <div class="name">王道束感・波打ちマッシュ<small>横方向の連続ウェーブ1本に</small></div>
+    <svg viewBox="0 0 240 220" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M82 115 C82 162, 100 190, 120 195 C140 190, 158 162, 158 115" stroke="#555" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <path d="M120 38 C72 38, 48 70, 52 115 C68 125, 95 132, 120 128 C145 132, 172 125, 188 115 C192 70, 168 38, 120 38 Z" fill="#232326" stroke="#fff" stroke-width="2"/>
+      <path d="M60 62 C90 54, 150 54, 180 62" stroke="#777" stroke-width="1.5" fill="none"/>
+      <path d="M62 112 C92 120, 148 120, 178 112" stroke="#777" stroke-width="1.5" fill="none"/>
+      <path d="M54 86 C70 68, 88 104, 106 86 C124 68, 142 104, 160 86 C172 74, 182 80, 190 90" stroke="#d95338" stroke-width="2.5" fill="none"/>
+      <polygon points="194,94 184,92 188,83" fill="#d95338"/>
+      <text x="120" y="25" text-anchor="middle" fill="#d95338" font-size="10" font-weight="500">横に「内・外」を繰り返す波打ち</text>
+    </svg>
+    <p class="note">縦のS字3列をやめ、横に抜けるウェーブ1本だけにしました。グレーの2本は毛の流れの補助線です。</p>
+  </div>
+
+  <div class="panel">
+    <div class="name">立体色気・スパイラルマッシュ<small>縦のコイル（ねじれ）で表現</small></div>
+    <svg viewBox="0 0 240 220" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M82 115 C82 162, 100 190, 120 195 C140 190, 158 162, 158 115" stroke="#555" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <path d="M120 36 C70 36, 45 72, 50 122 C70 132, 95 135, 120 132 C145 135, 170 132, 190 122 C195 72, 170 36, 120 36 Z" fill="#232326" stroke="#fff" stroke-width="2"/>
+      <path d="M80 54 C68 64, 92 72, 80 82 C68 92, 92 100, 80 110 C68 120, 92 128, 82 136" stroke="#d95338" stroke-width="2.5" fill="none"/>
+      <polygon points="82,144 76,134 88,134" fill="#d95338"/>
+      <path d="M120 52 C108 62, 132 70, 120 80 C108 90, 132 98, 120 108 C108 118, 132 126, 122 136" stroke="#d95338" stroke-width="2.5" fill="none"/>
+      <polygon points="122,144 116,134 128,134" fill="#d95338"/>
+      <path d="M160 54 C148 64, 172 72, 160 82 C148 92, 172 100, 160 110 C148 120, 172 128, 162 136" stroke="#d95338" stroke-width="2.5" fill="none"/>
+      <polygon points="162,144 156,134 168,134" fill="#d95338"/>
+      <text x="120" y="25" text-anchor="middle" fill="#d95338" font-size="10" font-weight="500">アイロンを縦に挟み、倒しながら抜く</text>
+    </svg>
+    <p class="note">束ごとに細かくねじれるコイル＋下向きの矢印で、「縦に挟んで倒して抜く」動きを表しました。波打ち（横線）とは一目で区別できます。</p>
+  </div>
+
+  <div class="panel">
+    <div class="name">爽やかアップバングショート<small>6:4分け＋文字を顔の外へ</small></div>
+    <svg viewBox="0 0 240 220" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M82 115 C82 162, 100 190, 120 195 C140 190, 158 162, 158 115" stroke="#555" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <path d="M140 30 C100 24, 68 48, 66 98 C78 80, 104 66, 140 64 C158 66, 170 80, 174 98 C176 60, 162 34, 140 30 Z" fill="#232326" stroke="#fff" stroke-width="2"/>
+      <path d="M140 31 L139 63" stroke="#777" stroke-width="1.5"/>
+      <path d="M94 68 L84 24" stroke="#d95338" stroke-width="2.5" fill="none"/>
+      <polygon points="83,18 79,28 89,27" fill="#d95338"/>
+      <path d="M120 66 L118 20" stroke="#d95338" stroke-width="2.5" fill="none"/>
+      <polygon points="118,14 113,23 123,23" fill="#d95338"/>
+      <path d="M152 68 L160 26" stroke="#d95338" stroke-width="2.5" fill="none"/>
+      <polygon points="161,20 155,27 165,29" fill="#d95338"/>
+      <text x="120" y="212" text-anchor="middle" fill="#d95338" font-size="10" font-weight="500">根元を90°に立ち上げて熱固定</text>
+    </svg>
+    <p class="note">分け目を6:4の位置（右寄り）に置き、説明文は顔の下へ移動しました。輪郭と文字は重なりません。</p>
+  </div>
+
+  <div class="old">
+    <h2>BEFORE — 現行</h2>
+    <div class="panel"><div class="name">波打ち（現行）</div>
+      <svg viewBox="0 0 240 220" width="100%" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M82 115 C82 162, 100 190, 120 195 C140 190, 158 162, 158 115" stroke="#555" stroke-width="1.5" stroke-dasharray="3 3"/><path d="M120 38 C72 38, 48 70, 52 115 C68 125, 95 132, 120 128 C145 132, 172 125, 188 115 C192 70, 168 38, 120 38 Z" fill="#232326" stroke="#fff" stroke-width="2"/><path d="M82 52 C68 65, 92 80, 74 95 C60 108, 84 120, 70 132" stroke="#d95338" stroke-width="2.5" fill="none"/><polygon points="67,136 70,127 77,133" fill="#d95338"/><path d="M120 50 C106 63, 132 78, 114 93 C100 106, 126 118, 112 132" stroke="#d95338" stroke-width="2.5" fill="none"/><polygon points="109,136 112,127 119,133" fill="#d95338"/><path d="M158 52 C144 65, 170 80, 152 95 C138 108, 162 120, 148 132" stroke="#d95338" stroke-width="2.5" fill="none"/><polygon points="145,136 148,127 155,133" fill="#d95338"/><text x="48" y="25" fill="#d95338" font-size="10" font-weight="500">「内・外・内・外」の交互ウェーブ軌道</text></svg>
+    </div>
+    <div class="panel"><div class="name">スパイラル（現行）</div>
+      <svg viewBox="0 0 240 220" width="100%" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M82 115 C82 162, 100 190, 120 195 C140 190, 158 162, 158 115" stroke="#555" stroke-width="1.5" stroke-dasharray="3 3"/><path d="M120 36 C70 36, 45 72, 50 122 C70 132, 95 135, 120 132 C145 135, 170 132, 190 122 C195 72, 170 36, 120 36 Z" fill="#232326" stroke="#fff" stroke-width="2"/><path d="M78 55 C62 65, 88 78, 70 92 C55 104, 82 115, 66 130" stroke="#d95338" stroke-width="2.5"/><polygon points="66,138 60,127 72,127" fill="#d95338"/><polygon points="110,138 104,127 116,127" fill="#d95338"/><polygon points="150,138 144,127 156,127" fill="#d95338"/><path d="M118 52 C102 62, 130 76, 112 90 C98 102, 124 114, 110 130" stroke="#d95338" stroke-width="2.5"/><path d="M158 55 C142 65, 170 78, 152 92 C138 104, 164 115, 150 130" stroke="#d95338" stroke-width="2.5"/><text x="48" y="25" fill="#d95338" font-size="10" font-weight="500">アイロンを縦に挟み、倒しながら抜く</text></svg>
+    </div>
+    <div class="panel"><div class="name">アップバング（現行）</div>
+      <svg viewBox="0 0 240 220" width="100%" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M80 110 C80 160, 100 190, 120 195 C140 190, 160 160, 160 110" stroke="#555" stroke-width="1.5" stroke-dasharray="3 3"/><path d="M120 28 C88 28, 65 55, 66 98 C75 82, 98 68, 120 68 C142 68, 165 82, 174 98 C175 55, 152 28, 120 28 Z" fill="#232326" stroke="#fff" stroke-width="2"/><path d="M105 72 L98 22" stroke="#d95338" stroke-width="2.5"/><polygon points="97,17 93,26 103,25" fill="#d95338"/><path d="M120 70 L120 18" stroke="#d95338" stroke-width="2.5"/><polygon points="120,13 115,22 125,22" fill="#d95338"/><path d="M135 72 L142 22" stroke="#d95338" stroke-width="2.5"/><polygon points="143,17 137,25 147,26" fill="#d95338"/><text x="52" y="135" fill="#d95338" font-size="10" font-weight="500">根元を90°に立ち上げて熱固定</text></svg>
+    </div>
+  </div>
+
+  <p class="foot">このモックはSVG描き直しブリーフに基づく確認用です。本番への反映は承認後。</p>
+</div>
+</body>
+</html>
