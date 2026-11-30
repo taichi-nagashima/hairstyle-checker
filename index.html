@@ -757,7 +757,7 @@
     /* タブ：ピル型のセグメントコントロール */
     .visual-tabs {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
       gap: 4px;
       margin: 18px var(--gutter) 0;
       padding: 4px;
@@ -1962,7 +1962,26 @@
     }
     p, li { overflow-wrap: anywhere; }
     .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-</style>
+
+    /* fix53: text diet — verdict / chips / flow / safety toggle / iron chips / pm price+specs */
+    .res-verdict { font-size: 15px; line-height: 1.8; font-weight: 400; margin: 16px var(--gutter) 0; }
+    .res-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px var(--gutter) 0; }
+    .res-chip { font-size: 11.5px; color: rgba(237, 239, 243, 0.66); border: 1px solid var(--w-line); border-radius: var(--r-pill); padding: 5px 11px; }
+    .res-chip b { color: var(--mist); font-weight: 400; }
+    #spec-length { font-size: 12.5px; line-height: 1.55; }
+    .flow-chips { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 16px 0 2px; }
+    .flow-chips span { font-size: 12px; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--w-line); border-radius: var(--r-pill); padding: 6px 12px; }
+    .flow-chips i { color: var(--gold); font-style: normal; font-size: 11px; }
+    .safety-more-row { list-style: none; }
+    .safety-more { background: none; border: 0; border-top: 1px solid var(--w-line); width: 100%; text-align: left; padding: 10px 0 2px; margin-top: 8px; font-size: 12.5px; color: var(--gold); cursor: pointer; min-height: 44px; font-family: inherit; }
+    .iron-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .iron-chip { font-size: 11.5px; border: 1px solid var(--w-line); border-radius: var(--r-pill); padding: 5px 11px; }
+    .pm-price { font-size: 12px; color: #5F5F5F; margin-top: 6px; }
+    .pm-specs { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+    .pm-specs span { font-size: 10.5px; background: var(--mist); color: #3F3F3F; border-radius: var(--r-pill); padding: 3px 8px; }
+    #pane-recipe .pairing-module { padding-bottom: 12px; }
+    #result-screen .reset-btn { font-size: 13.5px; min-height: 50px; }
+  </style>
 </head>
 <body ontouchstart="">
 <div id="intro-loader" aria-hidden="true">
@@ -2105,8 +2124,8 @@
           <div id="spec-diff" class="spec-val">★☆☆</div>
         </div>
         <div class="spec-cell">
-          <span class="spec-label">IRON TEMP（目安）</span>
-          <div id="spec-temp" class="spec-val">160°C</div>
+          <span class="spec-label">LENGTH（必要な長さ）</span>
+          <div id="spec-length" class="spec-val">前髪は目にかかる長さ</div>
         </div>
         <div class="spec-cell">
           <span class="spec-label">STYLING TIME</span>
@@ -2122,7 +2141,8 @@
       <div class="visual-stage">
         <div class="visual-tabs" role="tablist">
           <button id="tab-video" class="v-tab active" role="tab" aria-selected="true" aria-controls="pane-video" onclick="switchVisualTab('video')"><span class="v-tab-no mono">01</span><span class="v-tab-label">完成形を<wbr>動画で見る</span></button>
-          <button id="tab-diagram" class="v-tab" role="tab" aria-selected="false" aria-controls="pane-diagram" onclick="switchVisualTab('diagram')"><span class="v-tab-no mono">02</span><span class="v-tab-label">作り方・<wbr>アイロン軌道図</span></button>
+          <button id="tab-diagram" class="v-tab" role="tab" aria-selected="false" aria-controls="pane-diagram" onclick="switchVisualTab('diagram')"><span class="v-tab-no mono">02</span><span class="v-tab-label">作り方</span></button>
+          <button id="tab-recipe" class="v-tab" role="tab" aria-selected="false" aria-controls="pane-recipe" onclick="switchVisualTab('recipe')"><span class="v-tab-no mono">03</span><span class="v-tab-label">処方</span></button>
         </div>
 
         <p id="video-hero-caption" class="video-hero-caption"><strong>完成形イメージ</strong>　みかみ本人の実演です。仕上がりの質感と動きを、まず動画で確認してください。</p>
@@ -2134,6 +2154,8 @@
             <span class="legend-badge"><span class="heat-dot"></span><span>赤矢印＝<wbr>アイロンを通す<wbr>軌道と方向</span></span>
             <span id="diagram-caption" class="mono">SILHOUETTE MAP</span>
           </div>
+          <div class="flow-chips" aria-label="進め方"><span>下地</span><i>→</i><span>完全に乾かす</span><i>→</i><span>アイロン</span><i>→</i><span>仕上げ</span></div>
+          <ul id="res-motion-steps" class="motion-steps"></ul>
         </div>
 
         <!-- タブ1: YouTube実演プレビュー -->
@@ -2144,11 +2166,69 @@
           </button>
           <iframe id="yt-iframe" class="hidden" title="解説動画（YouTube）" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
+        <div id="pane-recipe" class="hidden" role="tabpanel" aria-labelledby="tab-recipe">
+    <div class="pairing-module">
+      <div class="pm-head">
+        <h3 class="pm-title">スタイリングの<wbr>2ステップ</h3>
+        <span class="pm-kicker mono">KANTAN SERIES</span>
+      </div>
+      <div class="pm-grid">
+        <div class="pm-item">
+          <div>
+            <span class="pm-role mono">01 / BEFORE IRON</span>
+            <img id="wax-base-img" class="pm-img" width="84" height="84" loading="lazy" decoding="async" alt="">
+            <div id="wax-base-name" class="pm-name"></div>
+            <p id="wax-base-desc" class="pm-desc"></p>
+            <div id="wax-base-price" class="pm-price"></div>
+          </div>
+          <a id="wax-base-url" href="#" target="_blank" rel="noopener" class="pm-link"><span>詳細を見る</span><span class="ext-arrow" aria-hidden="true">↗︎</span></a>
+        </div>
+        <div class="pm-item">
+          <div>
+            <span class="pm-role mono">02 / FINISH STYLING</span>
+            <img id="wax-main-img" class="pm-img" width="84" height="84" loading="lazy" decoding="async" alt="">
+            <div id="wax-main-name" class="pm-name"></div>
+            <p id="wax-main-desc" class="pm-desc"></p>
+            <div id="wax-main-price" class="pm-price"></div>
+          </div>
+          <a id="wax-main-url" href="#" target="_blank" rel="noopener" class="pm-link"><span>詳細を見る</span><span class="ext-arrow" aria-hidden="true">↗︎</span></a>
+        </div>
+      </div>
+      <div class="pm-cands">
+        <div class="pm-cands-head">
+          <span class="pm-cands-title">目的で選べる、もう2つの候補</span>
+          <span class="pm-kicker mono">MORE OPTIONS</span>
+        </div>
+        <div class="pm-cand-grid">
+          <div class="pm-cand">
+            <span class="pm-role mono">KEEP / キープ重視</span>
+            <img id="wax-keep-img" class="pm-cand-img" width="64" height="64" loading="lazy" decoding="async" alt="">
+            <div id="wax-keep-name" class="pm-cand-name"></div>
+            <p id="wax-keep-desc" class="pm-desc"></p>
+            <div id="wax-keep-specs" class="pm-specs"></div>
+            <div id="wax-keep-price" class="pm-price"></div>
+            <a id="wax-keep-url" href="#" target="_blank" rel="noopener" class="pm-cand-link">公式ページで見る <span class="ext-arrow" aria-hidden="true">↗︎</span></a>
+          </div>
+          <div class="pm-cand">
+            <span class="pm-role mono">TEXTURE / 質感チェンジ</span>
+            <img id="wax-sub-img" class="pm-cand-img" width="64" height="64" loading="lazy" decoding="async" alt="">
+            <div id="wax-sub-name" class="pm-cand-name"></div>
+            <p id="wax-sub-desc" class="pm-desc"></p>
+            <div id="wax-sub-specs" class="pm-specs"></div>
+            <div id="wax-sub-price" class="pm-price"></div>
+            <a id="wax-sub-url" href="#" target="_blank" rel="noopener" class="pm-cand-link">公式ページで見る <span class="ext-arrow" aria-hidden="true">↗︎</span></a>
+          </div>
+        </div>
+        <p class="pm-spray">仕上げに長くキープしたい日は、<a href="https://kantanseries.com/kachitto/" target="_blank" rel="noopener">かちっと（ヘアスプレー）↗︎</a>を。作った質感をそのまま活かす、全スタイル対応の仕上げスプレーです。</p>
+      </div>
+    </div>
+
+    <!-- 4. サブ情報（必要な人だけ開くアコーディオン） -->
+        </div>
       </div>
 
-      <div class="ed-body">
-        <p id="res-desc"></p>
-      </div>
+      <p id="res-desc" class="res-verdict"></p>
+      <div id="res-chips" class="res-chips hidden" aria-label="あなたの回答"></div>
       <ul id="res-fit-notes" class="fit-notes hidden"></ul>
     </div>
 
@@ -2168,20 +2248,19 @@
           <p class="safety-box-title">安全に使うために</p>
           <ul>
             <li class="safety-key">温度と手順は目安です。髪が完全に乾いた状態で使ってください。</li>
-            <li>同じ箇所に当て続けず、1箇所につき1〜3秒を目安に区切って進めてください。</li>
-            <li>煙が出る・焦げ臭いなどの異常を感じたら、すぐに使用を中止してください。</li>
             <li class="safety-key">根元を挟むときは、頭皮・耳・首にプレートが触れないよう注意してください（やけど防止）。</li>
-            <li>ブリーチ・パーマ・縮毛矯正などで傷んだ髪は、低めの温度から試してください。</li>
             <li class="safety-key">スプレーはアイロンから離れた場所で使ってください（引火のおそれがあります）。スプレーやワックスをつけた部分には、アイロンを当て直さないでください。</li>
-            <li>使用後は電源を切り、プラグを抜いてください。高温のプレートが冷めてから保管し、燃えやすいもののそばには置かず、小さなお子様やペットの手の届かないところに保管してください。</li>
-            <li>濡れた手で触ったり、水回りで使ったりしないでください（感電防止）。</li>
-            <li>お使いの機器の取扱説明書の注意事項も、あわせて確認してください。</li>
+            <li class="safety-more-row"><button type="button" id="safety-more" class="safety-more" onclick="toggleSafetyMore()">すべての注意を見る</button></li>
+            <li class="safety-extra hidden">同じ箇所に当て続けず、1箇所につき1〜3秒を目安に区切って進めてください。</li>
+            <li class="safety-extra hidden">煙が出る・焦げ臭いなどの異常を感じたら、すぐに使用を中止してください。</li>
+            <li class="safety-extra hidden">ブリーチ・パーマ・縮毛矯正などで傷んだ髪は、低めの温度から試してください。</li>
+            <li class="safety-extra hidden">使用後は電源を切り、プラグを抜いてください。高温のプレートが冷めてから保管し、燃えやすいもののそばには置かず、小さなお子様やペットの手の届かないところに保管してください。</li>
+            <li class="safety-extra hidden">濡れた手で触ったり、水回りで使ったりしないでください（感電防止）。</li>
+            <li class="safety-extra hidden">お使いの機器の取扱説明書の注意事項も、あわせて確認してください。</li>
           </ul>
           <p id="safety-beginner" class="hidden">初めての方は、まず電源を切った状態でアイロンの動きを練習してから始めるのがおすすめです。</p>
         </div>
 
-        <p class="flow-note">進め方：下地をつける → 髪を完全に乾かす → アイロン → 仕上げで整える（使うアイテムは下の01・02のカードの通り）</p>
-        <ul id="res-motion-steps" class="motion-steps"></ul>
 
         <a id="res-yt-link" href="#" target="_blank" rel="noopener" class="yt-direct-btn">
           <span>YouTubeアプリで<wbr>解説動画を<wbr>フル視聴する</span>
@@ -2200,8 +2279,9 @@
         <span class="gear-eyebrow mono">NEW ARRIVAL 12.16 / PRODUCED BY MIKAMI</span>
         <p class="gear-mikami">プロデュースは、ヘアセット講師のみかみ。解説動画の出演者本人です。</p>
         <h3 class="gear-headline">スタイリングアイロン<wbr>SS-S01、<wbr>2026年12月16日発売。</h3>
-        <p id="res-iron-pitch" class="gear-solution-text"></p>
-        <p class="gear-solution-text">プレミアムチタンプレート採用で、150°Cでもくっきり跡がつく設計。プレート幅18mm。温度は120〜200°Cを5°C刻みで調整できます。¥15,400（税込）<br><span class="gear-price-note">※仕上がりには、髪質や髪の状態により個人差があります。<br>※価格は掲載時点の税込価格です。最新の価格・販売条件は公式ページをご確認ください。</span></p>
+        <div class="iron-meta"><span class="iron-chip">¥15,400（税込）</span><span class="iron-chip">2026年12月16日発売</span><span class="iron-chip">販売元 STORiiY株式会社</span></div>
+        <p class="gear-solution-text">プレミアムチタンプレート採用で、150°Cでもくっきり跡がつく設計。</p>
+        <p class="gear-price-note">※仕上がりには、髪質や髪の状態により個人差があります。<br>※価格は掲載時点の税込価格です。最新の価格・販売条件は公式ページをご確認ください。</p>
 
         <a class="cta-primary" href="https://saigenseries.com/shop/pages/product" target="_blank" rel="noopener">
           <span>製品ページを見る（2026年12月16日発売）</span>
@@ -2215,57 +2295,6 @@
       <span class="pr-badge">PR</span>
       <span>以下は KANTAN series 製品の紹介（プロモーション）です。</span>
     </p>
-    <div class="pairing-module">
-      <div class="pm-head">
-        <h3 class="pm-title">スタイリングの<wbr>2ステップ</h3>
-        <span class="pm-kicker mono">KANTAN SERIES</span>
-      </div>
-      <div class="pm-grid">
-        <div class="pm-item">
-          <div>
-            <span class="pm-role mono">01 / BEFORE IRON</span>
-            <img id="wax-base-img" class="pm-img" width="84" height="84" loading="lazy" decoding="async" alt="">
-            <div id="wax-base-name" class="pm-name"></div>
-            <p id="wax-base-desc" class="pm-desc"></p>
-          </div>
-          <a id="wax-base-url" href="#" target="_blank" rel="noopener" class="pm-link"><span>詳細を見る</span><span class="ext-arrow" aria-hidden="true">↗︎</span></a>
-        </div>
-        <div class="pm-item">
-          <div>
-            <span class="pm-role mono">02 / FINISH STYLING</span>
-            <img id="wax-main-img" class="pm-img" width="84" height="84" loading="lazy" decoding="async" alt="">
-            <div id="wax-main-name" class="pm-name"></div>
-            <p id="wax-main-desc" class="pm-desc"></p>
-          </div>
-          <a id="wax-main-url" href="#" target="_blank" rel="noopener" class="pm-link"><span>詳細を見る</span><span class="ext-arrow" aria-hidden="true">↗︎</span></a>
-        </div>
-      </div>
-      <div class="pm-cands">
-        <div class="pm-cands-head">
-          <span class="pm-cands-title">目的で選べる、もう2つの候補</span>
-          <span class="pm-kicker mono">MORE OPTIONS</span>
-        </div>
-        <div class="pm-cand-grid">
-          <div class="pm-cand">
-            <span class="pm-role mono">KEEP / キープ重視</span>
-            <img id="wax-keep-img" class="pm-cand-img" width="64" height="64" loading="lazy" decoding="async" alt="">
-            <div id="wax-keep-name" class="pm-cand-name"></div>
-            <p id="wax-keep-desc" class="pm-desc"></p>
-            <a id="wax-keep-url" href="#" target="_blank" rel="noopener" class="pm-cand-link">公式ページで見る <span class="ext-arrow" aria-hidden="true">↗︎</span></a>
-          </div>
-          <div class="pm-cand">
-            <span class="pm-role mono">TEXTURE / 質感チェンジ</span>
-            <img id="wax-sub-img" class="pm-cand-img" width="64" height="64" loading="lazy" decoding="async" alt="">
-            <div id="wax-sub-name" class="pm-cand-name"></div>
-            <p id="wax-sub-desc" class="pm-desc"></p>
-            <a id="wax-sub-url" href="#" target="_blank" rel="noopener" class="pm-cand-link">公式ページで見る <span class="ext-arrow" aria-hidden="true">↗︎</span></a>
-          </div>
-        </div>
-        <p class="pm-spray">仕上げに長くキープしたい日は、<a href="https://kantanseries.com/kachitto/" target="_blank" rel="noopener">かちっと（ヘアスプレー）↗︎</a>を。作った質感をそのまま活かす、全スタイル対応の仕上げスプレーです。</p>
-      </div>
-    </div>
-
-    <!-- 4. サブ情報（必要な人だけ開くアコーディオン） -->
     <div class="notes">
       <div class="notes-head mono">
         <span>FURTHER NOTES</span>
@@ -2293,7 +2322,7 @@
     </button>
     <button class="reset-btn reset-btn--nav en" onclick="restartQuiz()">
       <span class="back-ico" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M11.5 7H2.5M6 3.5L2.5 7L6 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span>
-      <span class="reset-btn-label" id="diag-again-label">DIAGNOSE AGAIN</span>
+      <span class="reset-btn-label" id="diag-again-label">もう一度診断する</span>
     </button>
   </div>
 </div>
@@ -2746,6 +2775,9 @@
   };
 
   // 製品画像（公式サイトから取得し同梱）
+  const firstSentence = (t) => { const i = (t || "").indexOf("。"); return i >= 0 ? t.slice(0, i + 1) : (t || ""); };
+  const waxPrices = { "さらけあ": "¥2,420（税込）", "さらつや": "¥2,420（税込）", "ニュアンス": "¥2,200（税込）", "ふわもち": "¥1,980（税込）", "うるつや": "¥1,980（税込）", "ゆるたば": "¥1,980（税込）", "うるたば": "¥1,980（税込）", "かちっと": "¥1,980（税込）" };
+  const waxSpecs = { "ふわもち": ["マット系"], "うるつや": ["ウェットなツヤ"], "ゆるたば": ["セット力 4/5", "ツヤ 2/5", "マット系"], "うるたば": ["セット力 4/5", "ツヤ 3/5", "マット系"], "ニュアンス": ["セット力 3/5", "ツヤ 5/5"], "コンクリ": ["シリーズ最強のセット力", "マット系"] };
   const waxImages = { "ふわもち": "kantan-fuwamochi.png", "うるつや": "kantan-urutsuya.png", "ニュアンス": "kantan-nuance.png", "うるたば": "kantan-urutaba.png", "ゆるたば": "kantan-yurutaba.png", "コンクリ": "kantan-concre-trim.png", "かちっと": "kantan-kachitto.png" };
 let lastDiagnosisAnswers = null;
 let viewingStylePage = false;
@@ -2848,7 +2880,7 @@ let lastStyleName = "";
     if (fromCatalog) { try { history.replaceState({ hs: "style" }, "", location.pathname + location.search); } catch (e) {} }
     document.getElementById("back-diag-btn").classList.toggle("hidden", !(fromCatalog && lastDiagnosisAnswers));
     const dagLabel = document.getElementById("diag-again-label");
-    if (dagLabel) dagLabel.textContent = lastDiagnosisAnswers ? "DIAGNOSE AGAIN" : "START DIAGNOSIS";
+    if (dagLabel) dagLabel.textContent = lastDiagnosisAnswers ? "もう一度診断する" : "診断をはじめる";
     viewingStylePage = !!fromCatalog;
     const rn = document.getElementById("res-name");
     if (rn) rn.focus({ preventScroll: true });
@@ -2865,9 +2897,24 @@ let lastStyleName = "";
     document.getElementById("res-name").textContent = res.name;
     document.getElementById("spec-diff").textContent = res.diff;
     document.getElementById("spec-diff").setAttribute("aria-label", "難易度：" + (res.diff === "★☆☆" ? "低め" : res.diff === "★★☆" ? "中くらい" : "高め"));
-    document.getElementById("spec-temp").textContent = personal? tempInfo.temp: "—";
+    document.getElementById("spec-length").textContent = (styleKey === "upBang") ? "前髪は短めでOK" : "前髪は目にかかる長さ";
+    document.querySelectorAll(".safety-extra").forEach(li => li.classList.add("hidden"));
+    const smBtn = document.getElementById("safety-more"); if (smBtn) smBtn.textContent = "すべての注意を見る";
     document.getElementById("spec-time").textContent = res.time;
-    document.getElementById("res-desc").textContent = res.desc;
+    document.getElementById("res-desc").textContent = firstSentence(res.desc);
+    const chipsEl = document.getElementById("res-chips");
+    if (personal && lastDiagnosisAnswers) {
+      const catNames = { face: "顔型", fashion: "雰囲気", thickness: "髪質", curl: "くせ", damage: "ダメージ", experience: "経験" };
+      chipsEl.innerHTML = questions.map(q => {
+        const a = lastDiagnosisAnswers[q.key];
+        const opt = a ? q.options.find(o => o.value === a.value) : null;
+        return opt ? `<span class="res-chip">${catNames[q.key] || ""} <b>${opt.label}</b></span>` : "";
+      }).join("");
+      chipsEl.classList.remove("hidden");
+    } else {
+      chipsEl.innerHTML = "";
+      chipsEl.classList.add("hidden");
+    }
 
     // ビジュアル（SVG図解＆YouTube埋め込み）
     document.getElementById("svg-stage").innerHTML = styleSVGs[styleKey];
@@ -2902,7 +2949,6 @@ let lastStyleName = "";
     if (sb) sb.classList.toggle("hidden", !(personal && answers.experience.value === "beginner"));
 
     // 新作アイロンの案内（発売後に販売導線へ差し替え）
-    document.getElementById("res-iron-pitch").textContent = "みかみプロデュースのスタイリングアイロン「SAIGEN SERIES スタイリングアイロン SS-S01」は、2026年12月16日に一般発売を開始します。この診断でご紹介した動きづくりに合わせた設計です。";
 
     // 診断の根拠・注意点
     const notesEl = document.getElementById("res-fit-notes");
@@ -2977,6 +3023,7 @@ let lastStyleName = "";
       baseImg.src = base.img; baseImg.alt = base.name; baseImg.classList.remove("hidden");
       document.getElementById("wax-base-name").textContent = base.name;
       document.getElementById("wax-base-desc").textContent = base.desc;
+      document.getElementById("wax-base-price").textContent = waxPrices[base.name] || "";
       baseLink.target = "_blank";
       baseLink.href = base.url;
       baseLink.innerHTML = '<span>詳細を見る</span><span class="ext-arrow" aria-hidden="true">↗︎</span>';
@@ -2985,6 +3032,7 @@ let lastStyleName = "";
       baseImg.classList.add("hidden");
       document.getElementById("wax-base-name").textContent = "診断で提案します";
       document.getElementById("wax-base-desc").textContent = "下地アイテムは、診断を受けるとダメージ歴やくせに合わせて提案されます。";
+      document.getElementById("wax-base-price").textContent = "";
       baseLink.removeAttribute("target");
       baseLink.href = "#";
       baseLink.innerHTML = '<span>診断を受ける</span><span class="circle-arrow circle-arrow--xs circle-arrow--light" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M2.5 7H11.5M8 3.5L11.5 7L8 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span>';
@@ -2998,6 +3046,7 @@ let lastStyleName = "";
     mainImg.alt = res.mainWax.name;
     document.getElementById("wax-main-name").textContent = res.mainWax.name;
     document.getElementById("wax-main-desc").textContent = res.mainWax.desc;
+    document.getElementById("wax-main-price").textContent = waxPrices[res.mainWax.name] || "";
     document.getElementById("wax-main-url").href = res.mainWax.url;
 
     // 折りたたみサブ情報
@@ -3019,7 +3068,9 @@ let lastStyleName = "";
     keepImg.src = waxImages[res.keepWax.name] || "";
     keepImg.alt = res.keepWax.name;
     document.getElementById("wax-keep-name").textContent = res.keepWax.name;
-    document.getElementById("wax-keep-desc").textContent = res.keepWax.desc;
+    document.getElementById("wax-keep-desc").textContent = firstSentence(res.keepWax.desc);
+    document.getElementById("wax-keep-specs").innerHTML = (waxSpecs[res.keepWax.name] || []).map(t => `<span>${t}</span>`).join("");
+    document.getElementById("wax-keep-price").textContent = waxPrices[res.keepWax.name] || "";
     document.getElementById("wax-keep-url").href = res.keepWax.url;
 
     const subImg = document.getElementById("wax-sub-img");
@@ -3028,7 +3079,9 @@ let lastStyleName = "";
     subImg.src = waxImages[res.subWax.name] || "";
     subImg.alt = res.subWax.name;
     document.getElementById("wax-sub-name").textContent = res.subWax.name;
-    document.getElementById("wax-sub-desc").textContent = res.subWax.desc;
+    document.getElementById("wax-sub-desc").textContent = firstSentence(res.subWax.desc);
+    document.getElementById("wax-sub-specs").innerHTML = (waxSpecs[res.subWax.name] || []).map(t => `<span>${t}</span>`).join("");
+    document.getElementById("wax-sub-price").textContent = waxPrices[res.subWax.name] || "";
     document.getElementById("wax-sub-url").href = res.subWax.url;
 
     document.getElementById("karte-list").innerHTML = personal? `
@@ -3056,22 +3109,28 @@ let lastStyleName = "";
   }
 
   function switchVisualTab(mode) {
-    document.getElementById("tab-video").setAttribute("aria-selected", String(mode === "video"));
-    document.getElementById("tab-diagram").setAttribute("aria-selected", String(mode === "diagram"));
-    document.getElementById("tab-video").tabIndex = mode === "video" ? 0 : -1;
-    document.getElementById("tab-diagram").tabIndex = mode === "diagram" ? 0 : -1;
-    const isDiagram = (mode === 'diagram');
-    document.getElementById("tab-diagram").classList.toggle("active", isDiagram);
-    document.getElementById("tab-video").classList.toggle("active", !isDiagram);
-    document.getElementById("pane-diagram").classList.toggle("hidden", !isDiagram);
-    document.getElementById("pane-video").classList.toggle("hidden", isDiagram);
-    document.getElementById("video-hero-caption").classList.toggle("hidden", isDiagram);
-    if (isDiagram) {
+    const modes = ["video", "diagram", "recipe"];
+    modes.forEach(m => {
+      const tab = document.getElementById("tab-" + m);
+      const pane = document.getElementById("pane-" + m);
+      if (tab) { tab.setAttribute("aria-selected", String(mode === m)); tab.tabIndex = mode === m ? 0 : -1; tab.classList.toggle("active", mode === m); }
+      if (pane) pane.classList.toggle("hidden", mode !== m);
+    });
+    document.getElementById("video-hero-caption").classList.toggle("hidden", mode !== "video");
+    if (mode !== "video") {
       const f = document.getElementById("yt-iframe");
       if (f && f.contentWindow) {
         try { f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', "https://www.youtube-nocookie.com"); } catch (e) {}
       }
     }
+  }
+
+  function toggleSafetyMore() {
+    const extras = document.querySelectorAll(".safety-extra");
+    const btn = document.getElementById("safety-more");
+    const opening = extras.length && extras[0].classList.contains("hidden");
+    extras.forEach(li => li.classList.toggle("hidden", !opening));
+    if (btn) btn.textContent = opening ? "注意を閉じる" : "すべての注意を見る";
   }
 
   function stepBack() {
@@ -3186,9 +3245,12 @@ let lastStyleName = "";
   document.querySelectorAll("button:not([type])").forEach(b => b.setAttribute("type", "button"));
   document.querySelector(".visual-tabs").addEventListener("keydown", (e) => {
     if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-    const toVideo = e.key === "ArrowRight"? false: true;
-    switchVisualTab(toVideo? "video": "diagram");
-    document.getElementById(toVideo? "tab-video": "tab-diagram").focus();
+    e.preventDefault();
+    const order = ["video", "diagram", "recipe"];
+    const cur = order.findIndex(m => document.getElementById("tab-" + m).getAttribute("aria-selected") === "true");
+    const nxt = (cur + (e.key === "ArrowRight" ? 1 : -1) + order.length) % order.length;
+    switchVisualTab(order[nxt]);
+    document.getElementById("tab-" + order[nxt]).focus();
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !document.getElementById("catalog-modal").classList.contains("hidden")) closeCatalogNav(); });
 
