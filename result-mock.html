@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>結果画面モック（テキスト削減案）| ヘアセット診断</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0A1120; --navy-2:#0D1526; --ink:#EDEFF3; --sub:#9AA7BC; --faint:#5F6B80;
+    --gold:#C6A15B; --gold-deep:#A8823D; --line:rgba(198,161,91,.28); --mist:#EDEFF3;
+    --card:#121B30; --radius:16px;
+    --f-en:"Jost","Noto Sans JP",sans-serif; --f-jp:"Noto Sans JP",sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#05080F;color:var(--ink);font-family:var(--f-jp);font-weight:300;-webkit-font-smoothing:antialiased}
+  body::before{content:"";position:fixed;inset:0;background:radial-gradient(60% 40% at 85% 0%,rgba(11,58,143,.35),transparent 70%);pointer-events:none}
+  .frame{max-width:430px;margin:0 auto;padding:0 20px 56px;position:relative}
+  .mock-tag{font-family:var(--f-en);font-size:10px;letter-spacing:.24em;color:var(--gold);border:1px solid var(--line);display:inline-block;padding:5px 10px;border-radius:999px;margin:18px 0 14px}
+  /* hero */
+  .hero{position:relative;border-radius:var(--radius);overflow:hidden;background:#000}
+  .hero img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(5,8,15,.88))}
+  .hero-pr{position:absolute;top:12px;left:12px;z-index:2;font-size:10.5px;letter-spacing:.08em;background:rgba(5,8,15,.72);border:1px solid var(--line);color:var(--ink);padding:4px 9px;border-radius:999px}
+  .hero-play{position:absolute;right:14px;bottom:64px;z-index:2;width:52px;height:52px;border-radius:50%;background:rgba(237,239,243,.94);color:#0A1120;display:flex;align-items:center;justify-content:center;font-size:17px}
+  .hero-text{position:absolute;left:18px;right:18px;bottom:14px;z-index:2}
+  .hero-en{font-family:var(--f-en);font-size:11px;letter-spacing:.3em;color:var(--sub)}
+  .hero-name{font-size:30px;font-weight:500;letter-spacing:.04em;line-height:1.25;background:linear-gradient(100deg,#E9CF8F,#C6A15B 55%,#96762F);-webkit-background-clip:text;background-clip:text;color:transparent}
+  /* verdict + chips */
+  .verdict{margin-top:18px;font-size:15px;line-height:1.7;font-weight:400}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .chip{font-size:11.5px;color:var(--sub);border:1px solid rgba(154,167,188,.35);border-radius:999px;padding:5px 11px}
+  .chip b{color:var(--ink);font-weight:400}
+  /* spec row */
+  .spec{display:flex;gap:8px;margin-top:16px}
+  .spec div{flex:1;background:var(--card);border-radius:12px;padding:10px 12px}
+  .spec small{display:block;font-family:var(--f-en);font-size:9.5px;letter-spacing:.22em;color:var(--faint)}
+  .spec span{font-size:15px;font-weight:400}
+  /* temp band */
+  .tempband{margin-top:10px;background:linear-gradient(120deg,#101B36,#0A1120);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;display:flex;align-items:center;gap:16px}
+  .tempband .num{font-family:var(--f-en);font-size:44px;font-weight:200;line-height:1}
+  .tempband .num small{font-size:16px;color:var(--sub)}
+  .tempband p{font-size:12px;line-height:1.7;color:var(--sub)}
+  .tempband p b{color:var(--ink);font-weight:400}
+  /* notes */
+  .sec-label{font-family:var(--f-en);font-size:10.5px;letter-spacing:.26em;color:var(--gold);margin:28px 0 10px}
+  .notes{list-style:none;background:var(--card);border-radius:var(--radius);overflow:hidden}
+  .notes li{padding:12px 16px;font-size:13px;line-height:1.75;border-top:1px solid rgba(154,167,188,.12)}
+  .notes li:first-child{border-top:none}
+  .notes .more{display:flex;align-items:center;justify-content:space-between;color:var(--sub);font-size:12.5px;min-height:44px}
+  /* flow chips */
+  .flow{display:flex;align-items:center;gap:6px;margin-top:14px;flex-wrap:wrap}
+  .flow span{font-size:12px;background:var(--card);border-radius:999px;padding:7px 12px}
+  .flow i{color:var(--gold);font-style:normal;font-size:11px}
+  /* tabs */
+  .tabs{display:flex;gap:6px;margin-top:26px}
+  .tabs button{flex:1;min-height:46px;border-radius:999px;border:1px solid rgba(154,167,188,.35);background:transparent;color:var(--sub);font-family:var(--f-jp);font-size:12.5px;cursor:pointer}
+  .tabs button.on{background:var(--ink);color:#0A1120;border-color:var(--ink);font-weight:500}
+  .pane{margin-top:14px}
+  .pane[hidden]{display:none}
+  .video-facade{position:relative;border-radius:var(--radius);overflow:hidden}
+  .video-facade img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+  .video-facade .hero-play{bottom:auto;top:50%;left:50%;transform:translate(-50%,-50%);right:auto}
+  .caption{font-size:12px;color:var(--sub);line-height:1.7;margin-top:10px}
+  /* diagram + steps */
+  .diagram{background:#0B1220;border:1px solid rgba(154,167,188,.18);padding:14px}
+  .diagram svg{width:100%;height:auto;display:block}
+  .steps{list-style:none;margin-top:16px;counter-reset:st}
+  .steps li{display:flex;gap:14px;padding:13px 2px;border-top:1px solid rgba(154,167,188,.12)}
+  .steps li:first-child{border-top:none}
+  .steps .n{font-family:var(--f-en);font-size:19px;font-weight:200;color:var(--gold);line-height:1.2;min-width:26px}
+  .steps h4{font-size:14px;font-weight:500;line-height:1.6}
+  .steps p{font-size:12.5px;color:var(--sub);line-height:1.7;margin-top:3px}
+  /* pairing */
+  .pm-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .pm-card{background:#fff;color:#191919;border-radius:var(--radius);padding:14px}
+  .pm-card img{width:100%;height:110px;object-fit:contain;display:block}
+  .pm-role{font-family:var(--f-en);font-size:9.5px;letter-spacing:.2em;color:#8a6d2f}
+  .pm-name{font-size:15px;font-weight:500;margin-top:2px}
+  .pm-desc{font-size:12px;line-height:1.65;color:#3F3F3F;margin-top:5px}
+  .pm-price{font-size:12px;color:#5F5F5F;margin-top:6px}
+  .pm-specs{display:flex;gap:5px;margin-top:7px;flex-wrap:wrap}
+  .pm-specs span{font-size:10.5px;background:var(--mist);border-radius:999px;padding:3px 8px;color:#3F3F3F}
+  .pm-cands{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .spray{margin-top:10px;background:var(--card);border-radius:var(--radius);padding:6px 16px}
+  .spray a{display:flex;justify-content:space-between;align-items:center;min-height:46px;color:var(--ink);text-decoration:none;font-size:13px}
+  .spray small{display:block;color:var(--sub);font-size:11px;margin-top:1px}
+  /* iron slim */
+  .iron{margin-top:28px;background:linear-gradient(140deg,#131E38,#0A1120);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .iron-flex{display:flex;gap:16px;align-items:center}
+  .iron img{width:104px;height:auto}
+  .iron .eyebrow{font-family:var(--f-en);font-size:10px;letter-spacing:.26em;color:var(--gold)}
+  .iron h3{font-size:17px;font-weight:500;margin-top:4px;line-height:1.5}
+  .iron .pitch{font-size:12.5px;color:var(--sub);line-height:1.7;margin-top:6px}
+  .iron-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .iron-meta span{font-size:11.5px;border:1px solid rgba(154,167,188,.35);border-radius:999px;padding:5px 11px;color:var(--ink)}
+  .iron-cta{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:14px;background:var(--ink);color:#0A1120;border-radius:999px;font-size:13.5px;font-weight:500;text-decoration:none}
+  .iron-note{font-size:10.5px;color:var(--faint);margin-top:10px;line-height:1.6}
+  /* safety */
+  .safety{margin-top:28px;border:1px solid rgba(240,118,94,.4);border-radius:var(--radius);padding:16px 18px;background:rgba(240,118,94,.05)}
+  .safety h3{font-size:13.5px;font-weight:500}
+  .safety ul{list-style:none;margin-top:8px}
+  .safety li{font-size:12.5px;line-height:1.75;padding:5px 0 5px 14px;position:relative;color:var(--ink)}
+  .safety li::before{content:"";position:absolute;left:0;top:13px;width:5px;height:5px;background:#F0765E;border-radius:50%}
+  .safety details{margin-top:8px;border-top:1px solid rgba(154,167,188,.15);padding-top:10px}
+  .safety summary{font-size:12.5px;color:var(--sub);cursor:pointer;min-height:32px;display:flex;align-items:center}
+  /* karte */
+  .karte{margin-top:14px;background:var(--card);border-radius:var(--radius);padding:4px 18px}
+  .karte summary{font-size:13px;cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between}
+  .karte summary small{color:var(--sub);font-size:11px}
+  .karte dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:12.5px;padding:6px 0 14px}
+  .karte dt{color:var(--sub)} .karte dd{line-height:1.6}
+  /* actions */
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:30px}
+  .actions a,.actions button{min-height:50px;border-radius:999px;border:1px solid rgba(154,167,188,.4);background:transparent;color:var(--ink);font-size:13.5px;font-family:var(--f-jp);display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
+  .actions .primary{background:var(--ink);color:#0A1120;font-weight:500;border-color:var(--ink)}
+  .foot-note{font-size:10.5px;color:var(--faint);line-height:1.7;margin-top:22px;text-align:center}
+</style>
+</head>
+<body>
+<div class="frame">
+  <span class="mock-tag">MOCK — TEXT DIET PLAN / CENTER PART 165°C</span>
+
+  <!-- HERO -->
+  <div class="hero">
+    <img src="assets/hero-centerPart.jpg" alt="毛流れセンターパートの完成形">
+    <span class="hero-pr">PR — 広告を含みます</span>
+    <div class="hero-play">▶</div>
+    <div class="hero-text">
+      <div class="hero-en">FEATHER CENTER PART</div>
+      <div class="hero-name">毛流れセンターパート</div>
+    </div>
+  </div>
+
+  <p class="verdict">卵型×キレイめ——毛流れが最も映える組み合わせです。おでこを見せ、顔周りにS字の流れを作る王道スタイル。</p>
+
+  <div class="chips" aria-label="あなたの回答">
+    <span class="chip">顔型 <b>卵型</b></span>
+    <span class="chip">雰囲気 <b>キレイめ</b></span>
+    <span class="chip">髪質 <b>普通</b></span>
+    <span class="chip">くせ <b>直毛</b></span>
+    <span class="chip">ダメージ <b>なし</b></span>
+    <span class="chip">経験 <b>あり</b></span>
+  </div>
+
+  <div class="spec">
+    <div><small>DIFFICULTY</small><span>★☆☆</span></div>
+    <div><small>TIME</small><span>4 MIN</span></div>
+    <div><small>LENGTH</small><span>前髪は目にかかる長さ</span></div>
+  </div>
+
+  <!-- TEMP BAND -->
+  <div class="tempband">
+    <div class="num">165<small>°C</small></div>
+    <p><b>あなたの推奨温度</b><br>普通毛の標準温度です。細い部分は5°C下げて調整してください。</p>
+  </div>
+
+  <!-- NOTES -->
+  <div class="sec-label">WHY THIS STYLE</div>
+  <ul class="notes">
+    <li>卵型は分け目の位置が自由で、センターパートの毛流れがそのまま映えます。</li>
+    <li>直毛は跡がつきにくいので、冷めるまで形を支えると持ちがよくなります。</li>
+    <li>温度について：165°Cは目安です。髪の状態を見ながら5°C刻みで調整してください。</li>
+    <li class="more"><span>理由をすべて見る</span><span>＋</span></li>
+  </ul>
+
+  <div class="flow" aria-label="進め方">
+    <span>下地</span><i>→</i><span>完全に乾かす</span><i>→</i><span>アイロン</span><i>→</i><span>仕上げ</span>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs" role="tablist">
+    <button class="on" data-pane="p1">01 動画で見る</button>
+    <button data-pane="p2">02 作り方</button>
+    <button data-pane="p3">03 処方</button>
+  </div>
+
+  <div class="pane" id="p1">
+    <div class="video-facade">
+      <img src="assets/hero-centerPart.jpg" alt="">
+      <div class="hero-play">▶</div>
+    </div>
+    <p class="caption">みかみ本人の実演動画。仕上がりの質感と動きをまず確認してください。</p>
+  </div>
+
+  <div class="pane" id="p2" hidden>
+    <div class="diagram">
+      <svg viewBox="0 0 240 220" width="100%" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="アイロン軌道図">
+        <path d="M80 110 C80 160, 100 190, 120 195 C140 190, 160 160, 160 110" stroke="#555" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <path d="M120 42 C85 38, 52 65, 50 112 C48 138, 62 152, 75 142 C72 115, 92 85, 120 72 C148 85, 168 115, 165 142 C178 152, 192 138, 190 112 C188 65, 155 38, 120 42 Z" fill="#232326" stroke="#fff" stroke-width="2"/>
+        <path d="M115 52 C90 68, 70 95, 58 128" stroke="#777" stroke-width="1.5"/>
+        <path d="M125 52 C150 68, 170 95, 182 128" stroke="#777" stroke-width="1.5"/>
+        <path d="M94 64 C102 46, 120 37, 140 41" stroke="#d95338" stroke-width="2.5" fill="none"/>
+        <polygon points="146,42 136,36 137,47" fill="#d95338"/>
+        <text x="120" y="16" text-anchor="middle" fill="#d95338" font-size="10" font-weight="500">① 太めの束を横から内巻き</text>
+        <path d="M88 85 C65 95, 52 115, 42 130" stroke="#d95338" stroke-width="2.5"/>
+        <polygon points="39,134 41,124 49,129" fill="#d95338"/>
+        <path d="M152 85 C175 95, 188 115, 198 130" stroke="#d95338" stroke-width="2.5"/>
+        <polygon points="201,134 191,129 199,124" fill="#d95338"/>
+        <text x="120" y="210" text-anchor="middle" fill="#e4e4e7" font-size="10" font-weight="500">② 前に引いて後ろへ流す</text>
+      </svg>
+    </div>
+    <ol class="steps">
+      <li><span class="n">01</span><div><h4>分け目を作り、後ろへ流れる土台を乾かす</h4><p>根元から濡らして さらつや をなじませ、眉頭の延長線で分ける。形は冷める時につくので、流したい方向へ向けたまま冷ます。</p></div></li>
+      <li><span class="n">02</span><div><h4>太めの束を、横から内巻きで斜めに通す</h4><p>中間から挟んで前に持っていくと、毛流れは後ろへ流れる。表面だけでなく、段ごとに取る。</p></div></li>
+      <li><span class="n">03</span><div><h4>冷める時に後ろへ流し、手で整える</h4><p>仕上げは ニュアンス を少量だけ。つけすぎると清潔感が下がります。</p></div></li>
+    </ol>
+  </div>
+
+  <div class="pane" id="p3" hidden>
+    <div class="pm-grid">
+      <div class="pm-card">
+        <div class="pm-role">01 / BEFORE IRON</div>
+        <img src="kantan-saratsuya.png" alt="さらつや">
+        <div class="pm-name">さらつや</div>
+        <p class="pm-desc">アイロン前の下地オイル。熱から守り、まとまりを作ります。</p>
+        <div class="pm-price">¥2,420（税込）</div>
+      </div>
+      <div class="pm-card">
+        <div class="pm-role">02 / FINISH</div>
+        <img src="kantan-nuance.png" alt="ニュアンス">
+        <div class="pm-name">ニュアンス</div>
+        <p class="pm-desc">センターパート専用バーム。毛流れのニュアンスを出しやすい仕上がりに。</p>
+        <div class="pm-price">¥2,200（税込）</div>
+      </div>
+    </div>
+    <div class="pm-cands">
+      <div class="pm-card">
+        <div class="pm-role">KEEP / キープ重視</div>
+        <img src="kantan-urutaba.png" alt="うるたば">
+        <div class="pm-name">うるたば</div>
+        <div class="pm-specs"><span>セット力 4/5</span><span>ツヤ 3/5</span><span>マット系</span></div>
+        <p class="pm-desc">タイトに決めて、長く持たせたい日に。</p>
+        <div class="pm-price">¥1,980（税込）</div>
+      </div>
+      <div class="pm-card">
+        <div class="pm-role">TEXTURE / 質感チェンジ</div>
+        <img src="kantan-urutsuya.png" alt="うるつや">
+        <div class="pm-name">うるつや</div>
+        <p class="pm-desc">表面に足して、ツヤと束感をプラスしたい日に。</p>
+        <div class="pm-price">¥1,980（税込）</div>
+      </div>
+    </div>
+    <div class="spray">
+      <a href="#"><span>仕上げに、かちっとスプレー<small>全体に吹くとキープ力が上がります</small></span><span>公式ページ ↗︎</span></a>
+    </div>
+  </div>
+
+  <!-- IRON SLIM -->
+  <div class="iron">
+    <div class="iron-flex">
+      <img src="iron-float.png" alt="SAIGEN SERIES スタイリングアイロン SS-S01">
+      <div>
+        <div class="eyebrow">SAIGEN SERIES</div>
+        <h3>スタイリングアイロン SS-S01</h3>
+        <p class="pitch">プレミアムチタンプレート採用。150°Cでもくっきり跡がつく設計です。</p>
+      </div>
+    </div>
+    <div class="iron-meta">
+      <span>¥15,400（税込）</span><span>2026年12月16日 発売</span><span>販売元 STORiiY株式会社</span>
+    </div>
+    <a class="iron-cta" href="https://saigenseries.com/shop/pages/product">製品ページを見る ↗︎</a>
+    <p class="iron-note">仕上がりには、髪質や髪の状態により個人差があります。</p>
+  </div>
+
+  <!-- SAFETY -->
+  <div class="safety">
+    <h3>安全に使うために</h3>
+    <ul>
+      <li>髪が完全に乾いた状態で使ってください。</li>
+      <li>同じ箇所に当て続けないでください（やけど・髪の傷みの原因になります）。</li>
+      <li>スプレーは火気の近くで使わないでください（引火のおそれがあります）。</li>
+    </ul>
+    <details>
+      <summary>すべての注意を見る（あと6項目）</summary>
+      <ul>
+        <li>使用後は電源を切り、完全に冷めるまで子どもの手の届かない場所に置いてください。</li>
+        <li>濡れた手でプラグを触らないでください。</li>
+        <li>コードが傷んだら使用を中止してください。</li>
+        <li>初めての温度設定では、目立たない部分で試してください。</li>
+        <li>保管は高温多湿を避け、ペットの届かない場所で。</li>
+        <li>異常な熱さ・においを感じたら直ちに使用を中止してください。</li>
+      </ul>
+    </details>
+  </div>
+
+  <!-- KARTE -->
+  <details class="karte">
+    <summary>美容師さん用カルテ <small>コピーして渡せます</small></summary>
+    <dl>
+      <dt>カット</dt><dd>前髪 目〜鼻下のセンターパートベース。耳裏が膨らまないようツーブロック＆毛量調整。</dd>
+      <dt>髪質</dt><dd>普通・直毛／ダメージなし</dd>
+      <dt>温度</dt><dd>165°C目安</dd>
+    </dl>
+  </details>
+
+  <!-- ACTIONS -->
+  <div class="actions">
+    <button class="primary">結果をシェア</button>
+    <button>リンクをコピー</button>
+    <button>もう一度診断する</button>
+    <a href="#">図鑑を見る</a>
+  </div>
+
+  <p class="foot-note">このモックはテキスト削減プランの確認用です（センターパート／165°Cの結果を再構成）。<br>本番への反映は承認後。</p>
+</div>
+<script>
+  document.querySelectorAll('.tabs button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.tabs button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      ['p1','p2','p3'].forEach(function(id){ document.getElementById(id).hidden = (id !== b.dataset.pane); });
+    });
+  });
+</script>
+</body>
+</html>
