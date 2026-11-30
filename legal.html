@@ -9,7 +9,7 @@
   <meta name="description" content="SAIGEN SERIES ヘアセット診断の運営者情報・利用規約・プライバシーポリシー・免責事項です。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500;600&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230A1430'/%3E%3Ctext x='32' y='45' font-family='Helvetica Neue,Arial,sans-serif' font-weight='300' font-size='36' fill='%23C6A15B' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
   <style>
     /* SAIGEN SERIES — legal（白基調の読み物ページ／診断ページと同じ色・書体・ピル） */
@@ -21,12 +21,12 @@
       --gold-soft: #DCC08A;
       --gold-deep: #7C5E27;
       --bg: #FFFFFF;
-      --card: #F4F5F8;
-      --ink: #0B1020;
-      --ink-sub: #4A5163;
-      --ink-3: #868C9C;
-      --line: rgba(11, 16, 32, 0.11);
-      --line-strong: rgba(11, 16, 32, 0.24);
+      --card: #EDEFF3;
+      --ink: #191919;
+      --ink-sub: #5F5F5F;
+      --ink-3: #8A8F98;
+      --line: rgba(25, 25, 25, 0.10);
+      --line-strong: rgba(25, 25, 25, 0.22);
       --heat: var(--gold-deep);
       --f-sans: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
       --f-label: "Jost", "Noto Sans JP", sans-serif;
@@ -44,29 +44,25 @@
     }
     .wrap { max-width: 560px; margin: 0 auto; padding: 0 20px; }
 
-    /* ヘッダー：紺の全幅帯（border-image の外側描画でスクロールを生まない） */
+    /* ヘッダー：紺の全幅帯（.band の疑似要素で全幅化し、継ぎ目を作らない） */
+    .band { position: relative; isolation: isolate; }
+    .band::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); background: linear-gradient(180deg, #0E1B42 0%, var(--navy) 48%, #050A1A 100%); z-index: -1; }
     .brand, h1, .updated { color: #fff; }
+    .brand img { height: 20px; width: auto; display: block; }
     .brand {
       display: flex; align-items: center; gap: 11px;
       padding-top: 56px;
       font-family: var(--f-label); font-weight: 400;
       letter-spacing: .38em; font-size: 11.5px; text-transform: uppercase;
-      border-image: linear-gradient(#0E1B42, var(--navy)) fill 0 // 0 100vmax;
-    }
-    .brand::before {
-      content: ""; width: 6px; height: 6px; border-radius: 50%;
-      background: var(--gold); box-shadow: 0 0 12px rgba(198, 161, 91, .7);
     }
     h1 {
       font-size: clamp(19px, 5.2vw, 30px); font-weight: 300; letter-spacing: .02em;
       font-feature-settings: "palt";
       margin: 0; padding: 28px 0 14px; line-height: 1.55;
-      border-image: linear-gradient(var(--navy) 0 0) fill 0 // 0 100vmax;
     }
     .updated {
       margin: 0; padding: 0 0 56px;
       font-size: 12px; color: rgba(255, 255, 255, .56);
-      border-image: linear-gradient(var(--navy), #050A1A) fill 0 // 0 100vmax;
     }
 
     nav.toc {
@@ -135,9 +131,11 @@
 <body>
   <div class="wrap">
     <header>
-    <div class="brand">SAIGEN SERIES</div>
+    <div class="band">
+    <div class="brand"><img src="saigen-logo-mark.png" alt="">SAIGEN SERIES</div>
     <h1>運営者情報・利用規約・<br>プライバシーポリシー・免責事項</h1>
     <p class="updated">最終更新日：2026年11月29日</p>
+    </div>
 
     <nav class="toc">
       <a href="#operator"><span>01</span>運営者情報</a>
@@ -189,9 +187,9 @@
       <h3>1. 取得する情報</h3>
       <p>本サービスは、氏名、メールアドレス等の個人情報を入力・取得する機能を持ちません。診断への回答は、利用者のブラウザ上でのみ処理され、運営者のサーバーへ送信・保存されることはありません。</p>
       <h3>2. 外部サービスの利用と情報の外部送信</h3>
-      <p>本サービスでは、解説動画の表示のために YouTube（Google LLC）の埋め込みプレーヤーを利用しています。診断結果や図鑑を表示した時点で、動画のサムネイル画像を取得するために Google のサーバー（i.ytimg.com）へ通信が行われ、利用者のIPアドレスや端末情報等が送信されます。動画の再生にはプライバシー強化モード（youtube-nocookie）の埋め込みを使用していますが、再生に際して Google が Cookie を使用する場合があります。送信される情報の取り扱いについては、<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google のプライバシーポリシー</a>をご確認ください。</p>
+      <p>本サービスでは、解説動画の表示のために YouTube（Google LLC）の埋め込みプレーヤーを利用しています。診断結果や図鑑の表示では、完成形の画像は原則として本サービスが用意した画像を表示しますが、その画像を取得できない場合に代替として動画のサムネイル画像を取得するため、Google のサーバー（i.ytimg.com）へ通信が行われ、利用者のIPアドレスや端末情報等が送信されます。動画の再生にはプライバシー強化モード（youtube-nocookie）の埋め込みを使用していますが、再生に際して Google が Cookie を使用する場合があります。送信される情報の取り扱いについては、<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google のプライバシーポリシー</a>をご確認ください。</p>
       <p>本サービスは GitHub Pages（GitHub, Inc.）を利用して配信されており、アクセスに際して同社のサーバーにIPアドレス等のアクセスログが記録される場合があります。</p>
-      <p>また、英字フォントの表示のために Google Fonts（Google LLC）を利用しており、ページの表示に際してフォントファイルを取得するために Google のサーバーへ通信が行われ、利用者のIPアドレス等が送信されます。</p>
+      <p>また、Webフォント（英字・日本語）の表示のために Google Fonts（Google LLC）を利用しており、ページの表示に際してフォントファイルを取得するために Google のサーバーへ通信が行われ、利用者のIPアドレス等が送信されます。</p>
       <p>診断の回答は、結果の表示と共有のために、お使いのブラウザ内（URLのハッシュと sessionStorage）にのみ保持され、運営者のサーバーへ送信されることはありません。</p>
       <p>お問い合わせフォームまたはメールでご連絡いただいた場合、ご連絡への対応のために、メールアドレスとお問い合わせ内容を利用します。それ以外の目的では利用しません。</p>
       <p>また、本サービスから外部サイト（製品の公式ページ等）へ移動した場合の個人情報の取り扱いは、移動先の事業者のポリシーに従います。</p>
