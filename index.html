@@ -2286,7 +2286,7 @@
       </details>
     </div>
 
-    <button class="reset-btn" id="share-btn" aria-live="polite" onclick="shareResult()">結果をシェア ↗︎</button>
+    <button class="reset-btn" id="share-btn" aria-live="polite" onclick="shareResult()">結果をシェア</button>
     <button class="reset-btn reset-btn--nav hidden" id="back-diag-btn" onclick="backToDiagnosisNav()">
       <span class="back-ico" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M11.5 7H2.5M6 3.5L2.5 7L6 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span>
       <span class="reset-btn-label">自分の診断結果に戻る</span>
@@ -2497,7 +2497,7 @@
       ],
       mainWax: { name: "ふわもち", desc: "クレイ質感のマットワックス。アイロンのカールを残しやすい質感で、動画の仕上げでも使用。", url: "https://kantanseries.com/fuwamochi/" },
       keepWax: { name: "コンクリ", desc: "シリーズ最強のセット力のクレイワックス。カールをしっかり残して、長く持たせたい日に。", url: "https://kantanseries.com/concre/" },
-      subWax: { name: "うるたば", desc: "マット系（セット力4/5・ツヤ3/5）。ツヤを抑えて束感を際立たせ、質感を変えたい日に。", url: "https://kantanseries.com/urutaba/" },
+      subWax: { name: "うるたば", desc: "マット寄りの質感（セット力4/5・ツヤ3/5）。束感を際立たせ、質感を変えたい日に。", url: "https://kantanseries.com/urutaba/" },
       karteCut: "重めマッシュベース。スパイラルで巻いた時に目元へ落ちる長さを計算してカット。"
     },
     upBang: {
@@ -2746,7 +2746,7 @@
   };
 
   // 製品画像（公式サイトから取得し同梱）
-  const waxImages = { "ふわもち": "kantan-fuwamochi.png", "うるつや": "kantan-urutsuya.png", "ニュアンス": "kantan-nuance.png", "うるたば": "kantan-urutaba.png", "ゆるたば": "kantan-yurutaba.png", "コンクリ": "kantan-concre.jpg", "かちっと": "kantan-kachitto.png" };
+  const waxImages = { "ふわもち": "kantan-fuwamochi.png", "うるつや": "kantan-urutsuya.png", "ニュアンス": "kantan-nuance.png", "うるたば": "kantan-urutaba.png", "ゆるたば": "kantan-yurutaba.png", "コンクリ": "kantan-concre-trim.png", "かちっと": "kantan-kachitto.png" };
 let lastDiagnosisAnswers = null;
 let viewingStylePage = false;
 let navStyleReturn = "start";
@@ -2845,7 +2845,7 @@ let lastStyleName = "";
 
     const res = stylesDB[styleKey];
     lastStyleName = res.name;
-    if (fromCatalog) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }
+    if (fromCatalog) { try { history.replaceState({ hs: "style" }, "", location.pathname + location.search); } catch (e) {} }
     document.getElementById("back-diag-btn").classList.toggle("hidden", !(fromCatalog && lastDiagnosisAnswers));
     const dagLabel = document.getElementById("diag-again-label");
     if (dagLabel) dagLabel.textContent = lastDiagnosisAnswers ? "DIAGNOSE AGAIN" : "START DIAGNOSIS";
@@ -3109,7 +3109,7 @@ let lastStyleName = "";
   function shareResult() {
     const url = location.href;
     const b = document.getElementById("share-btn");
-    const feedback = (msg) => { b.textContent = msg; setTimeout(() => { b.textContent = "結果をシェア ↗︎"; }, 2000); };
+    const feedback = (msg) => { b.textContent = msg; setTimeout(() => { b.textContent = "結果をシェア"; }, 2000); };
     if (navigator.share) {
       navigator.share({ title: document.title, text: `私の診断結果は「${lastStyleName}」でした`, url }).catch((err) => {
         if (err && err.name === "AbortError") return;
@@ -3172,7 +3172,7 @@ let lastStyleName = "";
     if (ifrR) { ifrR.src = "about:blank"; ifrR.classList.add("hidden"); }
     const facR = document.getElementById("yt-facade");
     if (facR) facR.classList.remove("hidden");
-    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    try { history.replaceState({ hs: "quiz", step: 0 }, "", location.pathname + location.search); } catch (e) {}
     document.getElementById("result-screen").classList.add("hidden");
     document.getElementById("quiz-screen").classList.remove("hidden");
     renderQuestion();
@@ -3272,7 +3272,7 @@ let lastStyleName = "";
     if (ifrH) { ifrH.src = "about:blank"; ifrH.classList.add("hidden"); }
     const facH = document.getElementById("yt-facade");
     if (facH) facH.classList.remove("hidden");
-    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    try { history.replaceState({ hs: "start" }, "", location.pathname + location.search); } catch (e) {}
     document.getElementById("result-screen").classList.add("hidden");
     document.getElementById("quiz-screen").classList.add("hidden");
     document.getElementById("start-screen").classList.remove("hidden");
@@ -3297,7 +3297,7 @@ let lastStyleName = "";
     const arrowSvg = `<svg viewBox="0 0 14 14" fill="none"><path d="M2.5 7H11.5M8 3.5L11.5 7L8 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>`;
     box.innerHTML = Object.entries(stylesDB).map(([key, s], idx) => `
       <li class="style-index-item">
-        <button type="button" class="style-index-row" onclick="renderResultByKey('${key}', true)">
+        <button type="button" class="style-index-row" onclick="openStylePage('${key}')">
           <span class="style-index-num">${String(idx + 1).padStart(2, "0")}</span>
           <span class="style-index-names">
             <span class="style-index-en">${formatEn(s.en)}</span>
