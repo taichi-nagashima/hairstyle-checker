@@ -1937,8 +1937,10 @@
     /* fix56: 処方タブは白背景のパネルにし、モジュール本来の明色デザインで見せる */
     #pane-recipe { background: var(--white); padding: 30px var(--gutter) 26px; }
     #pane-recipe .pairing-module::before { display: none; }
-    #pane-recipe .pm-spray a { padding: 9px 0; }
+    #pane-recipe .pm-spray a { padding: 12px 0; display: inline-block; }
     #pane-recipe .pr-note { margin-bottom: 20px; }
+    /* fix59: 必要な長さは文が長いので、スマホ幅で溢れないよう小さく折り返し可に */
+    #spec-length { font-size: 15px; white-space: normal; line-height: 1.4; letter-spacing: 0.02em; }
     #result-screen .reset-btn { font-size: 13.5px; min-height: 50px; }
   </style>
 </head>
@@ -2353,7 +2355,7 @@
         "仕上げは{main}を少量とり、毛先を中心に散らすようになじませる。つけすぎると重くなるので、少量から足していく"
       ],
       mainWax: { name: "ゆるたば", desc: "セット力4/5・ツヤ2/5のマットワックス。ゆるい束感のラウンドマッシュ向けです。", url: "https://kantanseries.com/yurutaba/" },
-      keepWax: { name: "ふわもち", desc: "セット力5/5・ツヤ1/5。束感とキープ力が欲しい日に。メインと混ぜて使うこともできます（動画での紹介どおり）。", url: "https://kantanseries.com/fuwamochi/" },
+      keepWax: { name: "ふわもち", desc: "束感とキープ力が欲しい日に。セット力5/5・ツヤ1/5。メインと混ぜて使うこともできます（動画での紹介どおり）。", url: "https://kantanseries.com/fuwamochi/" },
       subWax: { name: "うるつや", desc: "ツヤのあるウェットな質感に変えたい日に。マットな本命と対照的な仕上がりになります。", url: "https://kantanseries.com/urutsuya/" },
       karteCut: "目元ギリギリのラウンドマッシュベース。外ハネが動くよう表面にレイヤーを入れる。"
     },
@@ -2394,7 +2396,7 @@
       ],
       mainWax: { name: "ふわもち", desc: "クレイ質感のマットワックス。アイロンのカールを残しやすい質感で、動画の仕上げでも使用。", url: "https://kantanseries.com/fuwamochi/" },
       keepWax: { name: "コンクリ", desc: "シリーズ最強のセット力のクレイワックス。カールをしっかり残して、長く持たせたい日に。", url: "https://kantanseries.com/concre/" },
-      subWax: { name: "うるたば", desc: "マット寄りの質感（セット力4/5・ツヤ3/5）。束感を際立たせ、質感を変えたい日に。", url: "https://kantanseries.com/urutaba/" },
+      subWax: { name: "うるたば", desc: "束感を際立たせ、質感を変えたい日に。マット寄りの質感（セット力4/5・ツヤ3/5）。", url: "https://kantanseries.com/urutaba/" },
       karteCut: "重めマッシュベース。スパイラルで巻いた時に目元へ落ちる長さを計算してカット。"
     },
     upBang: {
@@ -2414,7 +2416,7 @@
         "仕上げの{main}は分け目から、根元にグッと押し込むようにつける。仕上げのスプレーは直接かけず、手になじませてから根元だけにつける（直接かけると頭皮の負担になるため）"
       ],
       mainWax: { name: "コンクリ", desc: "シリーズ最強のセット力のクレイワックス。立ち上げた前髪をしっかりキープします。", url: "https://kantanseries.com/concre/" },
-      keepWax: { name: "ふわもち", desc: "セット力5/5・ツヤ1/5のマットワックス。コンクリより軽い付け心地で、立ち上げをしっかりキープしたい日に。", url: "https://kantanseries.com/fuwamochi/" },
+      keepWax: { name: "ふわもち", desc: "コンクリより軽い付け心地で、立ち上げをしっかりキープしたい日に。セット力5/5・ツヤ1/5のマットワックス。", url: "https://kantanseries.com/fuwamochi/" },
       subWax: { name: "うるつや", desc: "動画でも使われているツヤ系ワックス。ツヤのある仕上がりに変えたい日に。", url: "https://kantanseries.com/urutsuya/" },
       karteCut: "前髪が立ち上がりやすいショートレイヤーベース。サイドはツーブロックでタイトに。"
     },
