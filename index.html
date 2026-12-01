@@ -142,7 +142,7 @@
     .start-title, .q-heading, .style-main-title, .im-title, .gear-headline, .pm-title, .pm-name, .pm-cand-name,
     .opt-title, .opt-desc, .v-tab-label, .temp-label, .cta-primary,
     .yt-direct-btn > span:first-child, .pm-desc, .karte-mini li,
-    details.minimal-acc summary, .catalog-card, .legend-badge, .acc-content strong, .style-index-ja {
+    details.minimal-acc summary, .catalog-card, .acc-content strong, .style-index-ja {
       word-break: keep-all;
       overflow-wrap: anywhere;
     }
@@ -151,7 +151,7 @@
       body, .start-title, .q-heading, .style-main-title, .im-title, .gear-headline, .pm-title, .pm-name, .pm-cand-name,
       .opt-title, .opt-desc, .v-tab-label, .temp-label, .cta-primary,
       .yt-direct-btn > span:first-child, .pm-desc, .karte-mini li,
-      details.minimal-acc summary, .catalog-card, .legend-badge, .acc-content strong, .style-index-ja {
+      details.minimal-acc summary, .catalog-card, .acc-content strong, .style-index-ja {
         word-break: auto-phrase;
       }
     }
@@ -804,55 +804,9 @@
       background-position: center;
       animation: veilIn .5s var(--ease);
     }
-    .diagram-svg-wrap {
-      width: 100%;
-      max-width: 320px;
-      height: 270px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    /* SVG（JS内の固定色）をCSSでブランド色へ統一：ネイビーの髪・白の輪郭・金の補助線 */
-    .diagram-svg-wrap svg [stroke="#d95338"], .cat-svg-box svg [stroke="#d95338"] { stroke: var(--rose); }
-    .diagram-svg-wrap svg [fill="#d95338"], .cat-svg-box svg [fill="#d95338"] { fill: var(--rose); }
-    .diagram-svg-wrap svg [fill="#232326"], .cat-svg-box svg [fill="#232326"] { fill: #16285C; }
-    .diagram-svg-wrap svg [stroke="#fff"], .cat-svg-box svg [stroke="#fff"] { stroke: #EEF2FA; stroke-width: 1.3; }
-    .diagram-svg-wrap svg [stroke="#555"], .cat-svg-box svg [stroke="#555"] { stroke: rgba(198, 161, 91, 0.62); stroke-width: 1; }
-    .diagram-svg-wrap svg [stroke="#777"], .cat-svg-box svg [stroke="#777"] { stroke: rgba(142, 166, 204, 0.55); stroke-width: 1; }
-    .diagram-svg-wrap svg [fill="#e4e4e7"] { fill: var(--w-90); }
-    .diagram-svg-wrap svg text, .cat-svg-box svg text {
-      font-family: var(--f-sans);
-      font-weight: 500;
-      letter-spacing: 0.02em;
-    }
 
-    .diagram-legend {
-      width: 100%;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px 16px;
-      border-top: 1px solid var(--w-line);
-      padding-top: 16px;
-      margin-top: 12px;
-    }
-    .legend-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 11px;
-      letter-spacing: 0.04em;
-      color: var(--w-72);
-    }
-    .heat-dot {
-      width: 20px;
-      height: 3px;
-      border-radius: var(--r-pill);
-      background: var(--rose);
-      display: inline-block;
-      flex-shrink: 0;
-    }
+
+
     #diagram-caption { font-size: 10px; color: var(--w-58); white-space: nowrap; }
 
     .video-hero-caption {
@@ -2133,7 +2087,7 @@
         </div>
       </div>
 
-      <!-- ビジュアル切替ステージ（アイロン軌道イラスト ⇄ 実演動画プレビュー） -->
+      <!-- ビジュアル切替ステージ（動画／作り方／処方） -->
       <p class="pr-note res-hero-pr">
         <span class="pr-badge">PR</span>
         <span>この結果ページには、SAIGEN SERIES および KANTAN series の製品紹介が含まれます。</span>
@@ -2147,13 +2101,8 @@
 
         <p id="video-hero-caption" class="video-hero-caption"><strong>完成形イメージ</strong>　みかみ本人の実演です。仕上がりの質感と動きを、まず動画で確認してください。</p>
 
-        <!-- タブ2: 特徴を捉えたカスタム軌道イラスト -->
+        <!-- タブ2: 作り方（進め方＋手順） -->
         <div id="pane-diagram" class="blueprint-pane hidden" role="tabpanel" aria-labelledby="tab-diagram">
-          <div id="svg-stage" class="diagram-svg-wrap"></div>
-          <div class="diagram-legend">
-            <span class="legend-badge"><span class="heat-dot"></span><span>赤矢印＝<wbr>アイロンを通す<wbr>軌道と方向</span></span>
-            <span id="diagram-caption" class="mono">SILHOUETTE MAP</span>
-          </div>
           <div class="flow-chips" aria-label="進め方"><span>下地</span><i>→</i><span>完全に乾かす</span><i>→</i><span>アイロン</span><i>→</i><span>仕上げ</span></div>
           <ul id="res-motion-steps" class="motion-steps"></ul>
         </div>
@@ -2358,91 +2307,6 @@
 </div>
 
 <script>
-  // 各スタイルの特徴とアイロン軌道を視覚化するカスタムSVGイラスト群
-  const styleSVGs = {
-    centerPart: `
-      <svg viewBox="0 0 240 220" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- 顔輪郭 -->
-        <path d="M80 110 C80 160, 100 190, 120 195 C140 190, 160 160, 160 110" stroke="#555" stroke-width="1.5" stroke-dasharray="3 3"/>
-        <!-- 髪シルエット（センターパート） -->
-        <path d="M120 42 C85 38, 52 65, 50 112 C48 138, 62 152, 75 142 C72 115, 92 85, 120 72 C148 85, 168 115, 165 142 C178 152, 192 138, 190 112 C188 65, 155 38, 120 42 Z" fill="#232326" stroke="#fff" stroke-width="2"/>
-        <!-- 毛流れライン -->
-        <path d="M115 52 C90 68, 70 95, 58 128" stroke="#777" stroke-width="1.5"/>
-        <path d="M125 52 C150 68, 170 95, 182 128" stroke="#777" stroke-width="1.5"/>
-        <!-- アイロン軌道1：横から内巻き -->
-        <path d="M94 64 C102 46, 120 37, 140 41" stroke="#d95338" stroke-width="2.5" fill="none"/>
-        <polygon points="146,42 136,36 137,47" fill="#d95338"/>
-        <text x="88" y="16" fill="#d95338" font-size="10" font-weight="500">① 太めの束を横から内巻き</text>
-        <!-- アイロン軌道2：S字リバース毛流れ -->
-        <path d="M88 85 C65 95, 52 115, 42 130" stroke="#d95338" stroke-width="2.5"/>
-        <polygon points="39,134 41,124 49,129" fill="#d95338"/>
-        <path d="M152 85 C175 95, 188 115, 198 130" stroke="#d95338" stroke-width="2.5"/>
-        <polygon points="201,134 191,129 199,124" fill="#d95338"/>
-        <text x="62" y="210" fill="#e4e4e7" font-size="10" font-weight="500">② 前に引いて後ろへ流す</text>
-      </svg>`,
-
-    shadowMash: `
-      <svg viewBox="0 0 240 220" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M82 115 C82 162, 100 190, 120 195 C140 190, 158 162, 158 115" stroke="#555" stroke-width="1.5" stroke-dasharray="3 3"/>
-        <!-- マッシュベース＋外ハネシルエット -->
-        <path d="M120 36 C75 36, 48 68, 42 105 C55 108, 65 125, 78 122 C95 132, 112 128, 120 120 C132 130, 148 130, 162 122 C175 125, 185 108, 198 105 C192 68, 165 36, 120 36 Z" fill="#232326" stroke="#fff" stroke-width="2"/>
-        <!-- 中間外ハネ軌道矢印 -->
-        <path d="M75 75 Q52 95 36 88" stroke="#d95338" stroke-width="2.5" fill="none"/>
-        <polygon points="32,86 41,84 38,93" fill="#d95338"/>
-        <path d="M165 75 Q188 95 204 88" stroke="#d95338" stroke-width="2.5" fill="none"/>
-        <polygon points="208,86 202,93 199,84" fill="#d95338"/>
-        <path d="M108 65 Q98 92 84 95" stroke="#d95338" stroke-width="2.2" fill="none"/>
-        <polygon points="80,96 87,90 88,99" fill="#d95338"/>
-        <path d="M135 65 Q145 92 158 95" stroke="#d95338" stroke-width="2.2" fill="none"/>
-        <polygon points="162,96 154,99 155,90" fill="#d95338"/>
-        <text x="58" y="25" fill="#d95338" font-size="10" font-weight="500">中間から軽く「外ハネ」＋散らす</text>
-      </svg>`,
-
-    waveMash: `
-      <svg viewBox="0 0 240 220" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M82 115 C82 162, 100 190, 120 195 C140 190, 158 162, 158 115" stroke="#555" stroke-width="1.5" stroke-dasharray="3 3"/>
-        <!-- 波打ちシルエット -->
-        <path d="M120 38 C72 38, 48 70, 52 115 C68 125, 95 132, 120 128 C145 132, 172 125, 188 115 C192 70, 168 38, 120 38 Z" fill="#232326" stroke="#fff" stroke-width="2"/>
-        <!-- 波打ちウェーブ軌道（内・外・内・外） -->
-        <path d="M82 52 C68 65, 92 80, 74 95 C60 108, 84 120, 70 132" stroke="#d95338" stroke-width="2.5" fill="none"/>
-        <polygon points="67,136 70,127 77,133" fill="#d95338"/>
-        <path d="M120 50 C106 63, 132 78, 114 93 C100 106, 126 118, 112 132" stroke="#d95338" stroke-width="2.5" fill="none"/>
-        <polygon points="109,136 112,127 119,133" fill="#d95338"/>
-        <path d="M158 52 C144 65, 170 80, 152 95 C138 108, 162 120, 148 132" stroke="#d95338" stroke-width="2.5" fill="none"/>
-        <polygon points="145,136 148,127 155,133" fill="#d95338"/>
-        <text x="48" y="25" fill="#d95338" font-size="10" font-weight="500">「内・外・内・外」の交互ウェーブ軌道</text>
-      </svg>`,
-
-    spiralMash: `
-      <svg viewBox="0 0 240 220" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M82 115 C82 162, 100 190, 120 195 C140 190, 158 162, 158 115" stroke="#555" stroke-width="1.5" stroke-dasharray="3 3"/>
-        <path d="M120 36 C70 36, 45 72, 50 122 C70 132, 95 135, 120 132 C145 135, 170 132, 190 122 C195 72, 170 36, 120 36 Z" fill="#232326" stroke="#fff" stroke-width="2"/>
-        <!-- 縦落ちスパイラル螺旋軌道 -->
-        <path d="M78 55 C62 65, 88 78, 70 92 C55 104, 82 115, 66 130" stroke="#d95338" stroke-width="2.5"/>
-        <polygon points="66,138 60,127 72,127" fill="#d95338"/>
-        <polygon points="110,138 104,127 116,127" fill="#d95338"/>
-        <polygon points="150,138 144,127 156,127" fill="#d95338"/>
-        <path d="M118 52 C102 62, 130 76, 112 90 C98 102, 124 114, 110 130" stroke="#d95338" stroke-width="2.5"/>
-        <path d="M158 55 C142 65, 170 78, 152 92 C138 104, 164 115, 150 130" stroke="#d95338" stroke-width="2.5"/>
-        <text x="48" y="25" fill="#d95338" font-size="10" font-weight="500">アイロンを縦に挟み、倒しながら抜く</text>
-      </svg>`,
-
-    upBang: `
-      <svg viewBox="0 0 240 220" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M80 110 C80 160, 100 190, 120 195 C140 190, 160 160, 160 110" stroke="#555" stroke-width="1.5" stroke-dasharray="3 3"/>
-        <!-- ショートアップバングシルエット -->
-        <path d="M120 28 C88 28, 65 55, 66 98 C75 82, 98 68, 120 68 C142 68, 165 82, 174 98 C175 55, 152 28, 120 28 Z" fill="#232326" stroke="#fff" stroke-width="2"/>
-        <!-- 立ち上げ＆トップ外ハネ矢印 -->
-        <path d="M105 72 L98 22" stroke="#d95338" stroke-width="2.5"/>
-        <polygon points="97,17 93,26 103,25" fill="#d95338"/>
-        <path d="M120 70 L120 18" stroke="#d95338" stroke-width="2.5"/>
-        <polygon points="120,13 115,22 125,22" fill="#d95338"/>
-        <path d="M135 72 L142 22" stroke="#d95338" stroke-width="2.5"/>
-        <polygon points="143,17 137,25 147,26" fill="#d95338"/>
-        <text x="52" y="135" fill="#d95338" font-size="10" font-weight="500">根元を90°に立ち上げて熱固定</text>
-      </svg>`,
-
-  };
 
   // 全5パターンのヘアスタイル・アイロン・ワックス・美容師データ
   const HERO_IMG = { "JJ8gOOEsL3I": "assets/hero-centerPart.jpg", "CnCOdVvWx_c": "assets/hero-shadowMash.jpg", "tiXqv6Kuzec": "assets/hero-waveMash.jpg", "4j0_mfTThSw": "assets/hero-spiralMash.jpg", "vIMsB3HS8fo": "assets/hero-upBang.jpg" };
@@ -2917,9 +2781,6 @@ let lastStyleName = "";
     }
 
     // ビジュアル（SVG図解＆YouTube埋め込み）
-    document.getElementById("svg-stage").innerHTML = styleSVGs[styleKey];
-    const stageSvg = document.querySelector("#svg-stage svg");
-    if (stageSvg) { stageSvg.setAttribute("role", "img"); stageSvg.setAttribute("aria-label", res.name + "のアイロン軌道図"); }
     const ytThumb = document.getElementById("yt-thumb");
     ytThumb.style.visibility = "";
     ytThumb.onerror = () => { if (!ytThumb.src.includes("ytimg")) ytThumb.src = `https://i.ytimg.com/vi/${res.videoId}/maxresdefault.jpg`; else if (!ytThumb.src.includes("hqdefault")) ytThumb.src = `https://i.ytimg.com/vi/${res.videoId}/hqdefault.jpg`; else ytThumb.style.visibility = "hidden"; };
