@@ -1934,13 +1934,10 @@
     .pm-specs { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
     .pm-specs span { font-size: 10.5px; background: var(--white); color: #3F3F3F; border-radius: var(--r-pill); padding: 3px 8px; }
     #pane-recipe .pairing-module { padding-bottom: 12px; }
-    /* fix55: 処方タブ内ではモジュールの白帯を使わず、暗い地に合わせて文字色を反転する */
+    /* fix56: 処方タブは白背景のパネルにし、モジュール本来の明色デザインで見せる */
+    #pane-recipe { background: var(--white); padding: 30px var(--gutter) 26px; }
     #pane-recipe .pairing-module::before { display: none; }
-    #pane-recipe .pm-title { color: var(--white); }
-    #pane-recipe .pm-kicker { color: var(--w-72); }
-    #pane-recipe .pm-cands-title { color: var(--white); }
-    #pane-recipe .pm-spray { color: var(--w-72); }
-    #pane-recipe .pm-spray a { color: var(--gold); padding: 9px 0; }
+    #pane-recipe .pm-spray a { padding: 9px 0; }
     #result-screen .reset-btn { font-size: 13.5px; min-height: 50px; }
   </style>
 </head>
