@@ -2722,12 +2722,6 @@ let lastStyleName = "";
     if (chosenFitNote) notes.push(`似合わせのコツ：${chosenFitNote}`);
     const prefFitTip = prefKey!== chosen? faceFitTips[`${answers.face.value}:${prefKey}`]: null;
     if (prefFitTip && !pref.excluded) notes.push(`なお「${stylesDB[prefKey].name}」に寄せる場合は：${prefFitTip}`);
-    // 必要な長さの案内（長さは診断の入力ではなく、結果側で提示する情報）
-    if (mashStyles.includes(chosen)) {
-      notes.push("このスタイルは、前髪が目にかかるくらいの長さがあると再現しやすいです。今より短い場合は、伸びてからの挑戦がおすすめです。");
-    } else if (chosen === "centerPart") {
-      notes.push("前髪が目にかかる長さまで伸びると、動画の完成形に近づきます。短めでも分け目は作れますが、毛流れの再現には長さがある方が仕上がりが安定します。");
-    }
     // 1-5: 初心者に waveMash が出た場合の注記
     if ((chosen === "waveMash") && answers.experience.value === "beginner") {
       notes.push("このスタイルは難易度★★☆で、少し練習が要ります。まず休日に試してみるのがおすすめです。");
@@ -2858,7 +2852,7 @@ let lastStyleName = "";
       const isCriticalNote = (n) => n.indexOf("温度について：") === 0 || n.includes("°Cは目安です") || n.includes("難易度★");
       let extraCount = 0;
       const lis = notes.map((n, ni) => {
-        const extra = ni >= 3 && !isCriticalNote(n);
+        const extra = !isCriticalNote(n) && (ni >= 3 || n.indexOf("似合わせのコツ：") === 0);
         if (extra) extraCount++;
         return `<li${extra ? ' class="fit-note-extra hidden"' : ""}>${n}</li>`;
       });
