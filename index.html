@@ -1918,8 +1918,8 @@
     .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
     /* fix53: text diet — verdict / chips / flow / safety toggle / iron chips / pm price+specs */
-    .res-verdict { font-size: 15px; line-height: 1.8; font-weight: 400; margin: 16px var(--gutter) 0; }
-    .res-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px var(--gutter) 0; }
+    .res-verdict { font-size: 15px; line-height: 1.8; font-weight: 400; margin: 16px 0 0; }
+    .res-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; }
     .res-chip { font-size: 11.5px; color: rgba(237, 239, 243, 0.66); border: 1px solid var(--w-line); border-radius: var(--r-pill); padding: 5px 11px; }
     .res-chip b { color: var(--mist); font-weight: 400; }
     #spec-length { font-size: 12.5px; line-height: 1.55; }
@@ -2210,13 +2210,13 @@
             <li class="safety-key">温度と手順は目安です。髪が完全に乾いた状態で使ってください。</li>
             <li class="safety-key">根元を挟むときは、頭皮・耳・首にプレートが触れないよう注意してください（やけど防止）。</li>
             <li class="safety-key">スプレーはアイロンから離れた場所で使ってください（引火のおそれがあります）。スプレーやワックスをつけた部分には、アイロンを当て直さないでください。</li>
-            <li class="safety-more-row"><button type="button" id="safety-more" class="safety-more" onclick="toggleSafetyMore()">すべての注意を見る</button></li>
             <li class="safety-extra hidden">同じ箇所に当て続けず、1箇所につき1〜3秒を目安に区切って進めてください。</li>
             <li class="safety-extra hidden">煙が出る・焦げ臭いなどの異常を感じたら、すぐに使用を中止してください。</li>
             <li class="safety-extra hidden">ブリーチ・パーマ・縮毛矯正などで傷んだ髪は、低めの温度から試してください。</li>
             <li class="safety-extra hidden">使用後は電源を切り、プラグを抜いてください。高温のプレートが冷めてから保管し、燃えやすいもののそばには置かず、小さなお子様やペットの手の届かないところに保管してください。</li>
             <li class="safety-extra hidden">濡れた手で触ったり、水回りで使ったりしないでください（感電防止）。</li>
             <li class="safety-extra hidden">お使いの機器の取扱説明書の注意事項も、あわせて確認してください。</li>
+            <li class="safety-more-row"><button type="button" id="safety-more" class="safety-more" onclick="toggleSafetyMore()">すべての注意を見る</button></li>
           </ul>
           <p id="safety-beginner" class="hidden">初めての方は、まず電源を切った状態でアイロンの動きを練習してから始めるのがおすすめです。</p>
         </div>
@@ -2330,7 +2330,7 @@
       videoUrl: "https://youtu.be/JJ8gOOEsL3I",
       steps: [
         "根元から濡らし、{base}をなじませてから、眉頭の延長線を目安に分け目を作る。ドライヤーで分け目から乾かし、毛先が後ろへ流れるベースを作る（形は冷める時につくので、流したい方向に向けたまま冷ます）",
-        "アイロンは太めの束を取り、横から内巻きで少し斜めに挟む。中間あたりから挟んで前に持っていくと、毛流れが後ろへ流れる。下の段から、表面だけでなく段ごとに取る",
+        "髪が完全に乾いた状態で、アイロンは太めの束を取り、頭皮から少し離して横から内巻きで少し斜めに挟む。中間あたりから挟んで前に持っていくと、毛流れが後ろへ流れる。下の段から、表面だけでなく段ごとに取る",
         "冷める時に後ろへ流れるよう手で整える。仕上げは{main}を少量。つけすぎると清潔感が下がるので少量で"
       ],
       mainWax: { name: "ニュアンス", desc: "センターパート専用に作られたバーム。ジェルのような質感で、毛流れのニュアンスを出しやすい仕上がりに。", url: "https://kantanseries.com/nuance/" },
@@ -2855,7 +2855,7 @@ let lastStyleName = "";
       }
     }
     if (notes.length) {
-      const isCriticalNote = (n) => n.indexOf("温度について：") === 0 || n.includes("°Cは目安です");
+      const isCriticalNote = (n) => n.indexOf("温度について：") === 0 || n.includes("°Cは目安です") || n.includes("難易度★");
       let extraCount = 0;
       const lis = notes.map((n, ni) => {
         const extra = ni >= 3 && !isCriticalNote(n);
